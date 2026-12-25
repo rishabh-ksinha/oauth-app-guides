@@ -110,8 +110,8 @@ export function compose({ app, answers, waitLine, checks, settings, links, sourc
     stuck(yes("admin"), "Staff at a customer can't connect.", "Their admin has to approve the app first. Send the admin its name, what it reads and a link.", "admin");
     stuck(reviewed && !everyone.days, "Nobody can tell you how long approval takes.", "Ask before you promise a date. The email below is ready.");
     stuck(yes("special"), "One scope is refused.", `Some ${n} scopes need extra approval. Go live with the basic ones and add the rest later.`, "special");
-    stuck(is("refresh", "rotates"), "Users get logged out for no reason.", "Each refresh gives a new token and kills the old one. Save the new one first, and never refresh twice at once.", "refresh");
-    stuck(is("refresh", "expires"), "Quiet connections stop working.", "Refresh tokens run out here. Refresh on a schedule, and ask people to reconnect when it fails.", "refresh");
+    stuck(yes("rotates"), "Customers get disconnected for no clear reason.", "Each refresh gives a new token and kills the old one. Save the new one first, and never refresh twice at once.", "rotates");
+    stuck(yes("expires"), "Quiet connections stop working.", "Refresh tokens run out here. Refresh on a schedule, and ask people to reconnect when it fails.", "expires");
     stuck(yes("hosts"), "It works for one customer and not the next.", "The address changes with the customer's region or company. Save it for each customer when they connect.", "hosts");
     stuck(true, "“Redirect URI mismatch” on the first try.", "The address in the app and the one you send must match exactly, down to the last slash.");
   }
@@ -122,7 +122,7 @@ export function compose({ app, answers, waitLine, checks, settings, links, sourc
   if (mcp || app.self) shortcuts.push({ text: `${n}'s MCP server needs no OAuth app.`, fix: "The client registers itself when a user connects. Good enough if its tools cover what you need." });
   if (app.key && speed !== "no-app") shortcuts.push({ text: "An API key works too.", fix: "Fine for your own account or one pilot customer. Not for many." });
 
-  const unknown = answers.filter((a) => byKey[a.key]?.email && (a.level === "unsure" || (a.key === "wait" && reviewed && !everyone.days) || (a.key === "refresh" && a.value === "unpublished"))).filter((a) => reviewed || !["wait", "cost"].includes(a.key) || speed === "unclear").map((a) => byKey[a.key].email!);
+  const unknown = answers.filter((a) => byKey[a.key]?.email && (a.level === "unsure" || (a.key === "wait" && reviewed && !everyone.days))).filter((a) => reviewed || !["wait", "cost"].includes(a.key) || speed === "unclear").map((a) => byKey[a.key].email!);
   const email = speed === "no-app" && !is("oauth", "none") ? undefined : unknown.length || talk ? letter(n, unknown.length ? unknown : [byKey.create.email!, byKey.wait.email!]) : undefined;
 
   return {

@@ -12,14 +12,21 @@ export function clean(s: string) {
     .trim();
 }
 
+/** "| Connections | 5 | 50 |" becomes "Connections: 5, 50", so a table can be quoted too. */
+function row(raw: string) {
+  if ((raw.match(/\|/g)?.length ?? 0) < 2) return raw;
+  const cells = raw.split("|").map((c) => c.trim()).filter((c) => c && !/^[-: ]+$/.test(c));
+  return cells.length > 1 ? `${cells[0]}: ${cells.slice(1).join(", ")}` : cells.join("");
+}
+
 /** Sentences and table rows worth quoting. */
 export function toLines(page: string): string[] {
   const out: string[] = [];
   for (const raw of page.split(/\n+|\s\.\.\.\s/)) {
-    const line = clean(raw.replace(/^\s*[-+>|]+\s*/, "").replace(/\s*\|\s*/g, " | "));
+    const line = clean(row(raw).replace(/^\s*[-+>|]+\s*/, ""));
     for (const s of line.split(/(?<=[.!?])\s+(?=[A-Z“"'(])/)) {
       const t = s.replace(/^[\s|•:.-]+|[\s|]+$/g, "");
-      if (t.length >= 24 && t.length <= 420 && (t.match(/\|/g)?.length ?? 0) < 4) out.push(t);
+      if (t.length >= 24 && t.length <= 420) out.push(t);
     }
   }
   return [...new Set(out)];

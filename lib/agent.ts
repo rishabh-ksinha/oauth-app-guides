@@ -11,7 +11,7 @@ import { onPage, tryProvider } from "./checks.ts";
 import { compose } from "./compose.ts";
 import { identify, isOfficial, type App } from "./identify.ts";
 import { MAIN, QUESTIONS, type Question } from "./questions.ts";
-import { shortQuote, squash, toLines } from "./text.ts";
+import { shortQuote, toLines } from "./text.ts";
 import type { Answer, Guide, LogLine, Source } from "./types.ts";
 import { Web, type Page, type Pick } from "./web.ts";
 
@@ -90,15 +90,39 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
   }
   yield say("doubt", doubts.length ? `Went back over the main ones using only ${n}'s pages. Changed or doubted: ${doubts.join("; ")}` : `Went back over the main ones using only ${n}'s pages. Nothing changed`);
 
-  // 5. A line for each answer, from the provider's own pages.
-  const WITH_LINE = QUESTIONS.filter((q) => q.proof && settled[q.key].value !== "unsure" && settled[q.key].value !== "no");
-  const claim = (q: Question) => q.key === "wait" ? `Which line says how long ${n}'s review, verification, certification or approval of an app takes?`
-    : `Which line best shows this about ${n}: “${q.options ? q.options[settled[q.key].value] : q.ask}”`;
-  const lineSets = Object.fromEntries(WITH_LINE.map((q) => {
-    const all = theirs.flatMap((p) => p.lines).filter((l) => q.proof!.test(l) && (q.key !== "wait" || /review|approv|verif|certif|process|submi|respon|go[- ]?live/i.test(l)));
-    return [q.key, { ask: claim(q), lines: [...new Set(all)].slice(0, 16) }];
-  }));
-  const chosen = await web.choose({ provider: n }, lineSets).catch(() => ({}) as Awaited<ReturnType<Web["choose"]>>);
+  // 5. A line for each answer, from the provider's own pages. Where there isn't one, look again for just that.
+  const lineFor = async (keys: string[]) => {
+    const sets = Object.fromEntries(QUESTIONS.filter((q) => keys.includes(q.key) && q.proof && !["unsure", "no", "unpublished", "no_review"].includes(settled[q.key].value) || (q.key === "wait" && keys.includes("wait"))).map((q) => {
+      const about = q.key === "wait" ? /review|approv|verif|certif|process|submi|respon|go[- ]?live/i : /./;
+      const lines = [...new Set(theirs.flatMap((p) => p.lines))].filter((l) => q.proof!.test(l) && about.test(l));
+      return [q.key, { ask: claim(n, q, settled[q.key].value), lines: lines.sort((x, y) => weight(q, y) - weight(q, x)).slice(0, 18) }];
+    }));
+    return web.choose({ provider: n }, sets).catch(() => ({}) as Awaited<ReturnType<Web["choose"]>>);
+  };
+  const chosen = await lineFor(QUESTIONS.map((q) => q.key));
+  const thin = MAIN.filter((q) => q.key !== "oauth" && (settled[q.key].confidence < 0.7 || !chosen[q.key] || chosen[q.key]!.confidence < 0.4) && !(q.key === "wait" && settled.gate.value === "none" && settled.gate.confidence > 0.8)).slice(0, 4);
+  if (thin.length) {
+    yield say("doubt", `Not enough on ${thin.map((q) => TOPIC[q.key]).join(", ")}. Looking again for just that`);
+    const again = await Promise.all(thin.map((q) => web.search(`${n}: ${q.ask}`, [`${n} ${WORDS[q.key][0]}`, `${site} ${WORDS[q.key][1]}`]).catch(() => [] as Page[])));
+    const fresh = again.flat().filter((p) => isOfficial(p.url, app.brand));
+    for (const p of again.flat()) {
+      const old = pages.get(p.url);
+      pages.set(p.url, old ? { ...old, text: `${old.text}\n${p.text}` } : p);
+    }
+    for (const p of fresh) {
+      const old = theirs.find((t) => t.url === p.url);
+      if (old) old.lines = [...new Set([...old.lines, ...toLines(p.text)])]; else theirs.push({ url: p.url, lines: toLines(p.text) });
+    }
+    const pile = thin.flatMap((q) => theirs.flatMap((p) => p.lines.filter((l) => q.proof!.test(l)).slice(0, 6)).sort((x, y) => weight(q, y) - weight(q, x)).slice(0, 22));
+    const third = await web.decide({ ...state, [`lines_from_${app.brand}_own_pages`]: [...new Set(pile)] }, thin).then((r) => r.picks).catch(() => ({}) as typeof first);
+    for (const q of thin) {
+      const c = (third as typeof first)[q.key], now = settled[q.key];
+      if (!c) continue;
+      if (c.value === now.value) settled[q.key] = { ...now, confidence: Math.max(now.confidence, c.confidence) };
+      else if (c.confidence > now.confidence + 0.1) settled[q.key] = { value: c.value, confidence: c.confidence * 0.85, note: "Pages disagree on this one." };
+    }
+    Object.assign(chosen, Object.fromEntries(Object.entries(await lineFor(thin.map((q) => q.key))).filter(([, v]) => v)));
+  }
   const where = (line: string) => theirs.find((p) => p.lines.includes(line))!.url;
   const proof: Record<string, Source> = {};
   await Promise.all(Object.entries(chosen).map(async ([key, c]) => {
@@ -140,6 +164,21 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
   yield { guide };
 }
 
+const TOPIC: Record<string, string> = { create: "how to get a client ID", sandbox: "testing before approval", gate: "what stands in the way of real customers", wait: "how long approval takes", cost: "what it costs" };
+const WORDS: Record<string, [string, string]> = {
+  create: ["how to register an OAuth application", "create new app client ID secret"],
+  sandbox: ["free sandbox or developer test account", "sandbox developer account test"],
+  gate: ["unverified app limit before approval production customers", "app approval required publish customers limit"],
+  wait: ["app review how many days or weeks", "review takes business days weeks approval"],
+  cost: ["developer API pricing fee for apps", "pricing developer plan API access fee"],
+};
+
+const claim = (n: string, q: Question, value: string) => q.key === "wait" ? `Which line says how long ${n}'s review, verification, certification or approval of a developer's app takes?`
+  : `Which line best shows this about ${n}: “${q.options ? q.options[value] : q.ask}”`;
+
+/** Lines with a number or a rule in them make better proof than marketing. */
+const weight = (q: Question, l: string) => (l.match(new RegExp(q.proof!.source, "gi"))?.length ?? 0) + (/\d/.test(l) ? 1 : 0) + (/\b(must|need|required?|only|until|before|limit|maximum|cannot|can't)\b/i.test(l) ? 1 : 0) - (l.length > 260 ? 1 : 0) - (/\?$/.test(l) ? 1 : 0);
+
 /** The page where you'd click "create app": a link on their own site that looks like a developer console. */
 function portal(app: App, pages: Page[]): string | undefined {
   const links = pages.flatMap((p) => [...p.text.matchAll(/\[([^\]]{2,60})\]\((https:\/\/[^)\s]+)\)/g)].map((m) => ({ label: m[1], url: m[2].replace(/[?#].*$/, "") })));
@@ -154,4 +193,3 @@ function portal(app: App, pages: Page[]): string | undefined {
   return best && best.s >= 4 ? best.url : undefined;
 }
 
-export { squash };
