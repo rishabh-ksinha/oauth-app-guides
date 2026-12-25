@@ -1,0 +1,28 @@
+import { investigate } from "../../../lib/agent.ts";
+import { byKey } from "../../../lib/questions.ts";
+export const maxDuration = 300;
+export const dynamic = "force-dynamic";
+export async function GET(req: Request) {
+  const q = new URL(req.url).searchParams;
+  const out: string[] = [];
+  const one = async (name: string) => {
+    const t = Date.now(); const o: string[] = [];
+    try {
+      for await (const e of investigate(name)) {
+        if ("log" in e) { if (q.has("log")) o.push(`  ${((Date.now() - t) / 1000).toFixed(1)}s ${e.log.text}${e.log.url ? `  ${e.log.url}` : ""}`); }
+        else if ("error" in e) o.push(`!! ${name}: ${e.error}`);
+        else if (q.has("json")) o.push(JSON.stringify(e.guide));
+        else {
+          const g = e.guide;
+          o.push(`== ${g.name} | ${g.website} | ${g.speed} | everyone: ${g.everyone.text} (${g.everyone.from}) | ${((Date.now() - t) / 1000).toFixed(1)}s`);
+          for (const a of g.answers.filter((a) => byKey[a.key].main || (a.level !== "unsure" && a.value !== "no"))) o.push(`   ${a.key.padEnd(9)} ${a.value.padEnd(12)} ${a.confidence.toFixed(2)} ${a.level.padEnd(7)} ${a.source?.quote ? `“${a.source.quote}”${a.source.onPage ? " [seen]" : a.source.onPage === false ? " [NOT on page]" : ""}` : ""} ${a.source?.url ?? ""}${a.note ? " !" : ""}`);
+          o.push(`   needs: ${g.needs.join(", ") || "-"} | portal: ${g.steps[0]?.link?.url} | shortcuts: ${g.shortcuts.length} | checks: ${g.checks.map((c) => `${c.ok ? "ok" : "no"} ${c.url}`).join("; ")} | asks: ${g.unknown.length}`);
+        }
+      }
+    } catch (e) { o.push(`xx ${name}: ${e instanceof Error ? e.stack?.slice(0, 600) : e}`); }
+    out.push(o.join("\n"));
+  };
+  const names = (q.get("apps") ?? "Procore").split(",");
+  for (let i = 0; i < names.length; i += 3) await Promise.all(names.slice(i, i + 3).map(one));
+  return new Response(out.join("\n\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
+}

@@ -1,0 +1,80 @@
+// Plain text work: splitting pages into lines, trimming a quote, reading a waiting time out of a sentence.
+
+export const squash = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "");
+
+export function clean(s: string) {
+  return s
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[*_`#\\]+/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Sentences and table rows worth quoting. */
+export function toLines(page: string): string[] {
+  const out: string[] = [];
+  for (const raw of page.split(/\n+|\s\.\.\.\s/)) {
+    const line = clean(raw.replace(/^\s*[-+>|]+\s*/, "").replace(/\s*\|\s*/g, " | "));
+    for (const s of line.split(/(?<=[.!?])\s+(?=[A-Z“"'(])/)) {
+      const t = s.replace(/^[\s|•:.-]+|[\s|]+$/g, "");
+      if (t.length >= 24 && t.length <= 420 && (t.match(/\|/g)?.length ?? 0) < 4) out.push(t);
+    }
+  }
+  return [...new Set(out)];
+}
+
+/** At most 14 words, centred on the part that matters. Links carry people to the rest. */
+export function shortQuote(line: string, hit?: RegExp, max = 14): string {
+  const words = line.split(" ");
+  if (words.length <= max) return line;
+  const at = hit ? line.slice(0, Math.max(0, line.search(hit))).split(" ").length - 1 : 0;
+  const start = Math.max(0, Math.min(at - 4, words.length - max));
+  const cut = words.slice(start, start + max).join(" ").replace(/[,;:(–-]+$/, "");
+  return `${start ? "…" : ""}${cut}${start + max < words.length ? "…" : ""}`;
+}
+
+const NUM: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, ten: 10, twelve: 12 };
+const VAGUE: Record<string, [number, number]> = { couple: [2, 3], few: [2, 4], several: [3, 6] };
+const UNIT: Record<string, number> = { hour: 1 / 24, day: 1, week: 7, month: 30 };
+const N = "(\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|ten|twelve|few|several|couple)";
+
+const SPAN = new RegExp(`(up to|within|less than|under|at least|minimum of|around|about)?\\s*(?:an?\\s+)?${N}(?:\\s*(?:-|–|—|to|or|and)\\s*${N})?\\s*(?:of\\s+)?(business|working)?[\\s-]*(hour|day|week|month)s?\\b`, "i");
+
+/** The waiting time in the provider's own words: "24–48 hours", "several weeks". */
+export const span = (line: string) => line.match(SPAN)?.[0].trim() ?? null;
+
+/** The same as days, for drawing: "24–48 hours" gives [1, 2], "up to 10 business days" gives [1, 14]. */
+export function days(line: string): [number, number] | null {
+  const m = line.toLowerCase().match(SPAN);
+  if (!m) return null;
+  if (VAGUE[m[2]]) return VAGUE[m[2]].map((n) => Math.max(1, Math.round(n * UNIT[m[5]]))) as [number, number];
+  const n = (s?: string) => (s === undefined ? undefined : NUM[s] ?? Number(s));
+  const each = UNIT[m[5]] * (m[4] && m[5] === "day" ? 1.4 : 1);
+  const lo = n(m[2])! * each;
+  const hi = (n(m[3]) ?? n(m[2]))! * each;
+  const from = m[3] || !/up to|within|less than|under/.test(m[1] ?? "") ? lo : Math.min(1, lo);
+  return [Math.max(1, Math.round(from)), Math.max(1, Math.round(hi))];
+}
+
+/** [28, 42] gives "4 to 6 weeks". */
+export function sayDays([a, b]: [number, number]): string {
+  const unit = (d: number): [number, string] => (d < 14 ? [d, "day"] : d < 70 ? [Math.round(d / 7), "week"] : [Math.round(d / 30), "month"]);
+  const [x, ux] = unit(a), [y, uy] = unit(b);
+  const s = (n: number, u: string) => `${n} ${u}${n === 1 ? "" : "s"}`;
+  if (a === b) return s(y, uy);
+  if (ux === uy) return x === y ? s(y, uy) : `${x} to ${s(y, uy)}`;
+  if (a <= 1) return `up to ${s(y, uy)}`;
+  return `${s(x, ux)} to ${s(y, uy)}`;
+}
+
+export function sayMinutes([a, b]: [number, number]): string {
+  const one = (m: number) => (m < 60 ? `${m} min` : m < 480 ? `${+(m / 60).toFixed(m % 60 ? 1 : 0)} hour${m === 60 ? "" : "s"}` : `${+(m / 480).toFixed(m % 480 ? 1 : 0)} day${m === 480 ? "" : "s"}`);
+  if (a === b) return one(a);
+  const [x, y] = [one(a), one(b)];
+  const [n, u] = x.split(" "), v = y.split(" ")[1];
+  return u.replace(/s$/, "") === v.replace(/s$/, "") ? `${n} to ${y}` : `${x} to ${y}`;
+}
+
+export const slugify = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);

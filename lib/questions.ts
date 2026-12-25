@@ -1,0 +1,164 @@
+// Every app gets the same questions. The model may only pick one of the listed answers, or refuse.
+// It never writes a sentence of the guide, so a page it reads can't put words in our mouth.
+
+export type Question = {
+  key: string;
+  group: "start" | "live" | "review" | "tech";
+  short: string; // how the question reads in the guide
+  ask: string; // how we ask the model
+  options?: Record<string, string>; // missing = a yes/no question
+  main?: boolean; // the guide leans on this one, so we look twice and want a line from the provider
+  proof?: RegExp; // what a line that proves it tends to contain
+  email?: string; // what to ask the provider if nobody publishes the answer
+};
+
+const time = /\b(\d+|one|two|three|four|five|six|few|several|couple of)\s*(?:-|–|to|or)?\s*(?:\d+|two|three|four|five|six|eight|ten)?\s*(?:business|working|calendar)?\s*(hours?|days?|weeks?|months?)\b/i;
+
+export const QUESTIONS: Question[] = [
+  {
+    key: "oauth", group: "start", main: true,
+    short: "Can outside products connect with OAuth?",
+    ask: "Can a third-party product connect its customers' accounts at this provider through an OAuth 2.0 sign-in and consent screen?",
+    options: {
+      user: "Yes. Users of a third-party product can sign in and approve access through OAuth 2.0",
+      server: "Only server-to-server OAuth, with a client ID and secret made inside each customer's own account",
+      key: "No. Only API keys, personal tokens or basic authentication",
+      none: "There is no public API for outside developers",
+    },
+    proof: /oauth|authorization code/i,
+    email: "Do you support OAuth 2.0 (authorization code) for third-party products?",
+  },
+  {
+    key: "create", group: "start", main: true,
+    short: "How do you get a client ID?",
+    ask: "How does an outside software developer get an OAuth client ID and client secret for this provider?",
+    options: {
+      self: "Any developer can create the OAuth app themselves in a developer portal or account settings, right away",
+      paid: "The developer creates it themselves, but only with a paid plan or paid account of the product",
+      request: "The developer has to email, fill in a request form or contact the provider, and wait to be given access",
+      partner: "The developer first has to join a partner programme or sign a partner agreement",
+    },
+    proof: /(creat|regist|new|generat|request|apply|contact).{0,60}(app\b|application|integration|client|credential|key|partner|access)|client id|developer (portal|account|cent|console)/i,
+    email: "How do we get a client ID and secret for a product that serves many of your customers?",
+  },
+  {
+    key: "sandbox", group: "start", main: true,
+    short: "Can you test before any approval?",
+    ask: "A developer can test the OAuth sign-in for free, with a sandbox, demo, trial or developer account, before any review or approval.",
+    proof: /sandbox|demo|developer account|test (account|compan|user|org|environment|store)|trial|development (store|account|mode)/i,
+    email: "Is there a sandbox or test account we can use before approval?",
+  },
+  {
+    key: "gate", group: "live", main: true,
+    short: "What stands between you and real customers?",
+    ask: "What has to happen before customers of many different companies can connect through this OAuth app in production?",
+    options: {
+      none: "Nothing. The app works for any customer as soon as it is created",
+      cap: "It works for a limited number of users, installs or connections until the provider verifies, certifies or approves it, or until a higher tier is bought",
+      review: "The provider has to review or approve the app before any outside customer can connect",
+      security: "The provider requires a security assessment or penetration test on top of a review",
+      admin: "There is no provider review, but an administrator at each customer has to approve or install the app",
+    },
+    proof: /review|approv|verif|certif|publish|unverified|uncertified|go[- ]?live|promot|maximum|limited to|up to|any (user|customer|account)/i,
+    email: "What has to happen before customers outside our company can connect? Is there a review?",
+  },
+  {
+    key: "wait", group: "live", main: true,
+    short: "How long does approval take?",
+    ask: "How long does the provider say its app review, verification, certification or approval takes?",
+    options: {
+      no_review: "There is no review or approval by the provider",
+      days: "Up to one week",
+      weeks2: "One to two weeks",
+      weeks6: "Two to six weeks",
+      longer: "More than six weeks",
+      unpublished: "The provider does not publish how long it takes",
+    },
+    proof: time,
+    email: "How long does the review usually take, from sending it to going live?",
+  },
+  {
+    key: "cost", group: "live", main: true,
+    short: "What does going live cost?",
+    ask: "What does the provider charge a developer for running an OAuth app that other companies' accounts connect to?",
+    options: {
+      free: "Nothing",
+      plan: "A paid plan or subscription of the product is needed",
+      api: "API usage, connections or a developer tier are charged for",
+      review: "A review, listing or partner fee",
+      security: "The developer has to pay for a security assessment",
+      unpublished: "The provider does not say",
+    },
+    proof: /[$€£]\s?\d|\bfee\b|\bfree\b|no charge|pricing|paid (plan|account|tier)|subscription|per month/i,
+    email: "Is there any fee for the app, the review or API use?",
+  },
+  {
+    key: "admin", group: "live",
+    short: "Does each customer's admin have to approve?",
+    ask: "At each customer company, an administrator has to approve, install or enable the app before ordinary users can connect.",
+    proof: /(admin|administrator|account owner).{0,80}(approv|consent|install|enabl|allow|authori|permission)/i,
+  },
+  {
+    key: "listing", group: "live",
+    short: "Do you have to be in their marketplace?",
+    ask: "The app has to be listed in the provider's marketplace or app store before outside customers can connect to it.",
+  },
+  {
+    key: "switch", group: "live",
+    short: "Are live keys separate from test keys?",
+    ask: "Going live needs separate production credentials, or a go-live or promotion step after testing.",
+    proof: /(production|live) (key|credential|client|environment|account|app)|go[- ]?live|promot/i,
+  },
+  { key: "video", group: "review", short: "a screen recording of the connection working", ask: "The provider's app review asks for a demo video or screen recording." },
+  { key: "privacy", group: "review", short: "a public privacy policy", ask: "The provider asks for a public privacy policy URL before it approves an app." },
+  { key: "domain", group: "review", short: "proof that you own your domain", ask: "The provider asks the developer to verify ownership of a web domain before it approves an app." },
+  { key: "business", group: "review", short: "proof that your company is registered", ask: "The provider asks for proof of a registered business, or a company verification, before it approves an app." },
+  { key: "login", group: "review", short: "a test login for their reviewer", ask: "The provider's reviewers ask for a test account or login so they can try the app." },
+  { key: "customers", group: "review", short: "a minimum number of live customers", ask: "The provider asks for a minimum number of live customers, installs or connections before a developer can apply for approval." },
+  { key: "security", group: "review", short: "a security questionnaire or test", ask: "The provider asks for a security questionnaire, security assessment or penetration test before it approves an app." },
+  {
+    key: "scopes", group: "tech",
+    short: "Do scopes have to be set on the app first?",
+    ask: "The scopes an app may ask for have to be selected on the app in the provider's portal before they can be requested.",
+  },
+  {
+    key: "special", group: "tech",
+    short: "Do some scopes need extra approval?",
+    ask: "Some scopes or API permissions need extra approval from the provider, beyond creating the app.",
+    proof: /(scope|permission).{0,80}(approv|review|request|restricted|sensitive|verif)/i,
+  },
+  {
+    key: "refresh", group: "tech",
+    short: "How long does a connection last?",
+    ask: "What happens to a user's connection over time with this provider's OAuth tokens?",
+    options: {
+      forever: "Access tokens do not expire",
+      rotates: "Access tokens expire, and every refresh returns a new refresh token that replaces the old one",
+      expires: "Refresh tokens expire after a fixed time, so users have to connect again if the app is idle too long",
+      lasting: "Access tokens expire, and one refresh token keeps working until it is revoked",
+      unpublished: "The provider's documentation does not say",
+    },
+    proof: /refresh[_ ]token|access[_ ]token.{0,60}(expir|valid|last)|expir.{0,40}(token|day|hour|minute)/i,
+    email: "How long do refresh tokens last, and do they change on each use?",
+  },
+  {
+    key: "pkce", group: "tech",
+    short: "Is PKCE needed?",
+    ask: "Does this provider's OAuth flow use PKCE (Proof Key for Code Exchange)?",
+    options: {
+      required: "PKCE is required",
+      supported: "PKCE is supported or recommended, but not required",
+      no: "PKCE is not supported or not mentioned",
+    },
+    proof: /pkce|code_challenge|proof key/i,
+  },
+  {
+    key: "hosts", group: "tech",
+    short: "Does the address change per customer?",
+    ask: "The OAuth or API web address differs by customer, for example by region, data centre or company subdomain.",
+    proof: /(region|data ?cent|subdomain|instance|account-specific|base (url|path|uri)).{0,80}(url|host|endpoint|domain|api)/i,
+  },
+];
+
+export const MAIN = QUESTIONS.filter((q) => q.main);
+export const byKey = Object.fromEntries(QUESTIONS.map((q) => [q.key, q])) as Record<string, Question>;
