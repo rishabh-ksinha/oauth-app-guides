@@ -12,24 +12,30 @@ export function clean(s: string) {
     .trim();
 }
 
-/** "| Connections | 5 | 50 |" becomes "Connections: 5, 50", so a table can be quoted too. */
-function row(raw: string) {
-  if ((raw.match(/\|/g)?.length ?? 0) < 2) return raw;
-  const cells = raw.split("|").map((c) => c.trim()).filter((c) => c && !/^[-: ]+$/.test(c));
-  return cells.length > 1 ? `${cells[0]}: ${cells.slice(1).join(", ")}` : cells.join("");
-}
+export type Line = { text: string; full: string }; // full = what the model reads. For a table row it has the column names in it
 
-/** Sentences and table rows worth quoting. */
-export function toLines(page: string): string[] {
-  const out: string[] = [];
-  for (const raw of page.split(/\n+|\s\.\.\.\s/)) {
-    const line = clean(row(raw).replace(/^\s*[-+>|]+\s*/, ""));
-    for (const s of line.split(/(?<=[.!?])\s+(?=[A-Z“"'(])/)) {
-      const t = s.replace(/^[\s|•:.-]+|[\s|]+$/g, "");
-      if (t.length >= 24 && t.length <= 420) out.push(t);
+const cellsOf = (raw: string) => raw.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map((c) => clean(c));
+
+/** Sentences and table rows worth quoting. "| Connections | 5 | 50 |" becomes "Connections: 5, 50",
+ *  and the model reads it as "Connections: Starter 5, Core 50". */
+export function toLines(page: string): Line[] {
+  const out = new Map<string, Line>();
+  const add = (text: string, full = text) => { if (full.length >= 24 && full.length <= 420) out.set(text, { text, full }); };
+  let head: string[] = [];
+  const rows = page.split(/\n+|\s\.\.\.\s/);
+  rows.forEach((raw, i) => {
+    if ((raw.match(/\|/g)?.length ?? 0) >= 2) {
+      const cells = cellsOf(raw);
+      if (cells.every((c) => /^[-: ]*$/.test(c))) return;
+      if (/^[\s|:-]+$/.test(rows[i + 1] ?? "x") && rows[i + 1].includes("-")) { head = cells; return; }
+      const [name, ...rest] = cells, label = (j: number) => (head[j + 1] && head[j + 1] !== rest[j] ? `${head[j + 1]} ` : "");
+      if (rest.some(Boolean)) add(`${name}: ${rest.filter(Boolean).join(", ")}`, `${name}: ${rest.map((c, j) => c && `${label(j)}${c}`).filter(Boolean).join(", ")}`);
+      return;
     }
-  }
-  return [...new Set(out)];
+    head = [];
+    for (const s of clean(raw.replace(/^\s*[-+>|]+\s*/, "")).split(/(?<=[.!?])\s+(?=[A-Z“"'(])/)) add(s.replace(/^[\s|•:.-]+|[\s|]+$/g, ""));
+  });
+  return [...out.values()];
 }
 
 /** At most 14 words, centred on the part that matters. Links carry people to the rest. */
@@ -65,7 +71,7 @@ export function days(line: string): [number, number] | null {
 
 /** [28, 42] gives "4 to 6 weeks". */
 export function sayDays([a, b]: [number, number]): string {
-  const unit = (d: number): [number, string] => (d < 14 && d !== 7 ? [d, "day"] : d <= 84 ? [Math.round(d / 7), "week"] : [Math.round(d / 30), "month"]);
+  const unit = (d: number): [number, string] => (d < 14 && d !== 7 ? [d, "day"] : d > 84 || d % 30 === 0 ? [Math.round(d / 30), "month"] : [Math.round(d / 7), "week"]);
   const s = (n: number, u: string) => `${n} ${u}${n === 1 ? "" : "s"}`;
   const [y, uy] = unit(b);
   if (!a) return `up to ${s(y, uy)}`;

@@ -63,7 +63,7 @@ export const QUESTIONS: Question[] = [
       partner: "The developer has to sign a partner agreement or be accepted into a partner programme before outside customers can connect",
       admin: "There is no provider review, but an administrator at each customer has to approve or install the app",
     },
-    proof: /review|approv|verif|certif|publish|unverified|uncertified|go[- ]?live|promot|maximum|limited to|up to|any (user|customer|account)/i,
+    proof: /review|approv|verif|certif|publish|unverified|uncertified|go[- ]?live|promot|maximum|limited to|up to|any (user|customer|account)|partner (program|agreement)|must (join|sign|be accepted)/i,
     email: "What has to happen before customers outside our company can connect? Is there a review?",
   },
   {

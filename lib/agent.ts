@@ -11,7 +11,7 @@ import { compose, type Found } from "./compose.ts";
 import { identify, isOfficial, type App } from "./identify.ts";
 import { Busy } from "./mcp.ts";
 import { byKey, MAIN, QUESTIONS, type Question } from "./questions.ts";
-import { shortQuote, toLines } from "./text.ts";
+import { shortQuote, toLines, type Line } from "./text.ts";
 import type { Answer, Guide, LogLine, Look, Source } from "./types.ts";
 import { soft, Web, type Ask, type Page, type Reply } from "./web.ts";
 
@@ -80,17 +80,17 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
 
   // 4. The same questions, with only the provider's words in front of the model. It also picks the line that answers each one.
   const book = official().map((p) => ({ url: p.url, lines: toLines(p.text) }));
-  const linesFor = (q: Question, max = 14) => uniq(book.flatMap((p) => p.lines)).filter((l) => q.proof!.test(l) && (q.key !== "wait" || ABOUT_REVIEW.test(l))).sort((x, y) => weight(q, y) - weight(q, x)).slice(0, max);
-  const askAgain = (qs: Question[], sets: Record<string, string[]>) =>
-    soft(web.ask({ ...state, [`lines_from_${app.brand}_own_pages`]: uniq(qs.filter((q) => q.main).flatMap((q) => sets[q.key])).slice(0, 80) }, {
+  const linesFor = (q: Question, max = 14) => [...new Map(book.flatMap((p) => p.lines).map((l) => [l.text, l])).values()].filter((l) => q.proof!.test(l.full) && (q.key !== "wait" || ABOUT_REVIEW.test(l.full))).sort((x, y) => weight(q, y.full) - weight(q, x.full)).slice(0, max);
+  const askAgain = (qs: Question[], sets: Record<string, Line[]>) =>
+    soft(web.ask({ ...state, [`lines_from_${app.brand}_own_pages`]: uniq(qs.filter((q) => q.main).flatMap((q) => sets[q.key].map((l) => l.full))).slice(0, 80) }, {
       ...asksFor(qs),
       ...Object.fromEntries(qs.filter((q) => sets[q.key].length).map((q) => [`line_${q.key}`, whichLine(n, q, sets[q.key])])),
     }), NOTHING);
 
   const sets = Object.fromEntries(QUESTIONS.map((q) => [q.key, linesFor(q)]));
   const { replies: late } = await askAgain(QUESTIONS.filter((q) => q.main || sets[q.key].length), sets);
-  const line: Record<string, string> = {};
-  const takeLines = (from: Replies, lists: Record<string, string[]>) => {
+  const line: Record<string, Line> = {};
+  const takeLines = (from: Replies, lists: Record<string, Line[]>) => {
     for (const [k, list] of Object.entries(lists)) {
       const r = from[`line_${k}`];
       const l = list[Number(r?.pick.replace("line", "")) - 1];
@@ -128,7 +128,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     keep(again);
     for (const p of again.filter((x) => isOfficial(x.url, app.brand))) {
       const old = book.find((b) => b.url === p.url);
-      if (old) old.lines = uniq([...old.lines, ...toLines(p.text)]);
+      if (old) old.lines = [...old.lines, ...toLines(p.text)];
       else book.push({ url: p.url, lines: toLines(p.text) });
     }
     const more = Object.fromEntries(thin.map((q) => [q.key, linesFor(q, 16)]));
@@ -147,25 +147,25 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const doors = appLinks(official(), app);
   const limitLines = settled.gate.value === "cap" ? limitCandidates(book) : [];
   const checks: Record<string, Ask> = {
-    ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holdsUp(n, byKey[k], settled[k].value, l) }])),
-    ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.line}”` }])),
+    ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holdsUp(n, byKey[k], settled[k].value, l.full) }])),
+    ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.full}”` }])),
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
   };
   const { replies: verdict } = Object.keys(checks).length ? await soft(web.ask({ provider: n }, checks), NOTHING) : NOTHING;
   const good = Object.keys(line).filter((k) => (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
-  const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.line) && /max|limit/i.test(l.line))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
+  const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
   const door = verdict.door && verdict.door.sure >= 0.4 ? doors[Number(verdict.door.pick.replace("line", "")) - 1]?.url : undefined;
 
   // 7. Open the pages and see if the lines are there. Try the addresses.
-  const pageOf = (l: string) => book.find((p) => p.lines.includes(l))!;
-  const lines = good.map((k) => ({ url: pageOf(line[k]).url, line: line[k], nearby: pageOf(line[k]).lines.slice(0, 40) }));
+  const pageOf = (l: Line) => book.find((p) => p.lines.some((x) => x.text === l.text))!;
+  const lines = good.map((k) => ({ url: pageOf(line[k]).url, line: line[k].text, nearby: pageOf(line[k]).lines.slice(0, 40).map((l) => l.text) }));
   const signIn = signInAddress(official().map((p) => p.text).join("\n"), app.brand);
   const tried = await look({ site: app.website, signIn, lines }).catch(() => ({ seen: [], checks: [], settings: [] }));
   const proof: Record<string, Source> = {};
   good.forEach((k, i) => {
     const seen = tried.seen[i] ?? null, { url } = lines[i];
     if (seen === false) return; // we opened the page and the line isn't there any more
-    proof[k] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line[k], byKey[k].proof), ...(seen === null ? {} : { onPage: seen }) };
+    proof[k] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line[k].text, byKey[k].proof), ...(seen === null ? {} : { onPage: seen }) };
   });
   const kept = Object.keys(proof).length, dropped = Object.keys(line).length - kept, there = tried.seen.filter(Boolean).length;
   if (kept) {
@@ -184,14 +184,15 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     const page = proof[q.key] ? undefined : pageAbout(q.key);
     return {
       key: q.key, value: s.value, confidence: +s.sure.toFixed(2),
-      level: s.value === "unsure" ? "unsure" : proof[q.key] && s.sure >= 0.35 ? "quoted" : s.sure >= 0.6 ? "read" : "unsure",
+      level: s.value === "unsure" || (q.key === "wait" && !proof.wait && !["unpublished", "no_review"].includes(s.value)) ? "unsure" // a waiting time nobody wrote down is a guess
+        : proof[q.key] && s.sure >= 0.35 ? "quoted" : s.sure >= 0.6 ? "read" : "unsure",
       source: proof[q.key] ?? (page && { url: page.url, title: page.title, official: true }),
       ...(s.torn ? { note: "Pages disagree on this one." } : {}),
     };
   });
 
   const result: Found = {
-    made: state.today, app, answers, waitLine: proof.wait ? line.wait : undefined, limits, checks: tried.checks, settings: tried.settings,
+    made: state.today, app, answers, waitLine: proof.wait ? line.wait.full : undefined, limits, checks: tried.checks, settings: tried.settings,
     links: { portal: door, create: proof.create?.url ?? pageAbout("create")?.url, review: proof.wait?.url ?? proof.gate?.url ?? pageAbout("gate")?.url },
     sources: official().sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: p.title.split(/\s[|–—]\s/)[0].slice(0, 90), official: true })),
   };
@@ -222,10 +223,10 @@ const weight = (q: Question, l: string) => {
   return Math.min(3, l.match(new RegExp(q.proof!.source, "gi"))?.length ?? 0) + (/\d/.test(l) ? 1 : 0) + (/\b(must|need|required?|only|until|before|limit|maximum|cannot|can't)\b/i.test(l) ? 1 : 0) + (words <= 18 ? 1 : words > 50 ? -2 : words > 35 ? -1 : 0) - (/\?$/.test(l) ? 2 : 0);
 };
 
-const whichLine = (n: string, q: Question, lines: string[]): Ask => ({
+const whichLine = (n: string, q: Question, lines: Line[]): Ask => ({
   ask: q.key === "wait" ? `Which line says how long ${n}'s review, verification, certification or approval of a developer's app takes?`
     : q.options ? `Which of these lines from ${n}'s own site best answers this? ${q.ask}` : `Which of these lines from ${n}'s own site best shows whether this is true? ${q.ask}`,
-  options: Object.fromEntries([...lines.map((l, i) => [`line${i + 1}`, l]), ["none", "None of these lines answers it"]]),
+  options: Object.fromEntries([...lines.map((l, i) => [`line${i + 1}`, l.full]), ["none", "None of these lines answers it"]]),
 });
 
 const holdsUp = (n: string, q: Question, value: string, line: string) =>
@@ -238,11 +239,11 @@ const AFTER_NUMBER = new RegExp(`(\\d[\\d,]*)\\s+(?:\\w+\\s+){0,3}(?:${WHO})\\b`
 const TABLE_ROW = new RegExp(`^(?:\\w+ ){0,3}(?:${WHO})\\b[^:]{0,30}: *(\\d[\\d,]*),`, "i"); // "Connections: 5, 50, 1,000"
 
 /** Lines that might say how many customers fit before approval. Pages go stale, so we keep every number and who said it. */
-function limitCandidates(book: { url: string; lines: string[] }[]) {
-  const seen = book.flatMap((p) => p.lines.map((line) => ({ line, url: p.url }))).filter(({ line: l }) => TABLE_ROW.test(l) || (/maximum|limit|up to|cap(ped)?\b|only|first|more than|at most|fewer than|less than|before/i.test(l) && new RegExp(`\\b(${WHO})\\b`, "i").test(l) && !/per (second|minute|hour|day)|requests?\b|calls?\b|rate limit/i.test(l)));
+function limitCandidates(book: { url: string; lines: Line[] }[]) {
+  const seen = book.flatMap((p) => p.lines.map((l) => ({ ...l, url: p.url }))).filter(({ text: l }) => TABLE_ROW.test(l) || (/maximum|limit|up to|cap(ped)?\b|only|first|more than|at most|fewer than|less than|before/i.test(l) && new RegExp(`\\b(${WHO})\\b`, "i").test(l) && !/per (second|minute|hour|day)|requests?\b|calls?\b|rate limit/i.test(l)));
   return seen.flatMap((s) => {
-    const number = (s.line.match(TABLE_ROW) ?? s.line.match(BEFORE_NUMBER) ?? s.line.match(AFTER_NUMBER))?.[1].replace(/,/g, "");
-    return number && +number > 0 && +number <= 100_000 ? [{ ...s, number }] : [];
+    const number = (s.text.match(TABLE_ROW) ?? s.text.match(BEFORE_NUMBER) ?? s.text.match(AFTER_NUMBER))?.[1].replace(/,/g, "");
+    return number && +number > 1 && +number <= 100_000 ? [{ ...s, number }] : [];
   }).slice(0, 24);
 }
 
