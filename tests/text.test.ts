@@ -26,6 +26,7 @@ test("a table row keeps its own words, and the model gets the column names", () 
 
 test("code and long addresses never become quotes", () => {
   assert.deepEqual(toLines("GET https://example.com/oauth/authorize?response_type=code&client_id={KEY}&scope=read"), []);
+  assert.deepEqual(toLines("| https:// hostname /services/oauth2/authorize | The authorization endpoint of the instance |"), []);
 });
 
 test("quotes stay under fifteen words", () => {

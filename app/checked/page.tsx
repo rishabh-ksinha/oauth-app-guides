@@ -9,7 +9,7 @@ const SHORT: Record<string, string> = { oauth: "OAuth?", create: "Client ID", sa
 
 const LEARNED: [string, string][] = [
   ["It quoted a page that no longer exists.", "The search engine still had Xero's old limit of 25 connections. Xero took that page down, and the limit is 5. The agent now opens every page it quotes."],
-  ["It read old docs.", "Gusto's 2024 docs promise one to two weeks. The current ones don't. Docs for an API version more than a year old no longer count."],
+  ["It read old docs.", "Gusto's 2024 docs promise one to two weeks. The current ones don't. Docs and posts dated more than a year ago no longer count."],
   ["It mixed up reviews.", "For Google it quoted a Play Store review time. A second judge now reads each line before it's used."],
   ["It skipped tables.", "Limits, prices and waiting times live in tables. It now reads each row with its column names."],
   ["It missed the partner rule.", "Docusign's two-day review is the easy part. Only partners may launch an app for many customers. That's now a question of its own."],
