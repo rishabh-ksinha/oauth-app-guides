@@ -38,10 +38,12 @@ export async function* withSpare(first: () => Run, spare: () => Run, note: strin
   } catch { /* the spare gets its turn */ }
   yield { log: { kind: "doubt", text: note } };
   try {
-    yield* spare();
-  } catch {
-    yield { error: "Our server didn't answer. Try again in a minute." };
-  }
+    for await (const e of spare()) {
+      yield e;
+      if ("guide" in e || "error" in e) return;
+    }
+  } catch { /* said below */ }
+  yield { error: "We couldn't finish this one. Try again in a minute." };
 }
 
 export const generate = (app: string, serverFirst: boolean): Run => serverFirst

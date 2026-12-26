@@ -31,6 +31,9 @@ test("an app that doesn't exist isn't looked up twice", async () => {
 });
 
 test("if both fail, it says so", async () => {
-  const out = await run([new Error("a")], [new Error("b")]);
-  assert.ok("error" in out.at(-1)!);
+  for (const spare of [[new Error("b")], [step, new Error("b")], [step], []]) { // broken, or stopped halfway without a word
+    const out = await run([new Error("a")], spare);
+    assert.ok("error" in out.at(-1)!);
+    assert.equal(out.filter((e) => "error" in e).length, 1);
+  }
 });

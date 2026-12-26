@@ -162,7 +162,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     return p ? [[q.key, p]] : [];
   }));
   const wayRound = reviewed && settled.open.value === "yes";
-  const limitLines = settled.gate.value === "cap" || wayRound ? limitCandidates(book) : [];
+  const limitLines = noApp ? [] : limitCandidates(book);
   const waits = noApp ? [] : linesFor(byKey.wait, 12); // the waiting time matters most, so every line with a time in it gets read
   const checks: Record<string, Ask> = {
     ...Object.fromEntries(waits.map((l, i) => [`also_${i}`, { ask: holds("wait", l) }])),
@@ -191,6 +191,14 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     if (!good.includes("gate")) good.push("gate");
   }
   const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
+  // "Up to 25 accounts until it's listed" beats whatever the model picked. It's written down, and it's what a developer hits first.
+  const cap = limitLines.map((l, i) => ({ l, yes: verdict[`limit_${i}`]?.yes ?? 0 })).sort((a, b) => b.yes - a.yes)[0];
+  if (cap && ((["none", "admin"].includes(settled.gate.value) && cap.yes >= 0.8) || (settled.gate.value === "review" && cap.yes >= 0.85))) {
+    settled.gate = { value: "cap", sure: cap.yes * 0.9, torn: true };
+    line.gate = cap.l;
+    if (!good.includes("gate")) good.push("gate");
+    yield say("doubt", `${own(n)} pages put a limit on new apps: ${cap.l.number}. That comes first`);
+  }
   // A strong line settles it. So does one good enough to quote, if both rounds of questions already said yes.
   const said = verdict.true_open?.yes ?? 0, twice = early.open?.pick === "yes" && late.open?.pick === "yes" && settled.open.sure >= 0.8;
   const skips = wayRound && settled.gate.value !== "partner" && (said >= 0.75 || (said >= 0.6 && twice));
@@ -225,7 +233,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   } else yield say("check", `No line on ${own(n)} pages is good enough to quote`);
   for (const k of ["gate", "wait", "cost"]) if (proof[k]) yield say("read", `${n} says: “${proof[k].quote}”`, proof[k].url);
   const numbers = uniq(limits.map((l) => l.number));
-  if (numbers.length > 1) yield say("doubt", `${own(n)} own pages disagree on the limit: ${numbers.join(" or ")}`);
+  if (numbers.length > 1 && settled.gate.value === "cap") yield say("doubt", `${own(n)} own pages disagree on the limit: ${numbers.join(" or ")}`);
   for (const c of tried.checks) yield say("check", c.text, c.url);
 
   // The provider's own number beats the range the model picked.
@@ -307,8 +315,11 @@ function limitCandidates(book: { url: string; lines: Line[] }[]) {
   return seen.flatMap((s) => {
     const number = (s.text.match(TABLE_ROW) ?? s.text.match(BEFORE_NUMBER) ?? s.text.match(AFTER_NUMBER))?.[1].replace(/,/g, "");
     return number && +number > 1 && +number <= 100_000 ? [{ ...s, number }] : [];
-  }).slice(0, 24);
+  }).sort((a, b) => fit(b.text) - fit(a.text)).slice(0, 16);
 }
+
+/** Lines about apps nobody has approved yet come first. Lines about file sizes and seats come last. */
+const fit = (l: string) => (/\b(before|until|prior to|un(?:verified|certified|listed|approved)|not (?:been |yet )*(?:verified|approved|listed)|development mode|new apps?|starter|free|testing)\b/i.test(l) ? 2 : 0) + (/\b(app|apps|integration|client)\b/i.test(l) ? 1 : 0) + (/install|connect|authori[sz]/i.test(l) ? 1 : 0) - (/\b(characters?|bytes?|[MK]B|fields?|records?|webhooks?|scopes?|redirect|seats?|per page|test accounts?)\b/i.test(l) ? 2 : 0);
 
 /** Links on the provider's own pages that might open the "create app" page. */
 function appLinks(pages: Page[], app: App) {

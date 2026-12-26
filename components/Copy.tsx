@@ -18,7 +18,11 @@ export function Copy({ label, text, main }: { label: string; text?: string; main
         setTimeout(() => setDone(""), 2500);
       }}
     >
-      <span aria-live="polite">{done === "yes" ? "Copied" : done === "no" ? "Copying was blocked" : label}</span>
+      {/* every label takes up its space, so nothing beside the button moves when it changes */}
+      <span className="swap">
+        {[["", label], ["yes", "Copied"], ["no", "Not copied"]].map(([when, says]) => <span key={when} aria-hidden={done !== when}>{says}</span>)}
+      </span>
+      <span className="hidden" aria-live="polite">{done === "yes" ? "Copied" : done === "no" ? "Not copied. The browser blocked it." : ""}</span>
     </button>
   );
 }

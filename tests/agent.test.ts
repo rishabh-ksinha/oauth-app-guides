@@ -111,6 +111,18 @@ test("a review you can skip isn't in the way", async () => {
   assert.equal((await run(web(["limit", "open?"]))).guide!.speed, "today"); // half a doubt about the line, but both rounds said yes
 });
 
+test("a written limit beats the model's guess about what's in the way", async () => {
+  const speed = async (gate: string, distrust: string[] = []) => (await run(new FakeWeb({ ...CAPPED, gate, open: "no" }, {}, distrust))).guide!;
+  for (const gate of ["none", "admin", "review"]) {
+    const g = await speed(gate);
+    assert.equal(g.speed, "capped", gate);
+    assert.equal(g.limit?.text, "25 before approval");
+    assert.match(g.answers.find((x) => x.key === "gate")!.source!.quote!, /limited to 25/);
+  }
+  assert.equal((await speed("admin", ["limit"])).speed, "admin"); // no line we believe
+  assert.equal((await speed("partner")).speed, "partner"); // a partner agreement is still the bigger step
+});
+
 test("no OAuth means no app to create", async () => {
   const { guide: g } = await run(new FakeWeb({ ...CAPPED, oauth: "key" }));
   assert.equal(g!.speed, "no-app");
