@@ -120,7 +120,8 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   yield say("doubt", doubts.length ? `Asked again with only ${n}'s own words. Changed or doubted: ${doubts.join("; ")}` : `Asked again with only ${n}'s own words. Nothing changed`);
 
   // 5. Look again where a main answer has no line behind it.
-  const thin = MAIN.filter((q) => q.key !== "oauth" && (settled[q.key].sure < 0.7 || !line[q.key]) && !(q.key === "wait" && ["none", "admin"].includes(settled.gate.value) && settled.gate.sure > 0.7)).slice(0, 3);
+  const noApp = ["key", "none", "server"].includes(settled.oauth.value) && settled.oauth.sure >= 0.7;
+  const thin = noApp ? [] : MAIN.filter((q) => q.key !== "oauth" && (settled[q.key].sure < 0.7 || !line[q.key]) && !(q.key === "wait" && ["none", "admin"].includes(settled.gate.value) && settled.gate.sure > 0.7)).slice(0, 3);
   if (thin.length) {
     yield say("doubt", `Not enough on ${thin.map((q) => TOPIC[q.key][0]).join(", ")}. Looking again for just that`);
     const again = (await Promise.all(thin.map((q) => soft(web.search(`${n} ${TOPIC[q.key][1]}`, first), [])))).flat();
@@ -145,11 +146,12 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   //    Google OAuth guide. The same call finds the "create app" link and the customer limit.
   const doors = appLinks(official(), app);
   const limitLines = settled.gate.value === "cap" ? limitCandidates(book) : [];
-  const { replies: verdict } = await soft(web.ask({ provider: n }, {
+  const checks: Record<string, Ask> = {
     ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holdsUp(n, byKey[k], settled[k].value, l) }])),
     ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.line}”` }])),
-    ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own OAuth app at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
-  }), NOTHING);
+    ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
+  };
+  const { replies: verdict } = Object.keys(checks).length ? await soft(web.ask({ provider: n }, checks), NOTHING) : NOTHING;
   const good = Object.keys(line).filter((k) => (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
   const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.line) && /max|limit/i.test(l.line))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
   const door = verdict.door && verdict.door.sure >= 0.4 ? doors[Number(verdict.door.pick.replace("line", "")) - 1]?.url : undefined;
@@ -166,7 +168,10 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     proof[k] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line[k], byKey[k].proof), ...(seen === null ? {} : { onPage: seen }) };
   });
   const kept = Object.keys(proof).length, dropped = Object.keys(line).length - kept, there = tried.seen.filter(Boolean).length;
-  yield say("check", `Kept ${kept} lines from ${n}'s own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}. Opened the pages and saw ${there} of them there`);
+  if (kept) {
+    yield say("check", `Kept ${kept} line${kept > 1 ? "s" : ""} from ${n}'s own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}`);
+    yield say("check", there ? `Opened the pages ourselves and found ${there} of the ${kept} there` : `Their pages only load in a browser, so the wording comes through the search service`);
+  } else yield say("check", `No line on ${n}'s pages is good enough to quote`);
   for (const k of ["gate", "wait", "cost"]) if (proof[k]) yield say("read", `${n} says: “${proof[k].quote}”`, proof[k].url);
   const numbers = uniq(limits.map((l) => l.number));
   if (numbers.length > 1) yield say("doubt", `${n}'s own pages disagree on the limit: ${numbers.join(" or ")}`);

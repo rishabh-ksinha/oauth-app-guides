@@ -61,7 +61,8 @@ export async function identify(input: string, web: Web): Promise<App | null> {
     pages.forEach((p, i) => {
       const root = rootOf(new URL(p.url).hostname);
       const b = squash(brandOf(root));
-      const close = b === want ? 6 : b.includes(want) || want.includes(b) ? (b.length > 3 ? 3 : 1) : mine.length || squash(p.title).includes(want) ? 0.5 : 0;
+      const part = b.length >= want.length * 0.6 || b === squash(typed.split(" ")[0]) || mine.length > 0;
+      const close = b === want ? 6 : (want.length > 3 ? b.includes(want) : b.startsWith(want)) || (b.length > 2 && want.includes(b) && part) ? 3 : mine.length || squash(p.title).includes(want) ? 0.5 : 0;
       if (!close) return; // a made-up name finds pages too, just not about it
       if (/^(github|medium|reddit|youtube|wikipedia|linkedin|stackoverflow|npmjs|composio|nango|zapier|apideck|merge|pipedream|postman|g2)\./.test(root) && close < 6) return;
       score.set(root, (score.get(root) ?? 0) + close + 1 / (i + 2));

@@ -4,21 +4,31 @@ import { htmlToText, open } from "./net.ts";
 import { squash } from "./text.ts";
 import type { Look, Settings } from "./types.ts";
 
-/** True, false, or null when we can't read the page ourselves. Many docs only load in a browser. */
-async function onPage(html: string | null, line: string, nearby: string[]): Promise<boolean | null> {
-  if (html === null) return null;
-  const text = squash(htmlToText(html) + " " + html.replace(/\\u003[ce]|\\n|\\/g, " "));
-  if (text.includes(squash(line))) return true;
-  return nearby.some((o) => o !== line && text.includes(squash(o))) ? false : null;
+type Seen = { text: string; moved: boolean } | null;
+const path = (u: string) => new URL(u).pathname.toLowerCase().replace(/\/(en|en-us|en-gb)(?=\/|$)|\.(html?|md)$|\/+$/g, "");
+
+/** True, false, or null when we can't read the page ourselves. Many docs only load in a browser.
+ *  False also covers a page that now lands somewhere else: search engines keep serving pages the provider took down. */
+function onPage(page: Seen, line: string, nearby: string[]): boolean | null {
+  if (!page) return null;
+  if (page.text.includes(squash(line))) return true;
+  return page.moved || nearby.some((o) => o !== line && page.text.includes(squash(o))) ? false : null;
+}
+
+async function visit(url: string): Promise<Seen> {
+  const p = await open(url).catch(() => null);
+  if (p?.status === 404 || p?.status === 410) return { text: "", moved: true };
+  if (p?.status !== 200) return null;
+  return { text: squash(htmlToText(p.text) + " " + p.text.replace(/\\u003[ce]|\\n|\\/g, " ")), moved: path(p.url) !== path(url) };
 }
 
 export const look: Look = async ({ site, signIn, lines }) => {
-  const pages = new Map<string, Promise<string | null>>();
-  for (const { url } of lines) if (!pages.has(url)) pages.set(url, open(url).then((p) => (p.status === 200 ? p.text : null)).catch(() => null));
+  const pages = new Map<string, Promise<Seen>>();
+  for (const { url } of lines) if (!pages.has(url)) pages.set(url, visit(url));
 
   const hosts = [...new Set([...(signIn ? [new URL(signIn).host] : []), site, `accounts.${site}`, `login.${site}`, `auth.${site}`, `api.${site}`, `mcp.${site}`])];
   const [seen, found] = await Promise.all([
-    Promise.all(lines.map(async (l) => onPage(await pages.get(l.url)!, l.line, l.nearby))),
+    Promise.all(lines.map(async (l) => onPage((await pages.get(l.url)) ?? null, l.line, l.nearby))),
     Promise.all(hosts.flatMap((host) => ["oauth-authorization-server", "openid-configuration"].map((file) => published(host, file)))),
   ]);
   const settings = found.filter((s): s is Settings => Boolean(s)).filter((s, i, all) => all.findIndex((x) => x.host === s.host) === i);
