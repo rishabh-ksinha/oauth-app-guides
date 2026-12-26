@@ -309,10 +309,13 @@ const whichLine = (n: string, q: Question, lines: Line[]): Ask => ({
   options: Object.fromEntries([...lines.map((l, i) => [`line${i + 1}`, l.full]), ["none", "None of these lines answers it"]]),
 });
 
-const holdsUp = (n: string, q: Question, value: string, line: string, page: string) =>
-  q.key === "wait" ? `This line, from ${own(n)} page “${page}”, gives the time ${n} takes to review or approve an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket. Line: “${line}”`
-  // The main lines were picked twice already. The smaller ones weren't, so they have to stand on their own.
-  : `${q.main ? `This line from ${own(n)} own site shows` : `Someone who reads only this line, from ${own(n)} own site, can tell`} that the claim is ${value === "no" ? "false" : "true"}.${q.main ? "" : " Being about the same topic isn't enough."} Claim: ${q.options ? `${q.ask} ${q.options[value]}` : q.ask} Line: “${line}”`;
+const holdsUp = (n: string, q: Question, value: string, line: string, page: string) => {
+  if (q.key === "wait") return `This line, from ${own(n)} page “${page}”, gives the time ${n} takes to review or approve an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket. Line: “${line}”`;
+  // The lines the guide leans on were picked twice already. The rest weren't, so they have to stand on their own.
+  const twice = q.main || q.key === "open" || q.key === "partner", truth = value === "no" ? "false" : "true";
+  const how = twice ? `This line from ${own(n)} own site shows that the claim is ${truth}.` : `Someone who reads only this line, from ${own(n)} own site, can tell that the claim is ${truth}. Being about the same topic isn't enough.`;
+  return `${how} Claim: ${q.options ? `${q.ask} ${q.options[value]}` : q.ask} Line: “${line}”`;
+};
 
 const linesOn = (book: { url: string; lines: Line[] }[], url: string, q: Question) => (book.find((p) => p.url === url)?.lines ?? []).filter((l) => q.proof!.test(l.full)).sort((x, y) => weight(q, y.full) - weight(q, x.full)).slice(0, 3).map((l) => l.full);
 
