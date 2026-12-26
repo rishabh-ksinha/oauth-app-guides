@@ -311,7 +311,8 @@ const whichLine = (n: string, q: Question, lines: Line[]): Ask => ({
 
 const holdsUp = (n: string, q: Question, value: string, line: string, page: string) =>
   q.key === "wait" ? `This line, from ${own(n)} page “${page}”, gives the time ${n} takes to review or approve an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket. Line: “${line}”`
-  : `Someone who reads only this line, from ${own(n)} own site, can tell that the claim is ${value === "no" ? "false" : "true"}. Being about the same topic isn't enough. Claim: ${q.options ? `${q.ask} ${q.options[value]}` : q.ask} Line: “${line}”`;
+  // The main lines were picked twice already. The smaller ones weren't, so they have to stand on their own.
+  : `${q.main ? `This line from ${own(n)} own site shows` : `Someone who reads only this line, from ${own(n)} own site, can tell`} that the claim is ${value === "no" ? "false" : "true"}.${q.main ? "" : " Being about the same topic isn't enough."} Claim: ${q.options ? `${q.ask} ${q.options[value]}` : q.ask} Line: “${line}”`;
 
 const linesOn = (book: { url: string; lines: Line[] }[], url: string, q: Question) => (book.find((p) => p.url === url)?.lines ?? []).filter((l) => q.proof!.test(l.full)).sort((x, y) => weight(q, y.full) - weight(q, x.full)).slice(0, 3).map((l) => l.full);
 
