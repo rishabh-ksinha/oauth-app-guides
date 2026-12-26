@@ -152,13 +152,15 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
 
   // 6. A second judge reads every line we'd like to quote. This is what keeps a Play Store review time out of a
   //    Google OAuth guide. The same call finds the "create app" link and the customer limit.
+  const pageOf = (l: Line) => book.find((p) => p.lines.some((x) => x.text === l.text))!;
+  const holds = (k: string, l: Line) => holdsUp(n, byKey[k], settled[k].value, l.full, titleOf(pages.get(pageOf(l).url) ?? pageOf(l)));
   const doors = appLinks(official(), app);
   const wayRound = reviewed && settled.open.value === "yes";
   const limitLines = settled.gate.value === "cap" || wayRound ? limitCandidates(book) : [];
   const waits = noApp ? [] : linesFor(byKey.wait, 12); // the waiting time matters most, so every line with a time in it gets read
   const checks: Record<string, Ask> = {
-    ...Object.fromEntries(waits.map((l, i) => [`also_${i}`, { ask: holdsUp(n, byKey.wait, "", l.full) }])),
-    ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holdsUp(n, byKey[k], settled[k].value, l.full) }])),
+    ...Object.fromEntries(waits.map((l, i) => [`also_${i}`, { ask: holds("wait", l) }])),
+    ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holds(k, l) }])),
     ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.full}”` }])),
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
   };
@@ -192,7 +194,6 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const door = verdict.door && verdict.door.sure >= 0.4 ? doors[Number(verdict.door.pick.replace("line", "")) - 1]?.url : undefined;
 
   // 7. Open the pages and see if the lines are there. Try the addresses.
-  const pageOf = (l: Line) => book.find((p) => p.lines.some((x) => x.text === l.text))!;
   const lines = good.map((k) => ({ url: pageOf(line[k]).url, line: line[k].text, nearby: pageOf(line[k]).lines.slice(0, 40).map((l) => l.text) }));
   const signIn = signInAddress(official().map((p) => p.text).join("\n"), app.brand);
   const tried = await look({ site: app.website, signIn, lines }).catch(() => ({ seen: [], checks: [], settings: [] }));
@@ -270,8 +271,8 @@ const whichLine = (n: string, q: Question, lines: Line[]): Ask => ({
   options: Object.fromEntries([...lines.map((l, i) => [`line${i + 1}`, l.full]), ["none", "None of these lines answers it"]]),
 });
 
-const holdsUp = (n: string, q: Question, value: string, line: string) =>
-  q.key === "wait" ? `This line gives the time ${n} takes to review or approve an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket. Line: “${line}”`
+const holdsUp = (n: string, q: Question, value: string, line: string, page: string) =>
+  q.key === "wait" ? `This line, from ${n}'s page “${page}”, gives the time ${n} takes to review or approve an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket. Line: “${line}”`
   : `This line from ${n}'s own site shows that the claim is ${value === "no" ? "false" : "true"}. Claim: ${q.options ? `${q.ask} ${q.options[value]}` : q.ask} Line: “${line}”`;
 
 const WHO = "users?|installs?|installations?|connections?|customers?|tenants?|accounts?|organi[sz]ations?|compan(?:y|ies)|stores?|merchants?|workspaces?|sites?|locations?|athletes?|portals?|teams?";

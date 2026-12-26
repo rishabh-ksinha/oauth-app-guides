@@ -36,3 +36,9 @@ test("a page with no title is named after its address", () => {
   assert.equal(titleOf({ url: "https://docs.attio.com/oauth", title: "Token - Attio Docs" }), "Token");
   assert.equal(titleOf({ url: "https://www.attio.com/" }), "attio.com");
 });
+
+test("a page's summary box isn't its text", () => {
+  const lines = toLines("Summary: App review explained. A 72-hour SLA and a checklist.\n\nThe response time is within 5 business days.").map((l) => l.text);
+  assert.ok(!lines.some((l) => /72-hour/.test(l)));
+  assert.ok(lines.includes("The response time is within 5 business days."));
+});

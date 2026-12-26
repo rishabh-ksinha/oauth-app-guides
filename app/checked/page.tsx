@@ -14,6 +14,7 @@ const LEARNED: [string, string][] = [
   ["It skipped tables.", "Limits, prices and waiting times live in tables. It now reads each row with its column names."],
   ["It missed the partner rule.", "Docusign's two-day review is the easy part. Only partners may launch an app for many customers. That's now a question of its own."],
   ["It told people to wait for a review they could skip.", "Pipedrive only reviews apps that go in its marketplace. A private one can go to any customer the same day. The agent now looks for a way round first."],
+  ["It took a waiting time from a summary box.", "Zoom's page says 72 hours in the summary and 5 business days in the text. The agent now reads the text, and if two times disagree it plans for the longer one."],
   ["It wrote a guide for an app I made up.", "Now it says it can't find the app and asks for a website."],
 ];
 

@@ -54,7 +54,9 @@ export function toLines(page: string): Line[] {
       return;
     }
     head = [];
-    for (const s of clean(raw.replace(/^\s*[-+>|]+\s*/, "")).split(/(?<=[.!?])\s+(?=[A-Z“"'(])/)) add(s.replace(/^[\s|•:.-]+|[\s|]+$/g, ""));
+    const text = clean(raw.replace(/^\s*[-+>|]+\s*/, ""));
+    if (/^(summary|tl;?dr|abstract)\s*:/i.test(text)) return; // the text under it is what the provider stands by
+    for (const s of text.split(/(?<=[.!?])\s+(?=[A-Z“"'(])/)) add(s.replace(/^[\s|•:.-]+|[\s|]+$/g, ""));
   });
   return [...out.values()];
 }
