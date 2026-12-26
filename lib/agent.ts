@@ -151,7 +151,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   }
 
   // 6. A second judge reads every line we'd like to quote. This is what keeps a Play Store review time out of a
-  //    Google OAuth guide. The same call finds the "create app" link and the customer limit.
+  //    Google OAuth guide. It also finds the "create app" link and the customer limit.
   const pageOf = (l: Line) => book.find((p) => p.lines.some((x) => x.text === l.text))!;
   const holds = (k: string, l: Line) => holdsUp(n, byKey[k], settled[k].value, l.full, titleOf(pages.get(pageOf(l).url) ?? pageOf(l)));
   const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : k === "wait" ? -3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (BESIDE_THE_POINT.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p; // "14 days" on a pricing page is a trial, not a review
@@ -164,14 +164,16 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const wayRound = reviewed && settled.open.value === "yes";
   const limitLines = noApp ? [] : limitCandidates(book);
   const waits = noApp ? [] : linesFor(byKey.wait, 12); // the waiting time matters most, so every line with a time in it gets read
-  const checks: Record<string, Ask> = {
+  // Three short lists and not one long one. With forty questions at once the judge gets careless:
+  // "you'll be limited to 25 installs" scored 0.42 in the long list and 0.99 in a short one.
+  const lists: Record<string, Ask>[] = [{
     ...Object.fromEntries(waits.map((l, i) => [`also_${i}`, { ask: holds("wait", l) }])),
     ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holds(k, l) }])),
+  }, {
     ...Object.fromEntries(Object.entries(about).map(([k, p]) => [`page_${k}`, { ask: showsIt(n, byKey[k], settled[k].value, titleOf(p), p.url, linesOn(book, p.url, byKey[k])) }])),
-    ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line from ${n} says how many customers, users, installs or connections an app can have before ${n} approves, verifies or lists it. Line: “${l.full}”` }])),
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
-  };
-  const { replies: verdict } = Object.keys(checks).length ? await soft(web.ask({ provider: n }, checks), NOTHING) : NOTHING;
+  }, Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line from ${n} says how many customers, users, installs or connections an app can have before ${n} approves, verifies or lists it. Line: “${l.full}”` }]))];
+  const verdict: Replies = Object.assign({}, ...(await Promise.all(lists.filter((x) => Object.keys(x).length).map((x) => soft(web.ask({ provider: n }, x), NOTHING)))).map((x) => x.replies));
   // Nothing to quote under "They don't say", unless the line is about the wait. And a "no" needs a line that says no.
   const fits = (k: string) => (settled[k].value !== "unpublished" || k === "wait") && (settled[k].value !== "no" || SAYS_NO.test(line[k].full));
   const good = Object.keys(line).filter((k) => fits(k) && (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);

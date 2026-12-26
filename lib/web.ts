@@ -1,5 +1,5 @@
 // Search and read with Exa, judge with Parallel. Both run free public MCP servers, so there's no key to set up.
-// Parallel counts calls per hour and per address, so a whole guide is written with five or six of them.
+// Parallel counts calls per hour and per address, so a whole guide is written with seven or eight of them.
 import { Busy, call } from "./mcp.ts";
 
 const EXA = "https://mcp.exa.ai/mcp";
