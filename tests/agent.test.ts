@@ -72,8 +72,8 @@ test("it doesn't point at a page that's about something else", async () => {
 
 test("a page is only linked if the judge agrees it shows the answer, and nothing is linked for “They don't say”", async () => {
   const row = async (distrust: string[], key: string, answers = {}) => (await run(new FakeWeb({ ...CAPPED, ...answers }, {}, distrust))).guide!.answers.find((a) => a.key === key)!;
-  assert.ok((await row([], "gate")).source);
-  assert.equal((await row(["pages"], "gate")).source, undefined);
+  assert.ok((await row(["limit"], "gate")).source);
+  assert.equal((await row(["limit", "pages"], "gate")).source, undefined);
   assert.equal((await row([], "wait", { wait: "unpublished" })).source, undefined);
 });
 
@@ -121,6 +121,8 @@ test("a written limit beats the model's guess about what's in the way", async ()
   }
   assert.equal((await speed("admin", ["limit"])).speed, "admin"); // no line we believe
   assert.equal((await speed("partner")).speed, "partner"); // a partner agreement is still the bigger step
+  const testers = [{ url: "https://docs.acmecrm.com/publish/review", title: "App review", text: "Before review your app is limited to 25 test users.\nPublishing requires a review from our team." }];
+  assert.equal((await run(new FakeWeb({ ...CAPPED, gate: "review", open: "no" }, {}, [], testers))).guide!.speed, "review"); // test users aren't customers
 });
 
 test("no OAuth means no app to create", async () => {

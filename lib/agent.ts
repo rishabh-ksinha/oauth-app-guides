@@ -192,21 +192,25 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     line.gate = line.partner;
     if (!good.includes("gate")) good.push("gate");
   }
-  const trust = limitLines.map((l, i) => ({ l, yes: verdict[`limit_${i}`]?.yes ?? 0 })).sort((a, b) => b.yes - a.yes), cap = trust[0];
-  const limits = trust.filter(({ l, yes }) => (yes >= 0.7 && yes >= cap.yes - 0.06) || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ l }) => ({ number: l.number, url: l.url })); // in a table of plans, the first number is the smallest plan
+  const trust = limitLines.map((l, i) => ({ l, yes: verdict[`limit_${i}`]?.yes ?? 0 })).sort((a, b) => b.yes - a.yes);
+  const limits = trust.filter(({ l, yes }) => (yes >= 0.7 && yes >= trust[0].yes - 0.04) || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ l }) => ({ number: l.number, url: l.url })); // in a table of plans, the first number is the smallest plan
   // "Up to 25 accounts until it's listed" beats whatever the model picked. It's written down, and it's what a developer hits first.
-  if (cap?.yes >= 0.9 && ["none", "admin", "review"].includes(settled.gate.value)) {
-    settled.gate = { value: "cap", sure: cap.yes * 0.9, torn: true };
-    line.gate = cap.l;
+  // A limit on test users is something else, because those aren't customers.
+  const cap = trust.find((x) => x.yes >= 0.9 && !/\b(test|sandbox|trial|development)/i.test(x.l.text))?.l;
+  if (cap && ["none", "admin", "review", "cap"].includes(settled.gate.value)) {
+    if (settled.gate.value !== "cap") {
+      settled.gate = { value: "cap", sure: 0.85, torn: true };
+      yield say("doubt", `${own(n)} pages put a limit on new apps: ${cap.number}. That comes first`);
+    }
+    line.gate = cap;
     if (!good.includes("gate")) good.push("gate");
-    yield say("doubt", `${own(n)} pages put a limit on new apps: ${cap.l.number}. That comes first`);
   }
   // A strong line settles it. So does one good enough to quote, if both rounds of questions already said yes.
   const said = verdict.true_open?.yes ?? 0, twice = early.open?.pick === "yes" && late.open?.pick === "yes" && settled.open.sure >= 0.8;
   const skips = wayRound && settled.gate.value !== "partner" && (said >= 0.75 || (said >= 0.6 && twice));
   if (skips) {
     settled.gate = { value: limits.length ? "cap" : settled.admin.value === "yes" && settled.admin.sure >= 0.6 ? "admin" : "none", sure: settled.open.sure, torn: true };
-    line.gate = line.open;
+    line.gate = cap ?? line.open;
     if (!good.includes("gate")) good.push("gate");
     yield say("doubt", `There is one. ${n} only reviews apps that go in its marketplace`);
   }
@@ -226,7 +230,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   good.forEach((k, i) => {
     const seen = tried.seen[i] ?? null, { url } = lines[i];
     if (seen === false || gone.includes(url)) return; // we opened the page and the line isn't there any more
-    proof[k] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line[k].text, byKey[k].proof), ...(seen === null ? {} : { onPage: seen }) };
+    proof[k] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line[k].text, k === "gate" && cap && line.gate === cap ? new RegExp(`\\b${cap.number}\\b`) : byKey[k].proof), ...(seen === null ? {} : { onPage: seen }) };
   });
   const kept = Object.keys(proof).length, dropped = Object.keys(line).length - kept, there = tried.seen.filter(Boolean).length;
   if (kept) {
