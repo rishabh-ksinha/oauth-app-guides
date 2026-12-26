@@ -2,11 +2,12 @@ import Link from "next/link";
 import { Search } from "../components/Search.tsx";
 import { shortWait, WaitChart } from "../components/WaitChart.tsx";
 import { counts, first100, library } from "../lib/library.ts";
+import { squash } from "../lib/text.ts";
 
 export default function Page() {
   const checked = library.filter((g) => g.by === "checked"), drafts = library.filter((g) => g.by === "agent");
-  const written = new Set(library.map((g) => g.name));
-  const todo = first100.filter((f) => !written.has(f.name));
+  const written = new Set(library.map((g) => squash(g.name)));
+  const todo = first100.filter((f) => !written.has(squash(f.name)));
   return (
     <>
       <section className="hero">

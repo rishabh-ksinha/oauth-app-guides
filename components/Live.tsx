@@ -69,7 +69,7 @@ export function Live({ app, names, serverFirst }: { app: string; names: string[]
     <section>
       <h1>{app}</h1>
       <p className="lede">{error ? "No guide for this one yet." : "The agent is reading the docs. Give it ten to twenty seconds."}</p>
-      {steps}
+      {(!error || log.length > 0) && steps}
       {error && (
         <div className="failed" role="alert">
           <p>{error}</p>

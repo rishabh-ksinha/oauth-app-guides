@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { investigate, type Event } from "../lib/agent.ts";
 import { Busy } from "../lib/mcp.ts";
-import { FakeWeb, look } from "./fake.ts";
+import { BESIDE, FakeWeb, look, PAGES, SLOWER } from "./fake.ts";
 
 const CAPPED = { oauth: "user", create: "self", sandbox: "yes", gate: "cap", wait: "weeks2", cost: "unpublished" };
 const LINES = { gate: "limited to 25", wait: "up to 2 weeks", create: "Any developer can create" };
@@ -40,6 +40,21 @@ test("if the chosen line about waiting is wrong, the next one gets its turn", as
   const { guide: g } = await run(new FakeWeb(CAPPED, { ...LINES, wait: "", spare: "yes" }));
   assert.equal(g!.everyone.text, "up to 2 weeks");
   assert.equal(g!.everyone.from, "provider");
+});
+
+test("two waiting times on their own pages: plan for the longer one, and say they disagree", async () => {
+  const { guide: g, log } = await run(new FakeWeb(CAPPED, LINES, [], [...PAGES, SLOWER]));
+  assert.equal(g!.everyone.text, "up to 6 weeks"); // not the 9 weeks, which the second judge says is about something else
+  assert.match(g!.answers.find((a) => a.key === "wait")!.note!, /disagree/);
+  assert.ok(log.some((l) => /two waiting times, up to 2 weeks and up to 6 weeks/.test(l)));
+});
+
+test("a quote has to say what it's there to prove", async () => {
+  const quote = async (key: string, value: string, line: string) => (await run(new FakeWeb({ ...CAPPED, [key]: value }, { ...LINES, [key]: line }, [], [...PAGES, BESIDE]))).guide!.answers.find((a) => a.key === key)!.source?.quote;
+  assert.equal(await quote("cost", "unpublished", "commission fee"), undefined); // "They don't say" has nothing to show
+  assert.match((await quote("cost", "review", "commission fee"))!, /commission fee/);
+  assert.equal(await quote("open", "no", "direct link"), undefined); // that line doesn't say no
+  assert.match((await quote("open", "no", "can't be shared"))!, /can't be shared/);
 });
 
 test("a line that isn't on the page any more is thrown out", async () => {

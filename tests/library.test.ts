@@ -35,6 +35,7 @@ test("a product name leads to its family's guide", () => {
   assert.equal(findSaved("Gmail")?.slug, "google");
   assert.equal(findSaved("google calendar")?.slug, "google");
   assert.equal(findSaved("https://www.xero.com/au/")?.slug, "xero");
+  assert.equal(findSaved("DocuSign")?.name, "Docusign");
   assert.equal(findSaved("an app nobody has heard of"), undefined);
 });
 

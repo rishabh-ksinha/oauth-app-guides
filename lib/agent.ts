@@ -12,7 +12,7 @@ import { identify, type App } from "./identify.ts";
 import { Busy } from "./mcp.ts";
 import { isOfficial, isOld } from "./official.ts";
 import { byKey, MAIN, QUESTIONS, type Question } from "./questions.ts";
-import { days, shortQuote, titleOf, toLines, type Line } from "./text.ts";
+import { days, sayDays, shortQuote, titleOf, toLines, type Line } from "./text.ts";
 import type { Answer, Guide, LogLine, Look, Source } from "./types.ts";
 import { soft, Web, type Ask, type Page, type Reply } from "./web.ts";
 
@@ -163,10 +163,18 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
   };
   const { replies: verdict } = Object.keys(checks).length ? await soft(web.ask({ provider: n }, checks), NOTHING) : NOTHING;
-  const good = Object.keys(line).filter((k) => (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
-  if (!good.includes("wait")) {
-    const [next] = waits.map((l, i) => ({ l, yes: verdict[`also_${i}`]?.yes ?? 0 })).filter((x) => x.yes >= 0.6 && days(x.l.full)).sort((a, b) => b.yes - a.yes);
-    if (next) { line.wait = next.l; good.push("wait"); }
+  // Nothing to quote under "They don't say", unless the line is about the wait. And a "no" needs a line that says no.
+  const fits = (k: string) => (settled[k].value !== "unpublished" || k === "wait") && (settled[k].value !== "no" || SAYS_NO.test(line[k].full));
+  const good = Object.keys(line).filter((k) => fits(k) && (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
+  const timed = waits.map((l, i) => ({ l, yes: verdict[`also_${i}`]?.yes ?? 0, time: days(l.full) })).filter((x) => x.yes >= 0.6 && x.time).sort((a, b) => b.yes - a.yes);
+  if (!good.includes("wait") && timed.length) { line.wait = timed[0].l; good.push("wait"); }
+  // Two times on their own pages? Plan for the longer one, and say they disagree.
+  const now = good.includes("wait") ? days(line.wait.full) : null;
+  const longer = timed.filter((x) => x.yes >= 0.75 && now && x.time![1] > now[1]).sort((a, b) => b.time![1] - a.time![1])[0];
+  if (now && longer) {
+    line.wait = longer.l;
+    settled.wait = { ...settled.wait, torn: true };
+    yield say("doubt", `${n}'s own pages give two waiting times, ${sayDays(now)} and ${sayDays(longer.time!)}. Going with the longer one`);
   }
   if (good.includes("partner") && settled.partner.value === "yes" && settled.partner.sure >= 0.7 && ["review", "security"].includes(settled.gate.value)) {
     settled.gate = { value: "partner", sure: settled.partner.sure * 0.85, torn: true };
@@ -247,6 +255,7 @@ const ABOUT: Record<string, RegExp> = {
   wait: /review|verif|certif|go-?live|publish|submit|approv/i,
   cost: /pric|cost|plan|fee/i,
 };
+const SAYS_NO = /\b(no|not|none|never|without|cannot|optional|unlisted)\b|n[’']t\b/i;
 const ABOUT_REVIEW = /review|approv|verif|certif|process|submi|respon|go[- ]?live/i;
 
 /** Short lines with a number or a rule in them make better proof than marketing. */

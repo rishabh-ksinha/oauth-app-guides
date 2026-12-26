@@ -34,7 +34,7 @@ export function findSaved(input: string): Guide | undefined {
   const want = squash(input.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/.*$/, ""));
   if (!want) return;
   const row = directory.toolkits.find((r) => squash(String(r[1])) === want || squash(String(r[0])) === want);
-  return library.find((g) => squash(g.name) === want || squash(g.website) === want || g.slug === slugify(input)) ?? (row && library.find((g) => g.name === row[2]));
+  return library.find((g) => squash(g.name) === want || squash(g.website) === want || g.slug === slugify(input)) ?? (row && library.find((g) => squash(g.name) === squash(String(row[2]))));
 }
 
 /** How the agent did on the main questions, before anything was fixed. */
