@@ -51,7 +51,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     web.ask(state, asksFor(QUESTIONS.filter((q) => q.group === "start" || q.group === "live"))),
     web.ask(state, asksFor(QUESTIONS.filter((q) => q.group === "review" || q.group === "tech"))),
     soft(web.search(`${n} developer documentation: create an OAuth app and get a client ID and client secret`, first), []),
-    soft(web.search(`${n} app review, verification or certification: limits before approval, what they ask for and how long it takes`, first), []),
+    soft(web.search(`${n} submit an app for review, listing, verification or certification: limits before approval, what they ask for and how long it takes`, first), []),
     soft(web.search(`${n} OAuth refresh token lifetime, scopes that need approval, and what the API costs developers`, first), []),
   ]);
   const early: Replies = { ...business.replies, ...technical.replies };

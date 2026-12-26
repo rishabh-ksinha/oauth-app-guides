@@ -15,6 +15,7 @@ npm install
 npm run dev                  # http://localhost:3000
 npm test                     # needs no network
 npm run guide -- Jobber      # the agent in your terminal
+npm run score                # the agent again, on the eight apps I checked
 ```
 
 The agent searches with Exa and judges with Parallel, through their free public MCP servers. Parallel limits calls per hour, which comes to a handful of guides from one address. A key in `PARALLEL_API_KEY` lifts that, and the live site has one.

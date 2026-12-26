@@ -16,6 +16,7 @@ const LEARNED: [string, string][] = [
   ["It told people to wait for a review they could skip.", "Pipedrive only reviews apps that go in its marketplace. A private one can go to any customer the same day. The agent now looks for a way round first."],
   ["It took a waiting time from a summary box.", "Zoom's page says 72 hours in the summary and 5 business days in the text. The agent now reads the text, and if two times disagree it plans for the longer one."],
   ["Some links missed the point.", "It showed a Maps page as proof that you can test Google sign-in. Now the second judge has to agree that a page shows the answer, and dead pages are left out."],
+  ["The second judge got careless with long lists.", "Asked 46 things at once, it was 42% sure that HubSpot's “you'll be limited to 25 installs” is a limit. Asked 15, it was 99% sure. It now gets short lists."],
   ["It wrote a guide for an app I made up.", "Now it says it can't find the app and asks for a website."],
 ];
 
