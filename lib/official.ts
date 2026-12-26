@@ -12,6 +12,12 @@ const SISTERS: Record<string, string[]> = {
 };
 const HOSTS = /\.(github\.io|readme\.io|readme\.com|stoplight\.io|apiary\.io|zendesk\.com|freshdesk\.com|gitbook\.io|atlassian\.net|notion\.site|document360\.io|helpscoutdocs\.com|intercom\.help|redoc\.ly|mintlify\.app)$/;
 
+/** Docs for an API version more than a year old, like /v2024-04-01/. The rules in them may be gone. */
+export function isOld(url: string, today = new Date()): boolean {
+  const m = url.match(/(?<![\d])v?(20\d\d)-(0\d|1[0-2])(?:-\d\d)?(?=[/&#]|$)/);
+  return Boolean(m && today.getTime() - Date.UTC(+m[1], +m[2] - 1) > 366 * 864e5);
+}
+
 /** Is this page written by the provider itself? Forums on their site don't count, because anyone can post there. */
 export function isOfficial(url: string, brand: string): boolean {
   const u = new URL(url);

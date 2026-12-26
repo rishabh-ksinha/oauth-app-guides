@@ -73,7 +73,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], chec
   const HEAD: Record<Speed, [string, string]> = {
     today: ["Open to everyone the day you create it.", `${n} doesn't review OAuth apps. Create one, test it, and any customer can connect.`],
     admin: ["No review, but each customer's admin has to say yes.", `Your app works as soon as you create it. The wait moves to your customers, because an admin at each company approves it first.`],
-    capped: [`Live today for ${few ? `up to ${few}` : "a few customers"}. The rest wait for approval.`, `${n} starts a new app with a limit${few ? ` of ${few}` : ""}. To go past it you need their approval or a higher plan.`],
+    capped: [`Live today for ${few ? `up to ${few}` : "a few"} customers. The rest wait for approval.`, `${n} starts a new app with a limit${few ? ` of ${few}` : ""}. To go past it you need their approval or a higher plan.`],
     review: [`Build today. Customers wait until ${n} approves the app.`, `You can create the app and test it yourself. Nobody outside your company can connect until ${n} has looked at it.`],
     security: ["Build today. Customers wait for a review and a security check.", `You can create the app and test it yourself. ${n} wants a security assessment before it lets everyone in, and you usually pay for that.`],
     partner: ["Build today. Customers wait for a partner agreement.", `You can create the app and test it yourself. Selling it to other companies means joining ${n}'s partner programme first.`],
@@ -81,6 +81,8 @@ export function compose({ made, app, answers: found, waitLine, limits = [], chec
     "no-app": ["No OAuth app to create.", is("oauth", "server") ? `Each customer makes a client ID and secret inside their own ${n} account and gives them to you.` : is("oauth", "none") ? `${n} has no public API that we could find.` : `${n} works with API keys, so customers paste a key instead of signing in.`],
     unclear: ["We couldn't pin this one down.", `The pages we found disagree, or don't say what happens before customers can connect. The email below asks ${n} directly.`],
   };
+
+  if (is("sandbox", "no") && ["review", "security", "partner"].includes(speed)) HEAD[speed][1] += " Their pages suggest testing waits for approval too, so create it early and see.";
 
   const HARD: Record<Speed, string> = { today: "Easy", admin: "Easy", capped: "Easy to start", review: "Medium", security: "Hard", partner: "Hard", talk: "Hard", "no-app": "Nothing to create", unclear: "Can't tell yet" };
 

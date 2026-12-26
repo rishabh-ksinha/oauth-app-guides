@@ -18,7 +18,7 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://developers.docusign.com/platform/auth/authcode/",
+     "url": "https://developers.docusign.com/platform/auth/authcode",
      "title": "Authorization Code Grant authentication | Docusign | Documentation",
      "official": true,
      "quote": "Confidential Authorization Code Grant is an OAuth 2.0 flow used by server-hosted integrations to…",
@@ -41,27 +41,25 @@
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.96,
+    "confidence": 0.94,
     "level": "quoted",
     "source": {
-     "url": "https://developers.docusign.com/platform/build-integration/",
-     "title": "Build a Docusign integration | Docusign | Documentation",
+     "url": "https://ecom.docusign.com/plans-and-pricing/developer",
+     "title": "Docusign Developer API | Plans & Pricing",
      "official": true,
-     "quote": "A Docusign developer account (sometimes referred to as a demo account) enables you to…",
+     "quote": "No, you only need a free developer account .",
      "onPage": true
     }
    },
    {
     "key": "gate",
     "value": "partner",
-    "confidence": 0.7,
-    "level": "quoted",
+    "confidence": 0.63,
+    "level": "read",
     "source": {
-     "url": "https://developers.docusign.com/platform/go-live/",
+     "url": "https://developers.docusign.com/platform/go-live",
      "title": "Docusign Go-Live | Docusign | Documentation",
-     "official": true,
-     "quote": "To launch a public integration, you must join the Docusign Partner Program.",
-     "onPage": true
+     "official": true
     },
     "note": "Pages disagree on this one."
    },
@@ -71,7 +69,7 @@
     "confidence": 0.99,
     "level": "quoted",
     "source": {
-     "url": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish/",
+     "url": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish",
      "title": "Publish an extension app to the Docusign App Center | Docusign | Documentation",
      "official": true,
      "quote": "It may take a few days for the Docusign app review team to finish…",
@@ -82,7 +80,7 @@
    {
     "key": "cost",
     "value": "plan",
-    "confidence": 0.8,
+    "confidence": 0.66,
     "level": "quoted",
     "source": {
      "url": "https://www.docusign.com/blog/docusign-plans-and-pricing",
@@ -90,24 +88,24 @@
      "official": true,
      "quote": "You can build for free with a developer account, and production plans start at…",
      "onPage": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "admin",
-    "value": "no",
-    "confidence": 0.58,
+    "value": "unsure",
+    "confidence": 0.38,
     "level": "unsure",
     "source": {
      "url": "https://developers.docusign.com/platform/auth/consent",
      "title": "Obtain and revoke consent | Docusign | Documentation",
      "official": true
-    },
-    "note": "Pages disagree on this one."
+    }
    },
    {
     "key": "listing",
     "value": "no",
-    "confidence": 0.96,
+    "confidence": 0.94,
     "level": "read",
     "source": {
      "url": "https://developers.docusign.com/platform/auth",
@@ -118,7 +116,7 @@
    {
     "key": "open",
     "value": "no",
-    "confidence": 0.76,
+    "confidence": 0.74,
     "level": "read",
     "source": {
      "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
@@ -129,14 +127,12 @@
    {
     "key": "partner",
     "value": "yes",
-    "confidence": 0.48,
-    "level": "quoted",
+    "confidence": 0.51,
+    "level": "unsure",
     "source": {
-     "url": "https://developers.docusign.com/platform/go-live/",
+     "url": "https://developers.docusign.com/platform/go-live",
      "title": "Docusign Go-Live | Docusign | Documentation",
-     "official": true,
-     "quote": "To launch a public integration, you must join the Docusign Partner Program.",
-     "onPage": true
+     "official": true
     },
     "note": "Pages disagree on this one."
    },
@@ -146,17 +142,17 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://developers.docusign.com/platform/account",
-     "title": "Developer account | Platform 101",
+     "url": "https://developers.docusign.com/platform/go-live",
+     "title": "Docusign Go-Live | Docusign | Documentation",
      "official": true,
-     "quote": "…Docusign integration, you must promote your app's integration key to the production environment through…",
+     "quote": "After promotion, you must configure these values separately in the production environment.",
      "onPage": true
     }
    },
    {
     "key": "video",
     "value": "no",
-    "confidence": 0.88,
+    "confidence": 0.92,
     "level": "read",
     "source": {
      "url": "https://developers.docusign.com/partner/app-review-process",
@@ -167,22 +163,27 @@
    {
     "key": "privacy",
     "value": "unsure",
-    "confidence": 0.24,
-    "level": "unsure"
+    "confidence": 0.18,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.docusign.com/platform/build-integration",
+     "title": "Build a Docusign integration | Docusign | Documentation",
+     "official": true
+    }
    },
    {
     "key": "domain",
     "value": "no",
-    "confidence": 0.46,
+    "confidence": 0.48,
     "level": "unsure"
    },
    {
     "key": "business",
     "value": "unsure",
-    "confidence": 0.46,
+    "confidence": 0.38,
     "level": "unsure",
     "source": {
-     "url": "https://developers.docusign.com/platform/go-live/",
+     "url": "https://developers.docusign.com/platform/go-live",
      "title": "Docusign Go-Live | Docusign | Documentation",
      "official": true
     }
@@ -193,7 +194,7 @@
     "confidence": 0.7,
     "level": "read",
     "source": {
-     "url": "https://developers.docusign.com/platform/build-integration/",
+     "url": "https://developers.docusign.com/platform/build-integration",
      "title": "Build a Docusign integration | Docusign | Documentation",
      "official": true
     }
@@ -207,7 +208,7 @@
    {
     "key": "security",
     "value": "no",
-    "confidence": 0.68,
+    "confidence": 0.7,
     "level": "read",
     "source": {
      "url": "https://ecom.docusign.com/plans-and-pricing/developer",
@@ -217,21 +218,20 @@
    },
    {
     "key": "scopes",
-    "value": "no",
-    "confidence": 0.49,
+    "value": "unsure",
+    "confidence": 0.22,
     "level": "unsure",
-    "note": "Pages disagree on this one."
+    "source": {
+     "url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
+     "title": "How to get an access token with Confidential Authorization Code Grant | Docusign | Documentation",
+     "official": true
+    }
    },
    {
     "key": "special",
     "value": "yes",
     "confidence": 0.83,
     "level": "read",
-    "source": {
-     "url": "https://developers.docusign.com/platform/auth/consent/obtaining-admin-consent-external",
-     "title": "How to obtain admin consent for external applications | Docusign | Documentation",
-     "official": true
-    },
     "note": "Pages disagree on this one."
    },
    {
@@ -240,7 +240,7 @@
     "confidence": 0.22,
     "level": "unsure",
     "source": {
-     "url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token/",
+     "url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
      "title": "How to get an access token with Confidential Authorization Code Grant | Docusign | Documentation",
      "official": true
     }
@@ -248,35 +248,33 @@
    {
     "key": "rotates",
     "value": "unsure",
-    "confidence": 0.34,
+    "confidence": 0.3,
     "level": "unsure",
     "source": {
-     "url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token/",
+     "url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token",
      "title": "How to get an access token with Confidential Authorization Code Grant | Docusign | Documentation",
      "official": true
     }
    },
    {
     "key": "pkce",
-    "value": "supported",
-    "confidence": 0.6,
-    "level": "quoted",
+    "value": "no",
+    "confidence": 0.94,
+    "level": "read",
     "source": {
      "url": "https://developers.docusign.com/platform/configure-app",
      "title": "Configure your app | Docusign | Documentation",
-     "official": true,
-     "quote": "…also enable the Optional PKCE code challenge for Confidential Authorization Code Grant by selecting…",
-     "onPage": true
+     "official": true
     }
    },
    {
     "key": "hosts",
     "value": "yes",
-    "confidence": 0.59,
-    "level": "unsure",
+    "confidence": 0.73,
+    "level": "read",
     "source": {
-     "url": "https://developers.docusign.com/platform/auth/reference/scopes/",
-     "title": "Authentication scopes | Docusign | Documentation",
+     "url": "https://developers.docusign.com/platform/build-integration",
+     "title": "Build a Docusign integration | Docusign | Documentation",
      "official": true
     },
     "note": "Pages disagree on this one."
@@ -286,12 +284,29 @@
   "limits": [],
   "checks": [
    {
-    "text": "Publishes its OAuth settings, with PKCE",
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://account-d.docusign.com/oauth/auth"
+   },
+   {
+    "text": "The OAuth settings are published",
+    "ok": true,
+    "url": "https://account-d.docusign.com"
+   },
+   {
+    "text": "The OAuth settings are published, with PKCE",
     "ok": true,
     "url": "https://mcp.docusign.com"
    }
   ],
   "settings": [
+   {
+    "host": "account-d.docusign.com",
+    "pkce": false,
+    "refresh": false,
+    "register": false,
+    "authorize": "https://account-d.docusign.com/oauth/auth"
+   },
    {
     "host": "mcp.docusign.com",
     "pkce": true,
@@ -301,12 +316,13 @@
    }
   ],
   "links": {
+   "portal": "https://account-d.docusign.com/",
    "create": "https://ecom.docusign.com/plans-and-pricing/developer",
-   "review": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish/"
+   "review": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish"
   },
   "sources": [
    {
-    "url": "https://developers.docusign.com/platform/go-live/",
+    "url": "https://developers.docusign.com/platform/go-live",
     "title": "Docusign Go-Live",
     "official": true
    },
@@ -341,7 +357,7 @@
     "official": true
    },
    {
-    "url": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish/",
+    "url": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish",
     "title": "Publish an extension app to the Docusign App Center",
     "official": true
    }

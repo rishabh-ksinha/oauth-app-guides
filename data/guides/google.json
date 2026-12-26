@@ -18,11 +18,10 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://developers.google.com/workspace/guides/configure-oauth-consent?hl=en",
-     "title": "Configure the OAuth consent screen and choose scopes  |  Google Workspace  |  Google for Developers",
+     "url": "https://developers.google.com/identity/openid-connect/openid-connect?csw=1",
+     "title": "OpenID Connect  |  Sign in with Google  |  Google for Developers",
      "official": true,
-     "quote": "When using OAuth 2.0 for authorization with Google Workspace APIs, you need to configure…",
-     "onPage": true
+     "quote": "Before your application can use Google's OAuth 2.0 authentication system for user login, you"
     }
    },
    {
@@ -41,18 +40,19 @@
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.76,
+    "confidence": 0.74,
     "level": "read",
     "source": {
-     "url": "https://mapsplatform.google.com/maps-demo-key/",
+     "url": "https://mapsplatform.google.com/maps-demo-key",
      "title": "Get a Maps Demo Key with no credit card - Google Maps Platform",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "gate",
     "value": "review",
-    "confidence": 0.63,
+    "confidence": 0.72,
     "level": "read",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
@@ -62,8 +62,8 @@
    },
    {
     "key": "wait",
-    "value": "unpublished",
-    "confidence": 0.51,
+    "value": "weeks6",
+    "confidence": 0.47,
     "level": "unsure",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
@@ -75,25 +75,24 @@
    {
     "key": "cost",
     "value": "unpublished",
-    "confidence": 0.87,
+    "confidence": 0.86,
     "level": "read",
     "source": {
-     "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
-     "title": "Free Google Cloud features and trial offer | Google Cloud Free Program | Google Cloud Documentation",
+     "url": "https://cloud.google.com/application-integration/pricing",
+     "title": "Application Integration pricing | Google Cloud",
      "official": true
     }
    },
    {
     "key": "admin",
     "value": "no",
-    "confidence": 0.59,
-    "level": "unsure",
+    "confidence": 0.68,
+    "level": "read",
     "source": {
      "url": "https://developers.google.com/workspace/marketplace/about-app-review",
      "title": "App review process and requirements for the Google Workspace Marketplace | Google for Developers",
      "official": true
-    },
-    "note": "Pages disagree on this one."
+    }
    },
    {
     "key": "listing",
@@ -101,21 +100,27 @@
     "confidence": 0.98,
     "level": "read",
     "source": {
-     "url": "https://developers.google.com/workspace/marketplace/about-app-review",
-     "title": "App review process and requirements for the Google Workspace Marketplace | Google for Developers",
+     "url": "https://developers.google.com/workspace/guides/create-credentials",
+     "title": "Create access credentials | Google Workspace | Google for Developers",
      "official": true
     }
    },
    {
     "key": "open",
     "value": "unsure",
-    "confidence": 0.22,
+    "confidence": 0.4,
     "level": "unsure",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
      "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
      "official": true
     }
+   },
+   {
+    "key": "partner",
+    "value": "no",
+    "confidence": 0.82,
+    "level": "read"
    },
    {
     "key": "switch",
@@ -131,7 +136,7 @@
    {
     "key": "video",
     "value": "unsure",
-    "confidence": 0.38,
+    "confidence": 0.22,
     "level": "unsure",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
@@ -142,54 +147,53 @@
    {
     "key": "privacy",
     "value": "yes",
-    "confidence": 0.78,
-    "level": "quoted",
+    "confidence": 0.92,
+    "level": "read",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
      "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
-     "official": true,
-     "quote": "The privacy policy must be visible to users, hosted within the same domain as…"
-    },
-    "note": "Pages disagree on this one."
+     "official": true
+    }
    },
    {
     "key": "domain",
     "value": "yes",
-    "confidence": 0.65,
+    "confidence": 0.76,
     "level": "read",
     "source": {
      "url": "https://support.google.com/cloud/answer/13463817?hl=en",
      "title": "Frequently Asked Questions - Google Cloud Platform Console Help",
      "official": true
-    },
-    "note": "Pages disagree on this one."
+    }
    },
    {
     "key": "business",
     "value": "no",
-    "confidence": 0.82,
-    "level": "read",
+    "confidence": 0.54,
+    "level": "unsure",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
      "title": "Restricted scope verification | App verification to use Google Authorization APIs | Google for Developers",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.7,
+    "confidence": 0.63,
     "level": "read",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
      "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "customers",
     "value": "no",
-    "confidence": 0.96,
+    "confidence": 0.98,
     "level": "read",
     "source": {
      "url": "https://support.google.com/cloud/answer/13463817?hl=en",
@@ -199,44 +203,46 @@
    },
    {
     "key": "security",
-    "value": "no",
-    "confidence": 0.44,
+    "value": "unsure",
+    "confidence": 0.42,
     "level": "unsure",
     "source": {
-     "url": "https://support.google.com/cloud/answer/13463817?hl=en",
-     "title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+     "title": "Restricted scope verification | App verification to use Google Authorization APIs | Google for Developers",
      "official": true
-    },
-    "note": "Pages disagree on this one."
+    }
    },
    {
     "key": "scopes",
     "value": "yes",
-    "confidence": 0.8,
+    "confidence": 0.61,
     "level": "quoted",
     "source": {
-     "url": "https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid",
-     "title": "Setup | Web guides | Google for Developers",
+     "url": "https://support.google.com/googleapi/answer/6158849?hl=en",
+     "title": "Setting up OAuth 2.0 - API Console Help",
      "official": true,
-     "quote": "…to the Data Access page to configure the Google API scopes your application requires.",
+     "quote": "You must select all scopes used by the project.",
      "onPage": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "special",
     "value": "yes",
-    "confidence": 0.98,
-    "level": "read",
+    "confidence": 1,
+    "level": "quoted",
     "source": {
-     "url": "https://developers.google.com/identity/protocols/oauth2",
-     "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
-     "official": true
+     "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+     "title": "OAuth 2.0 Policies | Google for Developers",
+     "official": true,
+     "quote": "Certain scopes are classified as \"sensitive\" or \"restricted,\" and they can't be used in…",
+     "onPage": true
     }
    },
    {
     "key": "expires",
-    "value": "unsure",
-    "confidence": 0.37,
+    "value": "yes",
+    "confidence": 0.42,
     "level": "unsure",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2",
@@ -248,7 +254,7 @@
    {
     "key": "rotates",
     "value": "no",
-    "confidence": 0.8,
+    "confidence": 0.9,
     "level": "read",
     "source": {
      "url": "https://developers.google.com/identity/protocols/oauth2",
@@ -269,7 +275,7 @@
    {
     "key": "hosts",
     "value": "no",
-    "confidence": 0.61,
+    "confidence": 0.66,
     "level": "read"
    }
   ],
@@ -281,7 +287,7 @@
     "url": "https://accounts.google.com/o/oauth2/v2/auth"
    },
    {
-    "text": "Publishes its OAuth settings, with PKCE",
+    "text": "The OAuth settings are published, with PKCE",
     "ok": true,
     "url": "https://accounts.google.com"
    }
@@ -296,7 +302,7 @@
    }
   ],
   "links": {
-   "portal": "https://console.developers.google.com/",
+   "portal": "https://console.developers.google.com/auth/clients",
    "create": "https://support.google.com/cloud/answer/15549257?hl=en",
    "review": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
   },
@@ -327,18 +333,18 @@
     "official": true
    },
    {
-    "url": "https://developers.google.com/workspace/guides/configure-oauth-consent?hl=en",
-    "title": "Configure the OAuth consent screen and choose scopes ",
-    "official": true
-   },
-   {
-    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
-    "title": "OAuth app state overview",
+    "url": "https://developers.google.com/workspace/guides/configure-oauth-consent",
+    "title": "Configure the OAuth consent screen and choose scopes",
     "official": true
    },
    {
     "url": "https://support.google.com/cloud/answer/15544987?hl=en",
     "title": "Get started with the Google Auth Platform - Google Cloud Platform Console Help",
+    "official": true
+   },
+   {
+    "url": "https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid",
+    "title": "Setup",
     "official": true
    }
   ]

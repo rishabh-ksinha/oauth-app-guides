@@ -18,10 +18,10 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
-     "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
+     "url": "https://docs.slack.dev/faq",
+     "title": "Slack developer FAQ | Slack Developer Docs",
      "official": true,
-     "quote": "Implementing an OAuth flow can feel hard because there are a lot of steps…",
+     "quote": "…other users' tokens, you'll need to send users through the OAuth 2.0 authentication flow.",
      "onPage": true
     }
    },
@@ -31,7 +31,7 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://docs.slack.dev/app-management/quickstart-app-settings/",
+     "url": "https://docs.slack.dev/app-management/quickstart-app-settings",
      "title": "Creating an app from app settings | Slack Developer Docs",
      "official": true,
      "quote": "Create a Slack app via the apps page by selecting the following button:",
@@ -41,10 +41,10 @@
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.84,
+    "confidence": 0.82,
     "level": "read",
     "source": {
-     "url": "https://docs.slack.dev/tools/developer-sandboxes/",
+     "url": "https://docs.slack.dev/tools/developer-sandboxes",
      "title": "Developer sandboxes | Slack Developer Docs",
      "official": true
     }
@@ -52,14 +52,13 @@
    {
     "key": "gate",
     "value": "admin",
-    "confidence": 0.75,
+    "confidence": 0.78,
     "level": "read",
     "source": {
-     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
      "title": "Slack Marketplace review process | Slack Developer Docs",
      "official": true
-    },
-    "note": "Pages disagree on this one."
+    }
    },
    {
     "key": "wait",
@@ -67,7 +66,7 @@
     "confidence": 0.54,
     "level": "unsure",
     "source": {
-     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
      "title": "Slack Marketplace review process | Slack Developer Docs",
      "official": true
     },
@@ -75,22 +74,23 @@
    },
    {
     "key": "cost",
-    "value": "unpublished",
-    "confidence": 0.81,
+    "value": "free",
+    "confidence": 0.75,
     "level": "read",
     "source": {
      "url": "https://slack.com/pricing",
      "title": "Slack Pricing Plans: Find the Right Fit for Your Team | Slack",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "admin",
     "value": "yes",
-    "confidence": 0.51,
-    "level": "unsure",
+    "confidence": 0.63,
+    "level": "read",
     "source": {
-     "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+     "url": "https://docs.slack.dev/authentication/installing-with-oauth",
      "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
      "official": true
     },
@@ -99,20 +99,7 @@
    {
     "key": "listing",
     "value": "no",
-    "confidence": 0.96,
-    "level": "quoted",
-    "source": {
-     "url": "https://docs.slack.dev/app-management/distribution",
-     "title": "App lifecycle & distribution",
-     "official": true,
-     "quote": "Unlisted distributed apps {unlisted-distributed-apps}",
-     "onPage": true
-    }
-   },
-   {
-    "key": "open",
-    "value": "yes",
-    "confidence": 0.88,
+    "confidence": 0.98,
     "level": "quoted",
     "source": {
      "url": "https://docs.slack.dev/app-management/distribution",
@@ -123,24 +110,47 @@
     }
    },
    {
-    "key": "switch",
+    "key": "open",
     "value": "yes",
-    "confidence": 0.53,
-    "level": "unsure",
+    "confidence": 0.92,
+    "level": "quoted",
     "source": {
-     "url": "https://api.slack.com/developer-program",
-     "title": "Slack Developer Program | Slack",
-     "official": true
-    },
-    "note": "Pages disagree on this one."
+     "url": "https://docs.slack.dev/app-management/distribution",
+     "title": "App lifecycle & distribution",
+     "official": true,
+     "quote": "Unlike unlisted distributed apps, apps listed in the Slack Marketplace are reviewed against our…",
+     "onPage": true
+    }
    },
    {
-    "key": "video",
+    "key": "partner",
     "value": "no",
     "confidence": 0.96,
     "level": "read",
     "source": {
-     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+     "url": "https://slack.com/intl/en-gb/enterprise/demo",
+     "title": "Request a demo | Slack",
+     "official": true
+    }
+   },
+   {
+    "key": "switch",
+    "value": "yes",
+    "confidence": 0.6,
+    "level": "read",
+    "source": {
+     "url": "https://api.slack.com/developer-program",
+     "title": "Slack Developer Program | Slack",
+     "official": true
+    }
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.94,
+    "level": "read",
+    "source": {
+     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
      "title": "Slack Marketplace review process | Slack Developer Docs",
      "official": true
     }
@@ -148,8 +158,8 @@
    {
     "key": "privacy",
     "value": "no",
-    "confidence": 0.68,
-    "level": "read",
+    "confidence": 0.59,
+    "level": "unsure",
     "source": {
      "url": "https://slack.dev/is-your-app-right-for-the-slack-marketplace",
      "title": "Is your app right for the Slack Marketplace? | Blog | Slack Developers",
@@ -160,22 +170,22 @@
    {
     "key": "domain",
     "value": "no",
-    "confidence": 0.63,
+    "confidence": 0.65,
     "level": "read"
    },
    {
     "key": "business",
     "value": "no",
-    "confidence": 0.92,
+    "confidence": 0.94,
     "level": "read"
    },
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.96,
+    "confidence": 0.92,
     "level": "read",
     "source": {
-     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+     "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
      "title": "Slack Marketplace review process | Slack Developer Docs",
      "official": true
     }
@@ -194,10 +204,10 @@
    {
     "key": "security",
     "value": "no",
-    "confidence": 0.96,
+    "confidence": 0.94,
     "level": "read",
     "source": {
-     "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review/",
+     "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
      "title": "Slack Security Review | Slack Developer Docs",
      "official": true
     }
@@ -205,23 +215,21 @@
    {
     "key": "scopes",
     "value": "yes",
-    "confidence": 0.66,
-    "level": "quoted",
+    "confidence": 0.78,
+    "level": "read",
     "source": {
-     "url": "https://docs.slack.dev/app-management/quickstart-app-settings/",
+     "url": "https://docs.slack.dev/app-management/quickstart-app-settings",
      "title": "Creating an app from app settings | Slack Developer Docs",
-     "official": true,
-     "quote": "Under Bot Token Scopes, select Add an OAuth Scope.",
-     "onPage": true
+     "official": true
     }
    },
    {
     "key": "special",
     "value": "yes",
-    "confidence": 0.9,
+    "confidence": 0.82,
     "level": "read",
     "source": {
-     "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+     "url": "https://docs.slack.dev/authentication/installing-with-oauth",
      "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
      "official": true
     }
@@ -229,10 +237,10 @@
    {
     "key": "expires",
     "value": "unsure",
-    "confidence": 0.24,
+    "confidence": 0.28,
     "level": "unsure",
     "source": {
-     "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+     "url": "https://docs.slack.dev/authentication/installing-with-oauth",
      "title": "Installing via OAuth authorization code flow | Slack Developer Docs",
      "official": true
     }
@@ -240,13 +248,14 @@
    {
     "key": "rotates",
     "value": "unsure",
-    "confidence": 0.48,
+    "confidence": 0.37,
     "level": "unsure",
     "source": {
-     "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+     "url": "https://docs.slack.dev/authentication/using-token-rotation",
      "title": "Using token rotation | Slack Developer Docs",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "pkce",
@@ -261,7 +270,7 @@
    {
     "key": "hosts",
     "value": "no",
-    "confidence": 0.53,
+    "confidence": 0.49,
     "level": "unsure"
    }
   ],
@@ -273,12 +282,12 @@
     "url": "https://slack.com/oauth/v2/authorize"
    },
    {
-    "text": "Publishes its OAuth settings",
+    "text": "The OAuth settings are published",
     "ok": true,
     "url": "https://slack.com"
    },
    {
-    "text": "Publishes its OAuth settings, with PKCE",
+    "text": "The OAuth settings are published, with PKCE",
     "ok": true,
     "url": "https://mcp.slack.com"
    }
@@ -322,37 +331,32 @@
   ],
   "links": {
    "portal": "https://api.slack.com/apps",
-   "create": "https://docs.slack.dev/app-management/quickstart-app-settings/",
-   "review": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+   "create": "https://docs.slack.dev/app-management/quickstart-app-settings",
+   "review": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide"
   },
   "sources": [
    {
-    "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+    "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide",
     "title": "Slack Marketplace review process",
     "official": true
    },
    {
-    "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+    "url": "https://docs.slack.dev/authentication/installing-with-oauth",
     "title": "Installing via OAuth authorization code flow",
     "official": true
    },
    {
-    "url": "https://docs.slack.dev/authentication/installing-with-oauth",
-    "title": "Installing via OAuth authorization code flow - Slack API",
-    "official": true
-   },
-   {
-    "url": "https://docs.slack.dev/tools/node-slack-sdk/oauth/",
-    "title": "OAuth",
-    "official": true
-   },
-   {
-    "url": "https://docs.slack.dev/faq/",
+    "url": "https://docs.slack.dev/faq",
     "title": "Slack developer FAQ",
     "official": true
    },
    {
-    "url": "https://docs.slack.dev/tools/bolt-js/concepts/authenticating-oauth/",
+    "url": "https://docs.slack.dev/tools/node-slack-sdk/oauth",
+    "title": "OAuth",
+    "official": true
+   },
+   {
+    "url": "https://docs.slack.dev/tools/bolt-js/concepts/authenticating-oauth",
     "title": "Authenticating with OAuth",
     "official": true
    },
@@ -362,8 +366,13 @@
     "official": true
    },
    {
-    "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review/",
+    "url": "https://docs.slack.dev/slack-marketplace/marketplace-terms-conditions/slack-security-review",
     "title": "Slack Security Review",
+    "official": true
+   },
+   {
+    "url": "https://docs.slack.dev/tools/developer-sandboxes",
+    "title": "Developer sandboxes",
     "official": true
    }
   ]

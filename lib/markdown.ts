@@ -28,7 +28,7 @@ export function toMarkdown(g: Guide, link?: string): string {
     `## If you get stuck`,
     g.blockers.map(note).join("\n"),
     `## What this is based on`,
-    g.answers.filter((a) => a.level !== "unsure" && (byKey[a.key].main || a.value !== "no")).map((a) => `- ${byKey[a.key].short.replace(/^./, (c) => c.toUpperCase())}${byKey[a.key].short.endsWith("?") ? "" : ":"} ${say(a.key, a.value)}. ${a.source?.quote ? `“${a.source.quote}”` : ""} (${HOW[a.level]}${a.source ? `, ${a.source.url}` : ""})`).join("\n"),
+    g.answers.filter((a) => a.level !== "unsure" && (byKey[a.key].main || a.value !== "no")).map((a) => `- ${byKey[a.key].short.replace(/^./, (c) => c.toUpperCase())}${byKey[a.key].short.endsWith("?") ? "" : ":"} ${say(a.key, a.value)}.${a.source?.quote ? ` “${a.source.quote}”` : ""} (${HOW[a.level]}${a.source ? `, ${a.source.url}` : ""})`).join("\n"),
     ...(g.tried?.length || g.checks.length ? [`## What was tried`, [...(g.tried ?? []), ...g.checks.map((c) => `${c.text}${c.url ? ` (${c.url})` : ""}`)].map((t) => `- ${t}`).join("\n")] : []),
     ...(g.corrections?.length ? [`## What the agent got wrong or missed`, g.corrections.map((c) => `- ${c.agent} ${c.now} ([source](${c.url}))`).join("\n")] : []),
     ...(g.open?.length || g.unknown.length ? [`## Still open`, [...(g.open ?? []), ...g.unknown].map((t) => `- ${t}`).join("\n")] : []),

@@ -10,7 +10,7 @@
 import { compose, type Found } from "./compose.ts";
 import { identify, type App } from "./identify.ts";
 import { Busy } from "./mcp.ts";
-import { isOfficial } from "./official.ts";
+import { isOfficial, isOld } from "./official.ts";
 import { byKey, MAIN, QUESTIONS, type Question } from "./questions.ts";
 import { days, shortQuote, toLines, type Line } from "./text.ts";
 import type { Answer, Guide, LogLine, Look, Source } from "./types.ts";
@@ -64,7 +64,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     }
   };
   keep([...found.flat(), ...business.pages, ...technical.pages]);
-  const official = () => [...pages.values()].filter((p) => isOfficial(p.url, app.brand));
+  const official = () => [...pages.values()].filter((p) => isOfficial(p.url, app.brand) && !isOld(p.url));
   yield say("find", `Found ${pages.size} pages, ${official().length} of them written by ${n}`);
   const sure = Object.values(early).filter((r) => r && r.sure >= 0.75).length;
   yield say("ask", `Asked ${QUESTIONS.length} fixed questions. Sure about ${sure}, not sure about ${QUESTIONS.length - sure}`);
@@ -127,7 +127,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     yield say("doubt", `Not enough on ${thin.map((q) => TOPIC[q.key][0]).join(", ")}. Looking again for just that`);
     const again = (await Promise.all(thin.map((q) => soft(web.search(`${n} ${TOPIC[q.key][1]}`, first), [])))).flat();
     keep(again);
-    for (const p of again.filter((x) => isOfficial(x.url, app.brand))) {
+    for (const p of again.filter((x) => isOfficial(x.url, app.brand) && !isOld(x.url))) {
       const old = book.find((b) => b.url === p.url);
       if (old) old.lines = [...old.lines, ...toLines(p.text)];
       else book.push({ url: p.url, lines: toLines(p.text) });

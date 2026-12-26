@@ -34,14 +34,14 @@
      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app",
      "title": "Authenticating to the REST API with an OAuth app - GitHub Docs",
      "official": true,
-     "quote": "First, you'll need to register your application.",
+     "quote": "Every registered OAuth app is assigned a unique Client ID and Client Secret.",
      "onPage": true
     }
    },
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.84,
+    "confidence": 0.8,
     "level": "read",
     "source": {
      "url": "https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes",
@@ -52,7 +52,7 @@
    {
     "key": "gate",
     "value": "admin",
-    "confidence": 0.8,
+    "confidence": 0.96,
     "level": "read",
     "source": {
      "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
@@ -64,19 +64,18 @@
    {
     "key": "wait",
     "value": "no_review",
-    "confidence": 0.71,
+    "confidence": 0.77,
     "level": "read",
     "source": {
      "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
      "title": "Applying for publisher verification for your organization - GitHub Docs",
      "official": true
-    },
-    "note": "Pages disagree on this one."
+    }
    },
    {
     "key": "cost",
     "value": "free",
-    "confidence": 0.93,
+    "confidence": 0.92,
     "level": "read",
     "source": {
      "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
@@ -88,42 +87,49 @@
    {
     "key": "admin",
     "value": "no",
-    "confidence": 0.86,
+    "confidence": 0.73,
     "level": "read",
     "source": {
      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
      "title": "Differences between GitHub Apps and OAuth apps - GitHub Docs",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "listing",
     "value": "no",
     "confidence": 0.98,
-    "level": "quoted",
+    "level": "read",
     "source": {
-     "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
-     "title": "Requirements for listing an app - GitHub Docs",
-     "official": true,
-     "quote": "…app outside of GitHub Marketplace then, after a free listing of your app in…",
-     "onPage": true
+     "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+     "title": "Applying for publisher verification for your organization - GitHub Docs",
+     "official": true
     }
    },
    {
     "key": "open",
     "value": "yes",
     "confidence": 0.9,
-    "level": "read",
+    "level": "quoted",
     "source": {
      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
      "title": "Creating an OAuth app - GitHub Docs",
-     "official": true
+     "official": true,
+     "quote": "…app under your personal account or under any organization you have administrative access to.",
+     "onPage": true
     }
+   },
+   {
+    "key": "partner",
+    "value": "no",
+    "confidence": 0.83,
+    "level": "read"
    },
    {
     "key": "switch",
     "value": "unsure",
-    "confidence": 0.15,
+    "confidence": 0.02,
     "level": "unsure"
    },
    {
@@ -146,7 +152,7 @@
    {
     "key": "domain",
     "value": "no",
-    "confidence": 0.96,
+    "confidence": 0.98,
     "level": "read",
     "source": {
      "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
@@ -168,8 +174,13 @@
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.83,
-    "level": "read"
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/installing-an-oauth-app-in-your-organization",
+     "title": "Installing an OAuth app in your organization - GitHub Docs",
+     "official": true
+    }
    },
    {
     "key": "customers",
@@ -191,29 +202,31 @@
    {
     "key": "scopes",
     "value": "no",
-    "confidence": 0.92,
+    "confidence": 0.71,
     "level": "read",
     "source": {
-     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app",
-     "title": "Authenticating to the REST API with an OAuth app - GitHub Docs",
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "title": "Authorizing OAuth apps - GitHub Docs",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "special",
-    "value": "unsure",
-    "confidence": 0.42,
+    "value": "no",
+    "confidence": 0.46,
     "level": "unsure",
     "source": {
      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app",
      "title": "Authenticating to the REST API with an OAuth app - GitHub Docs",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "expires",
     "value": "unsure",
-    "confidence": 0.46,
+    "confidence": 0.44,
     "level": "unsure",
     "source": {
      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
@@ -224,7 +237,7 @@
    {
     "key": "rotates",
     "value": "no",
-    "confidence": 0.66,
+    "confidence": 0.71,
     "level": "read",
     "source": {
      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
@@ -242,14 +255,14 @@
      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
      "title": "Authorizing OAuth apps - GitHub Docs",
      "official": true,
-     "quote": "…the authentication flow with PKCE (Proof Key for Code Exchange). Required if codechallengemethod is…",
+     "quote": "code_challenge: string, Strongly recommended, Used to secure the authentication flow with PKCE (Proof Key…",
      "onPage": true
     }
    },
    {
     "key": "hosts",
-    "value": "no",
-    "confidence": 0.49,
+    "value": "unsure",
+    "confidence": 0.39,
     "level": "unsure"
    }
   ],
@@ -273,6 +286,11 @@
     "official": true
    },
    {
+    "url": "https://docs.github.com/en/apps/oauth-apps/using-oauth-apps/installing-an-oauth-app-in-your-organization",
+    "title": "Installing an OAuth app in your organization - GitHub Docs",
+    "official": true
+   },
+   {
     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
     "title": "Authorizing OAuth apps - GitHub Docs",
     "official": true
@@ -283,12 +301,7 @@
     "official": true
    },
    {
-    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
-    "title": "Best practices for creating an OAuth app - GitHub Docs",
-    "official": true
-   },
-   {
-    "url": "https://blog.github.com/changelog/2026-08-14-multiple-redirect-uris-and-token-refresh-for-oauth-apps/",
+    "url": "https://blog.github.com/changelog/2026-08-14-multiple-redirect-uris-and-token-refresh-for-oauth-apps",
     "title": "Multiple redirect URIs and token refresh for OAuth apps - GitHub Changelog",
     "official": true
    },

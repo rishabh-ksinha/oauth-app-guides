@@ -72,7 +72,7 @@ export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
 
       <section>
         <h2>The steps</h2>
-        <p>Your coding agent can do the ones on the right. The ones on the left need you.</p>
+        <p>Some of these need you. Your coding agent can do the rest.</p>
         <ol className="road">
           <li className="lanes" aria-hidden="true"><span>You</span><span>Your agent</span></li>
           {g.steps.map((s, i) => (

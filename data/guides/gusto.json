@@ -28,18 +28,20 @@
    {
     "key": "create",
     "value": "self",
-    "confidence": 0.93,
-    "level": "read",
+    "confidence": 0.96,
+    "level": "quoted",
     "source": {
-     "url": "https://docs.gusto.com/embedded-payroll/docs/quickstart",
-     "title": "Quickstart",
-     "official": true
+     "url": "https://docs.gusto.com/embedded-payroll/docs/getting-started",
+     "title": "Getting started",
+     "official": true,
+     "quote": "The application will generate a unique client_id and secret to be used for authentication…",
+     "onPage": true
     }
    },
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.92,
+    "confidence": 0.94,
     "level": "quoted",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -52,7 +54,7 @@
    {
     "key": "gate",
     "value": "security",
-    "confidence": 0.69,
+    "confidence": 0.53,
     "level": "quoted",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -60,18 +62,20 @@
      "official": true,
      "quote": "…you must have an approved Production Pre-Approval and Security Review — the information for…",
      "onPage": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "wait",
     "value": "weeks2",
-    "confidence": 0.59,
+    "confidence": 0.61,
     "level": "quoted",
     "source": {
-     "url": "https://dev.gusto.com/",
-     "title": "Gusto Developer Portal",
+     "url": "https://docs.gusto.com/app-integrations/v2024-04-01/docs/security-review",
+     "title": "Security Review",
      "official": true,
-     "quote": "…we usually estimate about 1 to 2 months from the time demo keys are…"
+     "quote": "…review your application within 1-2 weeks and if approved, our Developer Relations team will…",
+     "onPage": true
     },
     "note": "Pages disagree on this one."
    },
@@ -102,7 +106,7 @@
    {
     "key": "listing",
     "value": "no",
-    "confidence": 0.88,
+    "confidence": 0.78,
     "level": "read",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -122,6 +126,12 @@
     }
    },
    {
+    "key": "partner",
+    "value": "yes",
+    "confidence": 0.75,
+    "level": "read"
+   },
+   {
     "key": "switch",
     "value": "yes",
     "confidence": 1,
@@ -130,7 +140,7 @@
      "url": "https://docs.gusto.com/app-integrations/docs/authentication",
      "title": "Authentication",
      "official": true,
-     "quote": "After passing QA, Gusto will issue your production credentials via the Developer Portal.",
+     "quote": "After passing QA, Gusto will issue your production credentials via the Developer Portal .",
      "onPage": true
     }
    },
@@ -148,7 +158,7 @@
    {
     "key": "privacy",
     "value": "unsure",
-    "confidence": 0.46,
+    "confidence": 0.44,
     "level": "unsure",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/security-review",
@@ -159,19 +169,19 @@
    {
     "key": "domain",
     "value": "no",
-    "confidence": 0.75,
+    "confidence": 0.77,
     "level": "read"
    },
    {
     "key": "business",
     "value": "unsure",
-    "confidence": 0.34,
+    "confidence": 0.22,
     "level": "unsure"
    },
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.86,
+    "confidence": 0.88,
     "level": "read",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -182,7 +192,7 @@
    {
     "key": "customers",
     "value": "no",
-    "confidence": 0.88,
+    "confidence": 0.9,
     "level": "read",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/scopes",
@@ -193,7 +203,7 @@
    {
     "key": "security",
     "value": "yes",
-    "confidence": 0.98,
+    "confidence": 0.96,
     "level": "quoted",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -206,8 +216,8 @@
    {
     "key": "scopes",
     "value": "no",
-    "confidence": 0.66,
-    "level": "read",
+    "confidence": 0.53,
+    "level": "unsure",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
      "title": "Introduction",
@@ -229,7 +239,7 @@
    {
     "key": "expires",
     "value": "unsure",
-    "confidence": 0.3,
+    "confidence": 0.32,
     "level": "unsure",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
@@ -240,7 +250,7 @@
    {
     "key": "rotates",
     "value": "unsure",
-    "confidence": 0.44,
+    "confidence": 0.34,
     "level": "unsure",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
@@ -261,7 +271,7 @@
     "level": "read"
    }
   ],
-  "waitLine": "It depends on the type of app integration, but we usually estimate about 1 to 2 months from the time demo keys are issued to the time production keys are issued (including a QA review).",
+  "waitLine": "Our Partnerships team will review your application within 1-2 weeks and if approved, our Developer Relations team will then kick off your Security Review via our security review vendor, VISO Trust.",
   "limits": [],
   "checks": [
    {
@@ -270,7 +280,7 @@
     "url": "https://api.gusto.com/oauth/authorize"
    },
    {
-    "text": "Publishes its OAuth settings",
+    "text": "The OAuth settings are published",
     "ok": true,
     "url": "https://api.gusto.com"
    }
@@ -286,8 +296,8 @@
   ],
   "links": {
    "portal": "https://dev.gusto.com/applications",
-   "create": "https://docs.gusto.com/embedded-payroll/docs/quickstart",
-   "review": "https://dev.gusto.com/"
+   "create": "https://docs.gusto.com/embedded-payroll/docs/getting-started",
+   "review": "https://docs.gusto.com/app-integrations/v2024-04-01/docs/security-review"
   },
   "sources": [
    {
@@ -326,8 +336,8 @@
     "official": true
    },
    {
-    "url": "https://dev.gusto.com/",
-    "title": "Gusto Developer Portal",
+    "url": "https://gusto.com/partner-resources/questions-about-people-advisory-and-certification-weve-got-you-2",
+    "title": "Questions about People Advisory and Certification? We’ve got you.",
     "official": true
    }
   ]
