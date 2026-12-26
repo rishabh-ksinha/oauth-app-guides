@@ -23,7 +23,7 @@ export function isOfficial(url: string, brand: string): boolean {
   const u = new URL(url);
   const host = u.hostname.toLowerCase();
   const names = [brand, ...(SISTERS[brand] ?? [])];
-  if (/(^|\.)(community|communities|forum|forums|discuss|ideas|answers|groups)\./.test(host) || /\/(community|forums?|discussions?|questions|ideas)\//i.test(u.pathname)) return false;
+  if (/(community|communities|forums?|discuss|ideas|answers|groups)\./.test(host.slice(0, -rootOf(host).length)) || /\/(community|forums?|discussions?|questions|ideas)\//i.test(u.pathname)) return false;
   if (host === "github.com" || host === "gist.github.com") return names.some((n) => n !== "github" && squash(u.pathname.split("/")[1] ?? "") === squash(n));
   if (HOSTS.test(host)) return names.some((n) => squash(host.split(".")[0]).includes(squash(n)));
   return names.includes(brandOf(host));

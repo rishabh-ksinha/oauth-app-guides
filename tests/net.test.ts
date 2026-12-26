@@ -19,6 +19,7 @@ test("the provider's own pages count, forums and strangers don't", () => {
   assert.ok(isOfficial("https://learn.microsoft.com/en-us/linkedin/shared/x", "linkedin"));
   assert.ok(isOfficial("https://procore.github.io/documentation/x", "procore"));
   assert.ok(!isOfficial("https://community.docusign.com/go-live-70/x", "docusign"));
+  assert.ok(!isOfficial("https://devcommunity.pipedrive.com/t/review/20214", "pipedrive"));
   assert.ok(!isOfficial("https://github.com/someone/xero-client", "xero"));
   assert.ok(!isOfficial("https://docs.apideck.com/connectors/xero", "xero"));
 });

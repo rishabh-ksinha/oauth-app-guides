@@ -153,7 +153,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   // 6. A second judge reads every line we'd like to quote. This is what keeps a Play Store review time out of a
   //    Google OAuth guide. The same call finds the "create app" link and the customer limit.
   const doors = appLinks(official(), app);
-  const wayRound = reviewed && settled.open.value === "yes" && settled.open.sure >= 0.6;
+  const wayRound = reviewed && settled.open.value === "yes";
   const limitLines = settled.gate.value === "cap" || wayRound ? limitCandidates(book) : [];
   const checks: Record<string, Ask> = {
     ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holdsUp(n, byKey[k], settled[k].value, l.full) }])),
