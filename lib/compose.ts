@@ -1,9 +1,8 @@
 // Answers in, guide out. Every sentence in a guide is written here, by hand. The agent only decides which ones are true.
 import { byKey, QUESTIONS } from "./questions.ts";
 import type { App } from "./identify.ts";
-import type { Settings } from "./hands.ts";
 import { days, sayDays } from "./text.ts";
-import type { Answer, Check, Guide, Note, Source, Speed, Step } from "./types.ts";
+import type { Answer, Check, Guide, Note, Settings, Source, Speed, Step } from "./types.ts";
 
 export const CALLBACK = "https://backend.composio.dev/api/v3.1/toolkits/auth/callback";
 const BUCKET: Record<string, [number, number]> = { days: [1, 7], weeks2: [7, 14], weeks6: [14, 42], longer: [42, 90] };

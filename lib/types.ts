@@ -53,4 +53,9 @@ export type Guide = {
   corrections?: { was: string; now: string; why: string }[];
 };
 
+export type Settings = { host: string; pkce: boolean; refresh: boolean; register: boolean; authorize?: string };
+
+/** Opening other people's pages needs a server. Everything else in the agent also runs in a browser, so this part is passed in. */
+export type Look = (job: { site: string; signIn?: string; lines: { url: string; line: string; nearby: string[] }[] }) => Promise<{ seen: (boolean | null)[]; checks: Check[]; settings: Settings[] }>;
+
 export type LogLine = { text: string; url?: string; kind?: "find" | "ask" | "read" | "check" | "doubt" | "done" };

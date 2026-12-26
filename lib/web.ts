@@ -1,96 +1,75 @@
-// Search, read and judge. Parallel's public MCP server does all three without a key. Exa's is the spare for searching.
-import { Mcp } from "./mcp.ts";
-import type { Question } from "./questions.ts";
+// Search and read with Exa, judge with Parallel. Both run free public MCP servers, so there's no key to set up.
+// Parallel counts calls per hour and per address, so a whole guide is written with five or six of them.
+import { Busy, call } from "./mcp.ts";
 
-export type Page = { url: string; title: string; text: string; date?: string };
-export type Pick = { value: string; confidence: number };
-export type Line = { line: string; confidence: number; also: string[] };
+const EXA = "https://mcp.exa.ai/mcp";
+const PARALLEL = "https://mcp.parallel.ai/mcp";
+
+export type Page = { url: string; title: string; text: string };
+export type Ask = { ask: string; options?: Record<string, string> }; // no options = a yes/no question
+export type Reply = { pick: string; sure: number; yes: number }; // yes = how likely a yes is, from 0 to 1
 
 const plain = (u: string) => u.replace(/^http:/, "https:").replace(/#.*$/, "").replace(/\?version=.*$/, "");
 
+/** Carry on without this if it fails, unless we've been told to slow down. */
+export const soft = <T>(p: Promise<T>, empty: T) => p.catch((e) => { if (e instanceof Busy) throw e; return empty; });
+
 export class Web {
-  parallel = new Mcp("https://mcp.parallel.ai/mcp");
-  exa = new Mcp("https://mcp.exa.ai/mcp");
-  session?: string;
-  busy = 0;
-  queue: (() => void)[] = [];
-  errors: string[] = [];
+  key?: string;
+  session = crypto.randomUUID();
+  calls = { exa: 0, parallel: 0 };
+  notes: string[] = [];
 
-  /** Four calls at a time, with a longer pause after each refusal. The service is free, so we're polite to it. */
-  async tool(name: string, args: Record<string, unknown>) {
-    if (this.busy >= 4) await new Promise<void>((go) => this.queue.push(go));
-    this.busy++;
-    try {
-      for (let turn = 0; ; turn++) {
-        try {
-          const r = await this.parallel.call(name, { ...args, ...(this.session && name !== "web_decisions" ? { session_id: this.session } : {}) });
-          this.session ??= r.session_id;
-          return r;
-        } catch (e) {
-          this.errors.push(`${name}: ${String(e).slice(0, 160)}`);
-          if (turn === 3 || /answered 4(00|22)|validation/i.test(String(e))) throw e;
-          await new Promise((r) => setTimeout(r, [800, 2500, 6000][turn] * (0.8 + Math.random() * 0.4)));
-        }
+  constructor(key?: string) {
+    this.key = key;
+  }
+
+  private async use(who: "exa" | "parallel", name: string, args: Record<string, unknown>) {
+    for (let turn = 0; ; turn++) {
+      try {
+        this.calls[who]++;
+        return await (who === "exa" ? call(EXA, name, args) : call(PARALLEL, name, args, this.key));
+      } catch (e) {
+        this.notes.push(`${name}: ${String(e).slice(0, 200)}`);
+        if (turn || e instanceof Busy) throw e;
+        await new Promise((r) => setTimeout(r, 900));
       }
-    } finally {
-      this.busy--;
-      this.queue.shift()?.();
     }
   }
 
-  async search(objective: string, queries: string[]): Promise<Page[]> {
-    try {
-      const r = await this.tool("web_search", { objective, search_queries: queries });
-      return (r.results ?? []).map((p: any) => ({ url: plain(p.url), title: p.title ?? "", text: (p.excerpts ?? []).join("\n"), date: p.publish_date ?? undefined }));
-    } catch {
-      const text = String(await this.exa.call("web_search_exa", { query: queries[0], objective, numResults: 8 }));
-      return text.split(/\n(?=Title: )/).map((b) => ({ url: plain(b.match(/URL: (\S+)/)?.[1] ?? ""), title: b.match(/Title: (.*)/)?.[1] ?? "", text: b })).filter((p) => p.url);
-    }
-  }
-
-  async read(urls: string[], objective: string): Promise<Page[]> {
-    if (!urls.length) return [];
-    const r = await this.tool("web_fetch", { urls, objective: objective.slice(0, 200) }).catch(() => ({ results: [] }));
+  private async viaParallel(name: "web_search" | "web_fetch", args: Record<string, unknown>): Promise<Page[]> {
+    const r = await this.use("parallel", name, { ...args, session_id: this.session });
     return (r.results ?? []).map((p: any) => ({ url: plain(p.url), title: p.title ?? "", text: (p.excerpts ?? [p.full_content ?? ""]).join("\n") }));
   }
 
-  /** Fixed questions in, one of the fixed answers out. A question the evidence can't answer comes back empty. */
-  async decide(state: Record<string, unknown>, questions: Question[], after = "2025-01-01") {
-    const ask = Object.fromEntries(questions.map((q) => [q.key, q.options ? { type: "choice", instructions: q.ask, criteria: q.options } : { type: "noul", instructions: q.ask }]));
-    const r = await this.tool("web_decisions", { state, questions: ask, advanced_settings: { after_date: after, include_excerpts: true } });
-    const picks: Record<string, Pick | null> = {};
-    for (const q of questions) {
-      const a = r.answers?.[q.key];
-      if (!a || a.type === "refusal") picks[q.key] = null;
-      else if (a.type === "choice") picks[q.key] = { value: a.choice, confidence: a.confidence ?? 0 };
-      else picks[q.key] = { value: a.noul >= 0.75 ? "yes" : a.noul <= 0.25 ? "no" : "unsure", confidence: Math.abs(a.noul - 0.5) * 2 };
+  async search(query: string, objective: string): Promise<Page[]> {
+    try {
+      const text = String(await this.use("exa", "web_search_exa", { query, objective, numResults: 8 }));
+      const pages = text.split(/\n(?=Title: )/).map((b) => ({ url: plain(b.match(/URL: (\S+)/)?.[1] ?? ""), title: b.match(/Title: (.*)/)?.[1] ?? "", text: b.replace(/^[\s\S]*?Highlights:\n/, "") }));
+      return pages.filter((p) => p.url);
+    } catch {
+      return this.viaParallel("web_search", { objective, search_queries: [query] });
     }
-    const pages: Page[] = (r.citations ?? []).map((c: any) => ({ url: plain(c.url), title: c.title ?? "", text: (c.excerpts ?? []).join("\n") }));
-    return { picks, pages };
   }
 
-  /** Which of these lines proves it? Null when none does. "also" holds the other lines it took seriously. */
-  async choose(state: Record<string, unknown>, sets: Record<string, { ask: string; lines: string[] }>): Promise<Record<string, Line | null>> {
-    const keys = Object.keys(sets).filter((k) => sets[k].lines.length);
-    if (!keys.length) return {};
-    const questions = Object.fromEntries(keys.map((k) => [k, {
-      type: "choice",
-      instructions: sets[k].ask,
-      criteria: { ...Object.fromEntries(sets[k].lines.map((l, i) => [`line${i + 1}`, l])), none: "None of these lines answers the question" },
-    }]));
-    const r = await this.tool("web_decisions", { state, questions });
-    return Object.fromEntries(keys.map((k) => {
+  /** Reads pages. Parallel keeps the links, which is how we find the "create app" page. Exa finds the passages. */
+  async read(urls: string[], look: string, links: boolean): Promise<Page[]> {
+    if (!urls.length) return [];
+    if (links) return this.viaParallel("web_fetch", { urls, objective: look.slice(0, 200) });
+    const text = String(await this.use("exa", "web_fetch_exa", { urls, query: look, maxCharacters: 7000 }));
+    return text.split(/\n(?=# .*\nURL: )/).map((b) => ({ url: plain(b.match(/URL: (\S+)/)?.[1] ?? ""), title: b.match(/^# (.*)/m)?.[1] ?? "", text: b.replace(/^[\s\S]*?URL: .*\n/, "") })).filter((p) => p.url);
+  }
+
+  /** Fixed questions in, one of the fixed answers out, for all of them in one call. A question the evidence can't answer comes back empty. */
+  async ask(state: Record<string, unknown>, asks: Record<string, Ask>): Promise<{ replies: Record<string, Reply | null>; pages: Page[] }> {
+    const questions = Object.fromEntries(Object.entries(asks).map(([k, a]) => [k, a.options ? { type: "choice", instructions: a.ask, criteria: a.options } : { type: "noul", instructions: a.ask }]));
+    const r = await this.use("parallel", "web_decisions", { state, questions, advanced_settings: { after_date: "2025-01-01", include_excerpts: true } });
+    const replies = Object.fromEntries(Object.keys(asks).map((k): [string, Reply | null] => {
       const a = r.answers?.[k];
-      const i = Number(a?.choice?.replace("line", "")) - 1;
-      const also = sets[k].lines.filter((_, j) => j !== i && (a?.probabilities?.[`line${j + 1}`] ?? 0) >= 0.1);
-      return [k, a?.type === "choice" && sets[k].lines[i] ? { line: sets[k].lines[i], confidence: a.confidence ?? 0, also } : null];
+      if (!a || a.type === "refusal") return [k, null];
+      if (a.type === "choice") return [k, { pick: a.choice, sure: a.confidence ?? 0, yes: 0 }];
+      return [k, { pick: a.noul >= 0.75 ? "yes" : a.noul <= 0.25 ? "no" : "unsure", sure: Math.abs(a.noul - 0.5) * 2, yes: a.noul }];
     }));
-  }
-
-  /** A second judge: how likely is each statement, from 0 to 1? */
-  async judge(state: Record<string, unknown>, statements: Record<string, string>): Promise<Record<string, number>> {
-    if (!Object.keys(statements).length) return {};
-    const r = await this.tool("web_decisions", { state, questions: Object.fromEntries(Object.entries(statements).map(([k, s]) => [k, { type: "noul", instructions: s }])) });
-    return Object.fromEntries(Object.keys(statements).map((k) => [k, r.answers?.[k]?.noul ?? 0]));
+    return { replies, pages: (r.citations ?? []).map((c: any) => ({ url: plain(c.url), title: c.title ?? "", text: (c.excerpts ?? []).join("\n") })) };
   }
 }

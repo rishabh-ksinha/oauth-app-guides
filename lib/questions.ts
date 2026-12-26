@@ -12,6 +12,9 @@ export type Question = {
   email?: string; // what to ask the provider if nobody publishes the answer
 };
 
+// A marketplace listing often asks for much more than going live does, so we keep the two apart.
+const BEFORE = "Before it lets outside customers connect (leaving aside what is only needed for a marketplace listing), the provider";
+
 const time = /\b(\d+|one|two|three|four|five|six|few|several|couple of)\s*(?:-|–|to|or)?\s*(?:\d+|two|three|four|five|six|eight|ten)?\s*(?:business|working|calendar)?\s*(hours?|days?|weeks?|months?)\b/i;
 
 export const QUESTIONS: Question[] = [
@@ -103,6 +106,7 @@ export const QUESTIONS: Question[] = [
     key: "listing", group: "live",
     short: "Do you have to be in their marketplace?",
     ask: "The app has to be listed in the provider's marketplace or app store before outside customers can connect to it.",
+    proof: /marketplace|app ?store|app directory|(un)?listed/i,
   },
   {
     key: "switch", group: "live",
@@ -110,17 +114,18 @@ export const QUESTIONS: Question[] = [
     ask: "Going live needs separate production credentials, or a go-live or promotion step after testing.",
     proof: /(production|live) (key|credential|client|environment|account|app)|go[- ]?live|promot/i,
   },
-  { key: "video", group: "review", short: "a screen recording of the connection working", ask: "The provider's app review asks for a demo video or screen recording." },
-  { key: "privacy", group: "review", short: "a public privacy policy", ask: "The provider asks for a public privacy policy URL before it approves an app." },
-  { key: "domain", group: "review", short: "proof that you own your domain", ask: "The provider asks the developer to verify ownership of a web domain before it approves an app." },
-  { key: "business", group: "review", short: "proof that your company is registered", ask: "The provider asks for proof of a registered business, or a company verification, before it approves an app." },
-  { key: "login", group: "review", short: "a test login for their reviewer", ask: "The provider's reviewers ask for a test account or login so they can try the app." },
-  { key: "customers", group: "review", short: "a minimum number of live customers", ask: "The provider asks for a minimum number of live customers, installs or connections before a developer can apply for approval." },
-  { key: "security", group: "review", short: "a security questionnaire or test", ask: "The provider asks for a security questionnaire, security assessment or penetration test before it approves an app." },
+  { key: "video", group: "review", short: "a screen recording of the connection working", ask: `${BEFORE} asks for a demo video or screen recording.`, proof: /video|screen ?(cast|recording)/i },
+  { key: "privacy", group: "review", short: "a public privacy policy", ask: `${BEFORE} asks for a public privacy policy URL.`, proof: /privacy (policy|notice|statement)/i },
+  { key: "domain", group: "review", short: "proof that you own your domain", ask: `${BEFORE} asks the developer to verify ownership of a web domain.`, proof: /domain.{0,60}(verif|own)|(verif|own).{0,60}domain/i },
+  { key: "business", group: "review", short: "proof that your company is registered", ask: `${BEFORE} asks for proof of a registered business, or a company verification.`, proof: /(business|company|organi[sz]ation|legal entity).{0,60}(verif|regist|certificate|document)|verif\w*.{0,40}(business|company|organi[sz]ation|identity)/i },
+  { key: "login", group: "review", short: "a test login for their reviewer", ask: `${BEFORE} asks for a test account or login so a reviewer can try the app.`, proof: /(test|demo|review(er)?).{0,30}(account|login|credential|user)/i },
+  { key: "customers", group: "review", short: "a minimum number of live customers", ask: `${BEFORE} asks for a minimum number of live customers, installs or connections.`, proof: /(at least|minimum|\d+ or more|more than).{0,40}(customer|install|connection|merchant|organi[sz]ation|user|account)/i },
+  { key: "security", group: "review", short: "a security questionnaire or test", ask: `${BEFORE} asks for a security questionnaire, security assessment or penetration test.`, proof: /security (assessment|questionnaire|review|audit|test|check|self)|penetration|pen ?test|\bCASA\b|SOC ?2|ISO ?27001/i },
   {
     key: "scopes", group: "tech",
     short: "Do scopes have to be set on the app first?",
     ask: "The scopes an app may ask for have to be selected on the app in the provider's portal before they can be requested.",
+    proof: /scope.{0,80}(select|choose|add|configur|enabl|setting|tick|check)|(select|choose|add|configur|enabl|tick|check).{0,60}scope/i,
   },
   {
     key: "special", group: "tech",

@@ -1,53 +1,33 @@
-// The smallest MCP client that works. It talks to free public servers, so there are no keys anywhere.
+// The smallest MCP client that works: one POST per call, to a public server.
 
-type Json = Record<string, any>;
-
-async function post(url: string, body: Json, session?: string, ms = 25_000) {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      accept: "application/json, text/event-stream",
-      ...(session ? { "mcp-session-id": session } : {}),
-    },
-    body: JSON.stringify({ jsonrpc: "2.0", ...body }),
-    signal: AbortSignal.timeout(ms),
-  });
-  const text = await res.text();
-  if (!res.ok) throw new Error(`${new URL(url).host} answered ${res.status}`);
-  const data = text.split("\n").filter((l) => l.startsWith("data: ")).map((l) => l.slice(6)).join("");
-  const raw = data || text;
-  return { json: raw.trim() ? JSON.parse(raw) : {}, session: res.headers.get("mcp-session-id") ?? session };
+/** The server said "slow down". `minutes` is how long it asked us to wait, when it says. */
+export class Busy extends Error {
+  minutes?: number;
+  constructor(host: string, seconds?: number) {
+    super(`${host} is busy`);
+    if (seconds) this.minutes = Math.ceil(seconds / 60);
+  }
 }
 
-export class Mcp {
-  url: string;
-  session?: string;
-  ready?: Promise<void>;
+export async function call(url: string, name: string, args: Record<string, unknown>, key?: string): Promise<any> {
+  const { host } = new URL(url);
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(key ? { authorization: `Bearer ${key}` } : {}) },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
+    signal: AbortSignal.timeout(25_000),
+  });
+  const body = await res.text();
+  if (res.status === 429) throw new Busy(host, Number(res.headers.get("retry-after")) || undefined);
+  if (!res.ok) throw new Error(`${host} answered ${res.status}`);
 
-  constructor(url: string) {
-    this.url = url;
+  const data = body.split("\n").filter((l) => l.startsWith("data: ")).map((l) => l.slice(6)).join("");
+  const { error, result } = JSON.parse(data || body);
+  const text = result?.content?.map((c: { text?: string }) => c.text ?? "").join("\n") ?? "";
+  if (error || result?.isError) {
+    const why = error?.message ?? text;
+    throw /rate.?limit|too many/i.test(why) ? new Busy(host) : new Error(why || `${name} failed`);
   }
-
-  start() {
-    this.ready ??= post(this.url, {
-      id: 0,
-      method: "initialize",
-      params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "oauth-app-guides", version: "1.0" } },
-    })
-      .then((r) => { this.session = r.session; })
-      .catch((e) => { this.ready = undefined; throw e; });
-    return this.ready;
-  }
-
-  async call(name: string, args: Json): Promise<any> {
-    await this.start();
-    const { json } = await post(this.url, { id: 1, method: "tools/call", params: { name, arguments: args } }, this.session);
-    if (json.error) throw new Error(json.error.message);
-    const r = json.result ?? {};
-    const text = r.content?.[0]?.text ?? "";
-    if (r.isError) throw new Error(text || `${name} failed`);
-    if (r.structuredContent) return r.structuredContent;
-    try { return JSON.parse(text); } catch { return text; }
-  }
+  if (result.structuredContent) return result.structuredContent;
+  try { return JSON.parse(text); } catch { return text; }
 }

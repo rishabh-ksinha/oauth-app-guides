@@ -1,26 +1,39 @@
 // The agent. It asks, reads, doubts, asks again, then checks what it can for itself.
 //
 //   1  work out which provider this is
-//   2  ask every question once, and collect pages
+//   2  ask every question once, and collect pages at the same time
 //   3  read the provider's own pages
-//   4  ask the main questions again using only those pages
-//   5  find the line that proves each answer, and open the page to see if it's really there
-//   6  try the provider's public addresses
-//   7  write the guide, with the gaps left visible
+//   4  ask again with only the provider's words in front of it, and pick the line that answers each question
+//   5  look again where there isn't enough
+//   6  let a second judge read every line before we quote it
+//   7  open the pages, try the public addresses, write the guide
 import { compose, type Found } from "./compose.ts";
-import { signInAddress, type Hands } from "./hands.ts";
 import { identify, isOfficial, type App } from "./identify.ts";
-import { MAIN, QUESTIONS, type Question } from "./questions.ts";
+import { Busy } from "./mcp.ts";
+import { byKey, MAIN, QUESTIONS, type Question } from "./questions.ts";
 import { shortQuote, toLines } from "./text.ts";
-import type { Answer, Guide, LogLine, Source } from "./types.ts";
-import { Web, type Page, type Pick } from "./web.ts";
+import type { Answer, Guide, LogLine, Look, Source } from "./types.ts";
+import { soft, Web, type Ask, type Page, type Reply } from "./web.ts";
 
-export type Event = { log: LogLine } | { guide: Guide; found: Found } | { error: string };
+export type Event = { log: LogLine } | { guide: Guide; found: Found } | { error: string; busy?: boolean };
+type Replies = Record<string, Reply | null>;
+
+const NOTHING: { replies: Replies; pages: Page[] } = { replies: {}, pages: [] };
 const say = (kind: LogLine["kind"], text: string, url?: string): Event => ({ log: { kind, text, ...(url ? { url } : {}) } });
-const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+const uniq = <T>(a: T[]) => [...new Set(a)];
+const asksFor = (qs: Question[]): Record<string, Ask> => Object.fromEntries(qs.map((q) => [q.key, { ask: q.ask, options: q.options }]));
 
-export async function* investigate(input: string, hands: Hands): AsyncGenerator<Event> {
-  const web = new Web();
+export async function* investigate(input: string, look: Look, web = new Web()): AsyncGenerator<Event> {
+  try {
+    yield* work(input, look, web);
+  } catch (e) {
+    if (!(e instanceof Busy)) throw e;
+    yield { busy: true, error: `The free service that judges pages allows a limited number of guides an hour, and we've used them up. Try again ${e.minutes ? `in ${e.minutes} minutes` : "in a while"}.` };
+  }
+}
+
+async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event> {
+  // 1. Which provider?
   const app = await identify(input, web);
   if (!app) {
     yield { error: `We couldn't find an app called “${input.slice(0, 60)}”. Try its website instead, like procore.com.` };
@@ -30,191 +43,203 @@ export async function* investigate(input: string, hands: Hands): AsyncGenerator<
   yield say("find", `Took that to mean ${n}, at ${app.website}`, `https://${app.website}`);
   yield say("find", app.managed ? `Composio already has its own ${n} app` : app.known ? `Composio has ${n} tools, but you bring your own OAuth app` : `${n} isn't in Composio's catalogue, so this starts from its website`);
 
-  // 2. Ask everything once, and look for pages at the same time.
+  // 2. Every question once, against the open web. Pages at the same time.
   const state = { provider: n, website: app.website, situation: `A software product made by another company wants its customers, at many different companies, to connect their ${n} accounts with OAuth 2.0.`, today: new Date().toISOString().slice(0, 10) };
-  const group = (g: Question["group"]) => QUESTIONS.filter((q) => q.group === g);
-  const site = `site:${app.website}`;
-  const [rounds, searches] = await Promise.all([
-    Promise.all((["start", "live", "review", "tech"] as const).map((g) => web.decide(state, group(g)).catch(() => ({ picks: {}, pages: [] })))),
-    Promise.all([
-      web.search(`How a developer creates an OAuth app for ${n} and gets a client ID and secret`, [`${n} create OAuth app client ID`, `${site} OAuth client ID create app`, `${n} developer portal register application`]),
-      web.search(`${n} app review, verification, certification or go-live: what it takes, limits before approval and how long it takes`, [`${n} app review approval time`, `${site} app review submit approval`, `${n} unverified app limit certification`]),
-      web.search(`${n} OAuth refresh token lifetime, scope approval, developer pricing and fees`, [`${site} refresh token expires`, `${n} API pricing developer`, `${n} OAuth scopes approval`]),
-    ].map((p) => p.catch(() => [] as Page[]))),
+  const first = `Pages written by ${n} itself (${app.website}) come first, above all its developer docs. Leave out other companies' guides to ${n}.`;
+  const [business, technical, ...found] = await Promise.all([
+    web.ask(state, asksFor(QUESTIONS.filter((q) => q.group === "start" || q.group === "live"))),
+    web.ask(state, asksFor(QUESTIONS.filter((q) => q.group === "review" || q.group === "tech"))),
+    soft(web.search(`${n} developer documentation: create an OAuth app and get a client ID and client secret`, first), []),
+    soft(web.search(`${n} app review, verification or certification: limits before approval, what they ask for and how long it takes`, first), []),
+    soft(web.search(`${n} OAuth refresh token lifetime, scopes that need approval, and what the API costs developers`, first), []),
   ]);
-  const first: Record<string, Pick | null> = Object.assign({}, ...rounds.map((r) => r.picks));
-  if (!Object.values(first).some(Boolean)) {
-    yield { error: "The search service we use is busy right now. Give it a minute and try again." };
-    return;
-  }
+  const early: Replies = { ...business.replies, ...technical.replies };
 
   const pages = new Map<string, Page>();
-  for (const p of [...searches.flat(), ...rounds.flatMap((r) => r.pages)]) {
-    const old = pages.get(p.url);
-    pages.set(p.url, old ? { ...old, text: `${old.text}\n${p.text}`, date: old.date ?? p.date } : p);
-  }
+  const keep = (list: Page[]) => {
+    for (const p of list) {
+      const old = pages.get(p.url);
+      pages.set(p.url, old ? { url: p.url, title: old.title || p.title, text: `${old.text}\n${p.text}` } : p);
+    }
+  };
+  keep([...found.flat(), ...business.pages, ...technical.pages]);
   const official = () => [...pages.values()].filter((p) => isOfficial(p.url, app.brand));
   yield say("find", `Found ${pages.size} pages, ${official().length} of them written by ${n}`);
-  const sure = Object.values(first).filter((p) => p && p.confidence >= 0.75).length;
+  const sure = Object.values(early).filter((r) => r && r.sure >= 0.75).length;
   yield say("ask", `Asked ${QUESTIONS.length} fixed questions. Sure about ${sure}, not sure about ${QUESTIONS.length - sure}`);
 
-  // 3. Read the provider's own pages properly, the most useful ones first.
-  const useful = (p: Page) => MAIN.reduce((s, q) => s + (q.proof!.test(p.text) ? 1 : 0), 0) + (/review|verif|certif|go-?live|oauth|publish|pricing/i.test(p.url) ? 2 : 0);
+  // 3. The provider's own pages, the most useful ones first.
+  const useful = (p: Page) => MAIN.filter((q) => q.proof!.test(p.text)).length + (/review|verif|certif|go-?live|oauth|publish|pricing/i.test(p.url) ? 2 : 0);
   const best = official().sort((a, b) => useful(b) - useful(a)).slice(0, 7);
-  for (const p of best.slice(0, 5)) yield say("read", `Reading ${p.title.split(/\s[|–—-]\s/)[0].slice(0, 70) || host(p.url)}`, p.url);
-  const [how, live] = await Promise.all([
-    web.read(best.map((p) => p.url), `Creating an OAuth app, limits before approval, review steps, review time, fees`),
-    web.read(best.slice(0, 4).map((p) => p.url), `How long tokens last, refresh tokens, admin approval, scopes that need approval`),
-  ]);
-  for (const p of [...how, ...live]) {
-    const old = pages.get(p.url);
-    pages.set(p.url, { ...p, title: old?.title || p.title, date: old?.date, text: `${old?.text ?? ""}\n${p.text}` });
-  }
+  for (const p of best.slice(0, 5)) yield say("read", `Reading ${p.title.split(/\s[|–—-]\s/)[0].slice(0, 70) || p.url}`, p.url);
+  const urls = best.map((p) => p.url);
+  keep((await Promise.all([
+    soft(web.read(urls, "Creating an OAuth app, limits before approval, review steps, review time, fees, where to manage apps", true), []),
+    soft(web.read(urls, `How ${n} limits, reviews, verifies or certifies apps, how many days or weeks that takes, what it costs, how long refresh tokens last, admin approval`, false), []),
+  ])).flat());
 
-  // 4. Ask the main questions again, this time with only the provider's own words in front of the model.
-  const theirs = official().map((p) => ({ url: p.url, lines: toLines(p.text) }));
-  const digest = MAIN.map((q) => theirs.flatMap((p) => p.lines.filter((l) => q.proof!.test(l)).slice(0, 4)).slice(0, 14)).flat();
-  const second = digest.length ? await web.decide({ ...state, [`lines_from_${app.brand}_own_pages`]: [...new Set(digest)].slice(0, 70) }, MAIN).then((r) => r.picks).catch(() => ({}) as typeof first) : {};
-  const settled: Record<string, Pick & { note?: string }> = {};
+  // 4. The same questions, with only the provider's words in front of the model. It also picks the line that answers each one.
+  const book = official().map((p) => ({ url: p.url, lines: toLines(p.text) }));
+  const linesFor = (q: Question, max = 12) => uniq(book.flatMap((p) => p.lines)).filter((l) => q.proof!.test(l) && (q.key !== "wait" || ABOUT_REVIEW.test(l))).sort((x, y) => weight(q, y) - weight(q, x)).slice(0, max);
+  const askAgain = (qs: Question[], sets: Record<string, string[]>) =>
+    soft(web.ask({ ...state, [`lines_from_${app.brand}_own_pages`]: uniq(qs.filter((q) => q.main).flatMap((q) => sets[q.key])).slice(0, 80) }, {
+      ...asksFor(qs),
+      ...Object.fromEntries(qs.filter((q) => sets[q.key].length).map((q) => [`line_${q.key}`, whichLine(n, q, sets[q.key])])),
+    }), NOTHING);
+
+  const sets = Object.fromEntries(QUESTIONS.map((q) => [q.key, linesFor(q)]));
+  const { replies: late } = await askAgain(QUESTIONS.filter((q) => q.main || sets[q.key].length), sets);
+  const line: Record<string, string> = {};
+  const takeLines = (from: Replies, lists: Record<string, string[]>) => {
+    for (const [k, list] of Object.entries(lists)) {
+      const r = from[`line_${k}`];
+      const l = list[Number(r?.pick.replace("line", "")) - 1];
+      if (r && l && r.sure >= 0.25) line[k] = l;
+    }
+  };
+  takeLines(late, sets);
+
+  const settled: Record<string, { value: string; sure: number; torn?: boolean }> = {};
   const doubts: string[] = [];
   for (const q of QUESTIONS) {
-    const a = first[q.key], b = (second as typeof first)[q.key];
-    if (!a && !b) settled[q.key] = { value: "unsure", confidence: 0 };
-    else if (!a || !b) settled[q.key] = { ...(a ?? b)!, confidence: (a ?? b)!.confidence * (q.main ? 0.85 : 1) };
-    else if (a.value === b.value) settled[q.key] = { value: a.value, confidence: Math.max(a.confidence, b.confidence) };
+    const a = early[q.key], b = late[q.key];
+    if (!a || !b) settled[q.key] = a || b ? { value: (a ?? b)!.pick, sure: (a ?? b)!.sure * 0.85 } : { value: "unsure", sure: 0 };
+    else if (a.pick === b.pick) settled[q.key] = { value: a.pick, sure: Math.max(a.sure, b.sure) };
     else {
-      const win = b.confidence >= a.confidence - 0.1 ? b : a;
-      settled[q.key] = { value: win.value, confidence: win.confidence * (Math.min(a.confidence, b.confidence) > 0.6 ? 0.55 : 0.85), note: "Pages disagree on this one." };
-      doubts.push(q.short.toLowerCase().replace(/\?$/, ""));
+      const win = b.sure >= a.sure - 0.1 ? b : a; // the provider's own words win a close call
+      settled[q.key] = { value: win.pick, sure: win.sure * (Math.min(a.sure, b.sure) > 0.6 ? 0.55 : 0.85), torn: true };
+      if (q.main) doubts.push(q.short.toLowerCase().replace(/\?$/, ""));
     }
   }
-  yield say("doubt", doubts.length ? `Went back over the main ones using only ${n}'s pages. Changed or doubted: ${doubts.join("; ")}` : `Went back over the main ones using only ${n}'s pages. Nothing changed`);
+  yield say("doubt", doubts.length ? `Asked again with only ${n}'s own words. Changed or doubted: ${doubts.join("; ")}` : `Asked again with only ${n}'s own words. Nothing changed`);
 
-  // 5. A line for each answer, from the provider's own pages. Where there isn't one, look again for just that.
-  const lineFor = async (keys: string[]) => {
-    const sets = Object.fromEntries(QUESTIONS.filter((q) => keys.includes(q.key) && q.proof && !["unsure", "no", "unpublished", "no_review"].includes(settled[q.key].value) || (q.key === "wait" && keys.includes("wait"))).map((q) => {
-      const about = q.key === "wait" ? /review|approv|verif|certif|process|submi|respon|go[- ]?live/i : /./;
-      const lines = [...new Set(theirs.flatMap((p) => p.lines))].filter((l) => q.proof!.test(l) && about.test(l));
-      return [q.key, { ask: claim(n, q, settled[q.key].value), lines: lines.sort((x, y) => weight(q, y) - weight(q, x)).slice(0, 18) }];
-    }));
-    return web.choose({ provider: n }, sets).catch(() => ({}) as Awaited<ReturnType<Web["choose"]>>);
-  };
-  const chosen = await lineFor(QUESTIONS.map((q) => q.key));
-  const thin = MAIN.filter((q) => q.key !== "oauth" && (settled[q.key].confidence < 0.7 || !chosen[q.key] || chosen[q.key]!.confidence < 0.4) && !(q.key === "wait" && settled.gate.value === "none" && settled.gate.confidence > 0.8)).slice(0, 4);
+  // 5. Look again where a main answer has no line behind it.
+  const thin = MAIN.filter((q) => q.key !== "oauth" && (settled[q.key].sure < 0.7 || !line[q.key]) && !(q.key === "wait" && ["none", "admin"].includes(settled.gate.value) && settled.gate.sure > 0.7)).slice(0, 3);
   if (thin.length) {
-    yield say("doubt", `Not enough on ${thin.map((q) => TOPIC[q.key]).join(", ")}. Looking again for just that`);
-    const again = await Promise.all(thin.map((q) => web.search(`${n}: ${q.ask}`, [`${n} ${WORDS[q.key][0]}`, `${site} ${WORDS[q.key][1]}`]).catch(() => [] as Page[])));
-    const fresh = again.flat().filter((p) => isOfficial(p.url, app.brand));
-    for (const p of again.flat()) {
-      const old = pages.get(p.url);
-      pages.set(p.url, old ? { ...old, text: `${old.text}\n${p.text}` } : p);
+    yield say("doubt", `Not enough on ${thin.map((q) => TOPIC[q.key][0]).join(", ")}. Looking again for just that`);
+    const again = (await Promise.all(thin.map((q) => soft(web.search(`${n} ${TOPIC[q.key][1]}`, first), [])))).flat();
+    keep(again);
+    for (const p of again.filter((x) => isOfficial(x.url, app.brand))) {
+      const old = book.find((b) => b.url === p.url);
+      if (old) old.lines = uniq([...old.lines, ...toLines(p.text)]);
+      else book.push({ url: p.url, lines: toLines(p.text) });
     }
-    for (const p of fresh) {
-      const old = theirs.find((t) => t.url === p.url);
-      if (old) old.lines = [...new Set([...old.lines, ...toLines(p.text)])]; else theirs.push({ url: p.url, lines: toLines(p.text) });
-    }
-    const pile = thin.flatMap((q) => theirs.flatMap((p) => p.lines.filter((l) => q.proof!.test(l)).slice(0, 6)).sort((x, y) => weight(q, y) - weight(q, x)).slice(0, 22));
-    const third = await web.decide({ ...state, [`lines_from_${app.brand}_own_pages`]: [...new Set(pile)] }, thin).then((r) => r.picks).catch(() => ({}) as typeof first);
+    const more = Object.fromEntries(thin.map((q) => [q.key, linesFor(q, 16)]));
+    const { replies } = await askAgain(thin, more);
+    takeLines(replies, more);
     for (const q of thin) {
-      const c = (third as typeof first)[q.key], now = settled[q.key];
+      const c = replies[q.key], now = settled[q.key];
       if (!c) continue;
-      if (c.value === now.value) settled[q.key] = { ...now, confidence: Math.max(now.confidence, c.confidence) };
-      else if (c.confidence > now.confidence + 0.1) settled[q.key] = { value: c.value, confidence: c.confidence * 0.85, note: "Pages disagree on this one." };
+      if (c.pick === now.value) settled[q.key] = { ...now, sure: Math.max(now.sure, c.sure) };
+      else if (c.sure > now.sure + 0.1) settled[q.key] = { value: c.pick, sure: c.sure * 0.85, torn: true };
     }
-    Object.assign(chosen, Object.fromEntries(Object.entries(await lineFor(thin.map((q) => q.key))).filter(([, v]) => v)));
   }
-  const where = (line: string) => theirs.find((p) => p.lines.includes(line))!.url;
 
-  // A second judge reads every line we want to quote. This is what stops a Play Store review time from
-  // turning up in a Google OAuth guide.
-  const about = `${n} reviewing or approving an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket`;
-  const statements = Object.fromEntries(Object.entries(chosen).filter(([, c]) => c && c.confidence >= 0.3).map(([k, c]) => [k,
-    k === "wait" ? `This line gives the time taken by ${about}: “${c!.line}”` : `This line from ${n}'s own site shows that the following is true. Claim: ${claimText(QUESTIONS.find((q) => q.key === k)!, settled[k].value)}. Line: “${c!.line}”`]));
-  const verdict = await web.judge({ provider: n }, statements).catch(() => ({}) as Record<string, number>);
+  // 6. A second judge reads every line we'd like to quote. This is what keeps a Play Store review time out of a
+  //    Google OAuth guide. The same call finds the "create app" link and the customer limit.
+  const doors = appLinks(official(), app);
+  const limitLines = settled.gate.value === "cap" ? limitCandidates(book) : [];
+  const { replies: verdict } = await soft(web.ask({ provider: n }, {
+    ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holdsUp(n, byKey[k], settled[k].value, l) }])),
+    ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.line}”` }])),
+    ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own OAuth app at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
+  }), NOTHING);
+  const good = Object.keys(line).filter((k) => (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
+  const limits = limitLines.filter((_, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7).map(({ number, url }) => ({ number, url }));
+  const door = verdict.door && verdict.door.sure >= 0.4 ? doors[Number(verdict.door.pick.replace("line", "")) - 1]?.url : undefined;
+
+  // 7. Open the pages and see if the lines are there. Try the addresses.
+  const pageOf = (l: string) => book.find((p) => p.lines.includes(l))!;
+  const lines = good.map((k) => ({ url: pageOf(line[k]).url, line: line[k], nearby: pageOf(line[k]).lines.slice(0, 40) }));
+  const tried = await look({ site: app.website, signIn: signInAddress(official().map((p) => p.text).join("\n"), app.brand), lines }).catch(() => ({ seen: [], checks: [], settings: [] }));
   const proof: Record<string, Source> = {};
-  await Promise.all(Object.keys(statements).filter((k) => (verdict[k] ?? 0) >= 0.6).map(async (key) => {
-    const { line } = chosen[key]!;
-    const url = where(line);
-    const seen = await hands.onPage(url, line, theirs.find((p) => p.url === url)!.lines.slice(0, 40));
-    if (seen === false && !pages.get(url)?.text.includes(line.slice(0, 24))) return;
-    proof[key] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line, QUESTIONS.find((q) => q.key === key)!.proof), ...(seen === null ? {} : { onPage: seen }) };
-  }));
-  const dropped = Object.keys(statements).length - Object.keys(proof).length;
-  const proved = Object.values(proof);
-  yield say("check", `Kept ${proved.length} lines from ${n}'s own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}. Opened the pages and saw ${proved.filter((s) => s.onPage).length} of them there`);
+  good.forEach((k, i) => {
+    const seen = tried.seen[i] ?? null, { url } = lines[i];
+    proof[k] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line[k], byKey[k].proof), ...(seen === null ? {} : { onPage: seen }) };
+  });
+  const dropped = Object.keys(line).length - good.length, there = tried.seen.filter(Boolean).length;
+  yield say("check", `Kept ${good.length} lines from ${n}'s own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}. Opened the pages and saw ${there} of them there`);
   for (const k of ["gate", "wait", "cost"]) if (proof[k]) yield say("read", `${n} says: “${proof[k].quote}”`, proof[k].url);
+  const numbers = uniq(limits.map((l) => l.number));
+  if (numbers.length > 1) yield say("doubt", `${n}'s own pages disagree on the limit: ${numbers.join(" or ")}`);
+  for (const c of tried.checks) yield say("check", c.text, c.url);
 
-  // How many customers fit before approval? Pages go stale, so if two of theirs disagree we show both numbers.
-  const limits = settled.gate.value === "cap" ? await findLimits(web, n, theirs) : [];
-  if (new Set(limits.map((l) => l.number)).size > 1) yield say("doubt", `${n}'s own pages disagree on the limit: ${[...new Set(limits.map((l) => l.number))].join(" or ")}`);
-
-  // 6. Try the public addresses.
-  const { checks, settings } = await hands.tryProvider(app.website, signInAddress(theirs.map((p) => pages.get(p.url)!.text).join("\n"), app.brand));
-  for (const c of checks) yield say("check", c.text, c.url);
-
-  // 7. Put it together.
-  const fallback = (q: Question): Source | undefined => {
-    const p = q.proof ? official().find((x) => q.proof!.test(x.text)) : undefined;
-    return p ? { url: p.url, title: p.title, official: true } : undefined;
-  };
+  const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (/postman|sdk|blog|changelog|news/i.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p;
   const answers: Answer[] = QUESTIONS.map((q) => {
-    const s = settled[q.key];
-    const known = q.key === "pkce" && settings.some((x) => x.pkce);
-    if (known) return { key: q.key, value: s.value === "required" ? "required" : "supported", confidence: 1, level: "tested", source: { url: `https://${settings.find((x) => x.pkce)!.host}/.well-known/oauth-authorization-server`, official: true } };
-    const line = proof[q.key];
-    const level = line && s.confidence >= 0.35 ? "quoted" : s.confidence >= 0.6 ? "read" : "unsure";
-    return { key: q.key, value: s.value, confidence: +s.confidence.toFixed(2), level: s.value === "unsure" ? "unsure" : level, source: line ?? fallback(q), ...(s.note ? { note: s.note } : {}) };
+    const s = settled[q.key], published = tried.settings.find((x) => x.pkce);
+    if (q.key === "pkce" && published) return { key: q.key, value: s.value === "required" ? "required" : "supported", confidence: 1, level: "tested", source: { url: `https://${published.host}/.well-known/oauth-authorization-server`, official: true } };
+    const page = proof[q.key] ? undefined : pageAbout(q.key);
+    return {
+      key: q.key, value: s.value, confidence: +s.sure.toFixed(2),
+      level: s.value === "unsure" ? "unsure" : proof[q.key] && s.sure >= 0.35 ? "quoted" : s.sure >= 0.6 ? "read" : "unsure",
+      source: proof[q.key] ?? (page && { url: page.url, title: page.title, official: true }),
+      ...(s.torn ? { note: "Pages disagree on this one." } : {}),
+    };
   });
-  const waitLine = proof.wait ? chosen.wait!.line : undefined;
-  const all = official();
-  const pageFor = (re: RegExp, q: string) => proof[q]?.url ?? all.filter((p) => re.test(p.url + p.title)).sort((a, b) => useful(b) - useful(a))[0]?.url;
-  const door = await portal(web, app, all);
-  const found: Found = {
-    made: new Date().toISOString().slice(0, 10), app, answers, waitLine, limits, checks, settings,
-    links: { portal: door, create: pageFor(/(creat|regist|new|get).{0,20}(app|client|oauth|key)|quick-?start|getting-?started/i, "create"), review: proof.wait?.url ?? pageFor(/review|verif|certif|go-?live|publish|submit|approv/i, "gate") },
-    sources: all.sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: p.title.split(/\s[|–—]\s/)[0].slice(0, 90), official: true })),
+
+  const result: Found = {
+    made: state.today, app, answers, waitLine: proof.wait ? line.wait : undefined, limits, checks: tried.checks, settings: tried.settings,
+    links: { portal: door, create: proof.create?.url ?? pageAbout("create")?.url, review: proof.wait?.url ?? proof.gate?.url ?? pageAbout("gate")?.url },
+    sources: official().sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: p.title.split(/\s[|–—]\s/)[0].slice(0, 90), official: true })),
   };
-  const guide = compose(found);
+  const guide = compose(result);
   yield say("done", `Wrote the guide. ${guide.unknown.length ? `${guide.unknown.length} thing${guide.unknown.length > 1 ? "s" : ""} nobody publishes went into an email you can send` : "Nothing left open"}`);
-  yield { guide, found };
+  yield { guide, found: result };
 }
 
-const TOPIC: Record<string, string> = { create: "how to get a client ID", sandbox: "testing before approval", gate: "what stands in the way of real customers", wait: "how long approval takes", cost: "what it costs" };
-const WORDS: Record<string, [string, string]> = {
-  create: ["how to register an OAuth application", "create new app client ID secret"],
-  sandbox: ["free sandbox or developer test account", "sandbox developer account test"],
-  gate: ["unverified app limit before approval production customers", "app approval required publish customers limit"],
-  wait: ["app review how many days or weeks", "review takes business days weeks approval"],
-  cost: ["developer API pricing fee for apps", "pricing developer plan API access fee"],
+const TOPIC: Record<string, [string, string]> = {
+  create: ["how to get a client ID", "how to register an OAuth application and get the client ID and secret"],
+  sandbox: ["testing before approval", "free sandbox, trial or developer account to test an integration"],
+  gate: ["what stands in the way of real customers", "limits for new, unverified or uncertified apps, and the approval needed before production customers connect"],
+  wait: ["how long approval takes", "how many business days or weeks app review, certification or approval takes"],
+  cost: ["what it costs", "developer pricing: fees for the API, app connections or partner tier"],
 };
-
-const claimText = (q: Question, value: string) => (q.options ? `${q.ask} ${q.options[value]}` : q.ask);
-const claim = (n: string, q: Question, value: string) => q.key === "wait" ? `Which line says how long ${n}'s review, verification, certification or approval of a developer's app takes?`
-  : `Which line best shows this about ${n}: “${q.options ? q.options[value] : q.ask}”`;
-
-const WHO = /user|install|connection|customer|tenant|account|organi[sz]ation|compan(y|ies)|store|merchant|workspace|site|location|athlete|portal|team/i;
-const CAP = /maximum|limit|up to|cap\b|capped|only|first|more than|at most|fewer than|before (it|your app|the app|approval|verif|certif)/i;
-
-async function findLimits(web: Web, n: string, theirs: { url: string; lines: string[] }[]) {
-  const seen = theirs.flatMap((p) => p.lines.filter((l) => CAP.test(l) && WHO.test(l) && /\d/.test(l) && !/per (second|minute|hour|day)|request|calls?\b|rate limit/i.test(l)).map((line) => ({ line, url: p.url }))).slice(0, 24);
-  const score = await web.judge({ provider: n }, Object.fromEntries(seen.map((s, i) => [`l${i}`, `This line gives the largest number of customers, users, installs or connections that a new or unapproved developer app can have at ${n}: “${s.line}”`]))).catch(() => ({}) as Record<string, number>);
-  return seen.flatMap((s, i) => {
-    if ((score[`l${i}`] ?? 0) < 0.7) return [];
-    const near = s.line.match(/(?:maximum\)?|limit(?:ed)?(?: to| of)?|up to|capped at|cap of|only|first|more than|at most|fewer than)\D{0,40}?(\d[\d,]*)/i)?.[1] ?? s.line.match(/(\d[\d,]*)\s+(?:\w+\s+){0,3}(?:users?|installs?|connections?|customers?|tenants?|accounts?|organi[sz]ations?|compan|stores?|merchants?|workspaces?|locations?|athletes?)/i)?.[1];
-    const number = near?.replace(/,/g, "");
-    return number && +number > 0 && +number <= 100_000 ? [{ number, url: s.url }] : [];
-  });
-}
+const ABOUT: Record<string, RegExp> = {
+  create: /(creat|regist|new|get|manag).{0,24}(app|client|oauth|key|credential)|quick-?start|getting-?started/i,
+  sandbox: /sandbox|test|demo|development/i,
+  gate: /review|verif|certif|go-?live|publish|submit|approv|production/i,
+  wait: /review|verif|certif|go-?live|publish|submit|approv/i,
+  cost: /pric|cost|plan|fee/i,
+};
+const ABOUT_REVIEW = /review|approv|verif|certif|process|submi|respon|go[- ]?live/i;
 
 /** Lines with a number or a rule in them make better proof than marketing. */
 const weight = (q: Question, l: string) => (l.match(new RegExp(q.proof!.source, "gi"))?.length ?? 0) + (/\d/.test(l) ? 1 : 0) + (/\b(must|need|required?|only|until|before|limit|maximum|cannot|can't)\b/i.test(l) ? 1 : 0) - (l.length > 260 ? 1 : 0) - (/\?$/.test(l) ? 1 : 0);
 
-/** The page where you'd click "create app". The model picks from links we found on the provider's own pages. */
-async function portal(web: Web, app: App, pages: Page[]): Promise<string | undefined> {
+const whichLine = (n: string, q: Question, lines: string[]): Ask => ({
+  ask: q.key === "wait" ? `Which line says how long ${n}'s review, verification, certification or approval of a developer's app takes?`
+    : q.options ? `Which of these lines from ${n}'s own site best answers this? ${q.ask}` : `Which of these lines from ${n}'s own site best shows whether this is true? ${q.ask}`,
+  options: Object.fromEntries([...lines.map((l, i) => [`line${i + 1}`, l]), ["none", "None of these lines answers it"]]),
+});
+
+const holdsUp = (n: string, q: Question, value: string, line: string) =>
+  q.key === "wait" ? `This line gives the time ${n} takes to review or approve an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket. Line: “${line}”`
+  : `This line from ${n}'s own site shows that the claim is ${value === "no" ? "false" : "true"}. Claim: ${q.options ? `${q.ask} ${q.options[value]}` : q.ask} Line: “${line}”`;
+
+const WHO = "users?|installs?|installations?|connections?|customers?|tenants?|accounts?|organi[sz]ations?|compan(?:y|ies)|stores?|merchants?|workspaces?|sites?|locations?|athletes?|portals?|teams?";
+const BEFORE_NUMBER = /(?:maximum\)?|limit(?:ed)?(?: to| of)?|up to|capped at|cap of|only|first|more than|at most|fewer than|less than)\D{0,40}?(\d[\d,]*)/i;
+const AFTER_NUMBER = new RegExp(`(\\d[\\d,]*)\\s+(?:\\w+\\s+){0,3}(?:${WHO})\\b`, "i");
+
+/** Lines that might say how many customers fit before approval. Pages go stale, so we keep every number and who said it. */
+function limitCandidates(book: { url: string; lines: string[] }[]) {
+  const seen = book.flatMap((p) => p.lines.map((line) => ({ line, url: p.url }))).filter(({ line: l }) => /maximum|limit|up to|cap(ped)?\b|only|first|more than|at most|fewer than|less than|before/i.test(l) && new RegExp(`\\b(${WHO})\\b`, "i").test(l) && !/per (second|minute|hour|day)|requests?\b|calls?\b|rate limit/i.test(l));
+  return seen.flatMap((s) => {
+    const number = (s.line.match(BEFORE_NUMBER) ?? s.line.match(AFTER_NUMBER))?.[1].replace(/,/g, "");
+    return number && +number > 0 && +number <= 100_000 ? [{ ...s, number }] : [];
+  }).slice(0, 24);
+}
+
+/** Links on the provider's own pages that might open the "create app" page. */
+function appLinks(pages: Page[], app: App) {
   const links = pages.flatMap((p) => [...p.text.matchAll(/\[([^\]]{2,60})\]\((https:\/\/[^)\s]+)\)/g)].map((m) => ({ label: m[1].trim(), url: m[2].replace(/[?#].*$/, "") })));
   const likely = links.filter((l) => isOfficial(l.url, app.brand) && /app|console|portal|dashboard|developer|manage|integration|credential|client/i.test(l.label + new URL(l.url).pathname) && !/\.(png|jpe?g|svg|pdf)$|\/(docs?|documentation|blog|legal|terms|support|help|reference|changelog)\//i.test(l.url));
-  const some = [...new Map(likely.map((l) => [l.url, l])).values()].slice(0, 24);
-  if (!some.length) return;
-  const r = await web.choose({ provider: app.name }, { portal: { ask: `Which link opens the page or console where a developer signs in to create and manage their own OAuth app at ${app.name}? Not a page of instructions.`, lines: some.map((l) => `${l.label}: ${l.url}`) } }).catch(() => ({ portal: null }));
-  return r.portal && r.portal.confidence >= 0.4 ? r.portal.line.slice(r.portal.line.lastIndexOf(": https") + 2) : undefined;
+  return [...new Map(likely.map((l) => [l.url, l])).values()].slice(0, 24);
+}
+
+/** The sign-in address the provider's pages mention most. */
+export function signInAddress(pages: string, brand: string): string | undefined {
+  const urls = (pages.match(/https:\/\/[^\s"'<>()\]|`\\]+/g) ?? []).map((u) => u.replace(/[.,;:*]+$/, "")).filter((u) => !/[{}$[]|your|example|%7B/i.test(u));
+  const doors = urls.filter((u) => /\/(authorize|oauth2?\/(v\d\/)?auth|connect\/auth|oauth\/request)\b\/?(\?|$)/i.test(u) && u.includes(brand)).map((u) => u.split("?")[0]);
+  const count = (u: string) => doors.filter((x) => x === u).length - (/sandbox|demo|test|staging/i.test(u) ? 100 : 0);
+  return doors.sort((a, b) => count(b) - count(a))[0];
 }

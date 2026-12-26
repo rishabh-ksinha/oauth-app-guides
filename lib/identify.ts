@@ -56,18 +56,25 @@ export async function identify(input: string, web: Web): Promise<App | null> {
   let website = site;
   if (!website) {
     const kind = (exact ?? mine[0])?.[3];
-    const pages = await web.search(`Official website and developer documentation of ${name}${kind ? ` (${kind})` : ""}`, [`${name} API OAuth documentation`, `${name} developer portal`, `${name} official website`]);
+    const pages = await web.search(`${name}${kind ? ` (${kind})` : ""} official API and OAuth documentation for developers`, `The software product called ${name}. Its own website and developer docs come first. Leave out integration platforms, blogs and forums.`);
     const score = new Map<string, number>();
     pages.forEach((p, i) => {
       const root = rootOf(new URL(p.url).hostname);
       const b = squash(brandOf(root));
-      const close = b === want ? 6 : b.includes(want) || want.includes(b) ? (b.length > 3 ? 3 : 1) : 0;
+      const close = b === want ? 6 : b.includes(want) || want.includes(b) ? (b.length > 3 ? 3 : 1) : mine.length || squash(p.title).includes(want) ? 0.5 : 0;
+      if (!close) return; // a made-up name finds pages too, just not about it
       if (/^(github|medium|reddit|youtube|wikipedia|linkedin|stackoverflow|npmjs|composio|nango|zapier|apideck|merge|pipedream|postman|g2)\./.test(root) && close < 6) return;
       score.set(root, (score.get(root) ?? 0) + close + 1 / (i + 2));
     });
     const ranked = [...score].sort((a, b) => b[1] - a[1]).map(([root]) => root);
     if (!ranked.length) return null;
     website = ranked.find((r) => brandOf(r) === brandOf(ranked[0]) && r.endsWith(".com")) ?? ranked[0]; // slack.com, not slack.dev
+  }
+
+  // "procor" finds procore.com, so use the name the catalogue has for it.
+  if (!mine.length) {
+    const same = rows.find((r) => squash(r[2]) === squash(brandOf(website)));
+    if (same && squash(same[2]) !== want) return identify(same[2], web);
   }
 
   const twin = rows.find((r) => r[5] && (squash(r[1]) === `${want}mcp` || squash(r[0]) === `${want}mcp`));
