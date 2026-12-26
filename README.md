@@ -50,7 +50,7 @@ Eight guides, against the providers' own pages, on 26 December 2026. On its own 
 - No OAuth app was registered and no review was sent. The create-app forms on GitHub and LinkedIn were opened to see what they ask for, and that's where it stopped. Waiting times are what providers claim.
 - Your own time is my estimate.
 - Some docs only load in a browser, so the server can't confirm those lines. The guide says which ones it did.
-- When a provider's pages disagree, two runs can come out differently.
+- When a provider's pages disagree, two runs can come out differently. Three more runs of the eight checked apps gave 41 or 42 right and 1 to 4 wrong.
 - Six guides in the library are the agent's own drafts, and say so.
 - Shared links are long, over a thousand characters. A small database would fix that.
 

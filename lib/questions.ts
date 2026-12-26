@@ -106,7 +106,7 @@ export const QUESTIONS: Question[] = [
     key: "admin", group: "live",
     short: "Does each customer's admin have to approve?",
     ask: "At each customer company, an administrator has to approve, install or enable the app before ordinary users can connect.",
-    proof: /(admin|administrator|account owner).{0,80}(approv|consent|install|enabl|allow|authori|permission)/i,
+    proof: /(admin|administrator|account owner).{0,80}(approv|consent|install|enabl|allow|authori[sz](?!ation (code|grant|server|url|endpoint))|permission)/i, // "the Shopify admin, or the authorization code grant" isn't about a person
   },
   {
     key: "listing", group: "live",

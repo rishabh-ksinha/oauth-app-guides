@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { byKey } from "../lib/questions.ts";
 import { days, own, sayDays, shortQuote, titleOf, toLines } from "../lib/text.ts";
 
 const wait = (line: string) => { const d = days(line); return d && sayDays(d); };
@@ -51,4 +52,9 @@ test("a page's summary box isn't its text", () => {
 test("whose page it is", () => {
   assert.equal(own("Xero"), "Xero's");
   assert.equal(own("QuickBooks"), "QuickBooks'");
+});
+
+test("an admin is a person, not a page", () => {
+  assert.ok(!byKey.admin.proof!.test("Use token exchange if it runs inside the Shopify admin, or the authorization code grant if it runs outside."));
+  assert.ok(byKey.admin.proof!.test("A user who is not an admin can send an install request."));
 });
