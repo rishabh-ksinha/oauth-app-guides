@@ -18,9 +18,9 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps?lang=node",
+     "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
      "official": true,
-     "quote": "…they authenticate using the OAuth authorization code grant flow: redirect the merchant to Shopify…",
+     "quote": "Authorization code grant, for apps that run outside the Shopify admin.",
      "onPage": true
     }
    },
@@ -39,7 +39,7 @@
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.82,
+    "confidence": 0.86,
     "level": "quoted",
     "source": {
      "url": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review",
@@ -52,23 +52,17 @@
     "key": "gate",
     "value": "review",
     "confidence": 0.99,
-    "level": "quoted",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
-     "official": true,
-     "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published.",
-     "onPage": true
-    }
+    "level": "read"
    },
    {
     "key": "wait",
     "value": "weeks6",
-    "confidence": 0.7,
+    "confidence": 0.45,
     "level": "quoted",
     "source": {
      "url": "https://www.shopify.com/partners/blog/how-to-build-a-shopify-app?itcat=partner_blog&itterm=building_shopify_apps",
      "official": true,
-     "quote": "…usually takes our partners a few weeks to complete, and includes the follow steps:1.",
+     "quote": "…usually takes our partners a few weeks to complete, and includes the follow steps",
      "onPage": true
     },
     "note": "Pages disagree on this one."
@@ -83,57 +77,52 @@
    {
     "key": "admin",
     "value": "yes",
-    "confidence": 0.94,
-    "level": "quoted",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant?lang=node",
-     "official": true,
-     "quote": "…runs inside the Shopify admin, or the authorization code grant if it runs outside.",
-     "onPage": true
-    }
+    "confidence": 0.9,
+    "level": "read"
    },
    {
     "key": "listing",
-    "value": "unsure",
-    "confidence": 0.46,
-    "level": "unsure"
+    "value": "no",
+    "confidence": 0.63,
+    "level": "read",
+    "note": "Pages disagree on this one."
    },
    {
     "key": "open",
     "value": "no",
-    "confidence": 0.84,
-    "level": "read",
+    "confidence": 0.59,
+    "level": "unsure",
     "note": "Pages disagree on this one."
    },
    {
     "key": "partner",
     "value": "no",
-    "confidence": 0.68,
+    "confidence": 0.66,
     "level": "read"
    },
    {
     "key": "switch",
-    "value": "unsure",
-    "confidence": 0.3,
-    "level": "unsure"
+    "value": "yes",
+    "confidence": 0.42,
+    "level": "unsure",
+    "note": "Pages disagree on this one."
    },
    {
     "key": "video",
     "value": "no",
-    "confidence": 0.66,
-    "level": "read",
-    "note": "Pages disagree on this one."
+    "confidence": 0.86,
+    "level": "read"
    },
    {
     "key": "privacy",
     "value": "unsure",
-    "confidence": 0.38,
+    "confidence": 0.24,
     "level": "unsure"
    },
    {
     "key": "domain",
     "value": "unsure",
-    "confidence": 0.24,
+    "confidence": 0.14,
     "level": "unsure"
    },
    {
@@ -145,8 +134,9 @@
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.58,
-    "level": "unsure"
+    "confidence": 0.61,
+    "level": "read",
+    "note": "Pages disagree on this one."
    },
    {
     "key": "customers",
@@ -163,10 +153,10 @@
    {
     "key": "scopes",
     "value": "yes",
-    "confidence": 0.74,
+    "confidence": 0.84,
     "level": "read",
     "source": {
-     "url": "https://shopify.dev/docs/api/usage/access-scopes",
+     "url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
      "official": true
     }
    },
@@ -185,7 +175,7 @@
    {
     "key": "expires",
     "value": "unsure",
-    "confidence": 0.18,
+    "confidence": 0.14,
     "level": "unsure"
    },
    {
@@ -207,7 +197,7 @@
    {
     "key": "hosts",
     "value": "yes",
-    "confidence": 0.71,
+    "confidence": 0.7,
     "level": "read"
    }
   ],
