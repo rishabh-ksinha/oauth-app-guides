@@ -57,6 +57,16 @@ test("a quote has to say what it's there to prove", async () => {
   assert.match((await quote("open", "no", "can't be shared"))!, /can't be shared/);
 });
 
+test("it doesn't point at a page that's about something else", async () => {
+  const beside = [
+    { url: "https://www.acmecrm.com/pricing", title: "Pricing", text: "Start with a 14-day trial of any plan.\nRefunds take 5 business days.\nInvoices are due in 30 days." },
+    { url: "https://www.acmecrm.com/marketplace/apps/facebook", title: "Facebook for Acme", text: "Reviewed and approved by Acme.\nPublished in the marketplace after review.\nVerified app, 4.8 from 20 reviews." },
+  ];
+  const { guide: g } = await run(new FakeWeb({ ...CAPPED, gate: "review", wait: "unpublished" }, {}, [], beside));
+  assert.equal(g!.everyone.text, "They don't say");
+  for (const key of ["wait", "gate"]) assert.equal(g!.answers.find((a) => a.key === key)!.source, undefined);
+});
+
 test("a line that isn't on the page any more is thrown out", async () => {
   const { guide: g } = await run(new FakeWeb(CAPPED, LINES), false);
   assert.ok(g!.answers.every((a) => !a.source?.quote));

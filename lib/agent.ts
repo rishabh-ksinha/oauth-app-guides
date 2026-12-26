@@ -219,7 +219,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const told = proof.wait ? days(line.wait.full) : null;
   if (told) settled.wait = { ...settled.wait, value: told[1] <= 7 ? "days" : told[1] <= 14 ? "weeks2" : told[1] <= 42 ? "weeks6" : "longer" };
 
-  const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (/postman|sdk|blog|changelog|news/i.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p;
+  const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : k === "wait" ? -3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (BESIDE_THE_POINT.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p; // "14 days" on a pricing page is a trial, not a review
   const answers: Answer[] = QUESTIONS.map((q) => {
     const s = settled[q.key], published = tried.settings.find((x) => x.pkce && (!x.host.startsWith("mcp.") || (signIn && x.authorize && new URL(x.authorize).host === new URL(signIn).host)));
     if (q.key === "pkce" && published) return { key: q.key, value: s.value === "required" ? "required" : "supported", confidence: 1, level: "tested", source: { url: `https://${published.host}/.well-known/oauth-authorization-server`, official: true } };
@@ -258,6 +258,7 @@ const ABOUT: Record<string, RegExp> = {
   wait: /review|verif|certif|go-?live|publish|submit|approv/i,
   cost: /pric|cost|plan|fee/i,
 };
+const BESIDE_THE_POINT = /postman|sdk|blog|changelog|news|\/(?:marketplace|app-?store|integrations)\/(?:apps?|listings?)\//i; // a listing of somebody else's app says nothing about yours
 const SAYS_NO = /\b(no|not|none|never|without|cannot|optional|unlisted)\b|n[’']t\b/i;
 const ABOUT_REVIEW = /review|approv|verif|certif|process|submi|respon|go[- ]?live/i;
 
