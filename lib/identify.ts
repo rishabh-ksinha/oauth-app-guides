@@ -29,10 +29,13 @@ const SISTERS: Record<string, string[]> = {
 };
 const HOSTS = /\.(github\.io|readme\.io|readme\.com|stoplight\.io|apiary\.io|zendesk\.com|freshdesk\.com|gitbook\.io|atlassian\.net|notion\.site|document360\.io|helpscoutdocs\.com|intercom\.help|redoc\.ly|mintlify\.app)$/;
 
-/** Is this page written by the provider itself? */
+/** Is this page written by the provider itself? Forums on their site don't count, because anyone can post there. */
 export function isOfficial(url: string, brand: string): boolean {
-  const host = new URL(url).hostname.toLowerCase();
+  const u = new URL(url);
+  const host = u.hostname.toLowerCase();
   const names = [brand, ...(SISTERS[brand] ?? [])];
+  if (/(^|\.)(community|communities|forum|forums|discuss|ideas|answers|groups)\./.test(host) || /\/(community|forums?|discussions?|questions|ideas)\//i.test(u.pathname)) return false;
+  if (host === "github.com" || host === "gist.github.com") return names.some((n) => n !== "github" && squash(u.pathname.split("/")[1] ?? "") === squash(n));
   if (HOSTS.test(host)) return names.some((n) => squash(host.split(".")[0]).includes(squash(n)));
   return names.includes(brandOf(host));
 }
@@ -62,9 +65,9 @@ export async function identify(input: string, web: Web): Promise<App | null> {
       if (/^(github|medium|reddit|youtube|wikipedia|linkedin|stackoverflow|npmjs|composio|nango|zapier|apideck|merge|pipedream|postman|g2)\./.test(root) && close < 6) return;
       score.set(root, (score.get(root) ?? 0) + close + 1 / (i + 2));
     });
-    const best = [...score].sort((a, b) => b[1] - a[1])[0];
-    if (!best) return null;
-    website = best[0];
+    const ranked = [...score].sort((a, b) => b[1] - a[1]).map(([root]) => root);
+    if (!ranked.length) return null;
+    website = ranked.find((r) => brandOf(r) === brandOf(ranked[0]) && r.endsWith(".com")) ?? ranked[0]; // slack.com, not slack.dev
   }
 
   const twin = rows.find((r) => r[5] && (squash(r[1]) === `${want}mcp` || squash(r[0]) === `${want}mcp`));

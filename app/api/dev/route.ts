@@ -16,13 +16,13 @@ export async function GET(req: Request) {
           const g = e.guide;
           o.push(`== ${g.name} | ${g.website} | ${g.speed} | everyone: ${g.everyone.text} (${g.everyone.from}) | ${((Date.now() - t) / 1000).toFixed(1)}s`);
           for (const a of g.answers.filter((a) => byKey[a.key].main || (a.level !== "unsure" && a.value !== "no"))) o.push(`   ${a.key.padEnd(9)} ${a.value.padEnd(12)} ${a.confidence.toFixed(2)} ${a.level.padEnd(7)} ${a.source?.quote ? `“${a.source.quote}”${a.source.onPage ? " [seen]" : a.source.onPage === false ? " [NOT on page]" : ""}` : ""} ${a.source?.url ?? ""}${a.note ? " !" : ""}`);
-          o.push(`   needs: ${g.needs.join(", ") || "-"} | portal: ${g.steps[0]?.link?.url} | shortcuts: ${g.shortcuts.length} | checks: ${g.checks.map((c) => `${c.ok ? "ok" : "no"} ${c.url}`).join("; ")} | asks: ${g.unknown.length}`);
+          o.push(`   needs: ${g.needs.join(", ") || "-"} | portal: ${g.steps[0]?.link?.url} | shortcuts: ${g.shortcuts.length} | checks: ${g.checks.map((c) => `${c.ok ? "ok" : "no"} ${c.url}`).join("; ")} | asks: ${g.unknown.length} | limit: ${JSON.stringify(g.limit ?? null)}`);
         }
       }
     } catch (e) { o.push(`xx ${name}: ${e instanceof Error ? e.stack?.slice(0, 600) : e}`); }
     out.push(o.join("\n"));
   };
   const names = (q.get("apps") ?? "Procore").split(",");
-  for (let i = 0; i < names.length; i += 3) await Promise.all(names.slice(i, i + 3).map(one));
+  for (let i = 0; i < names.length; i += 2) await Promise.all(names.slice(i, i + 2).map(one));
   return new Response(out.join("\n\n"), { headers: { "content-type": "text/plain; charset=utf-8" } });
 }

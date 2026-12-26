@@ -26,7 +26,7 @@ export type Step = { who: "you" | "agent"; title: string; body: string; link?: {
 export type Note = { text: string; fix?: string; source?: Source };
 export type Check = { text: string; ok: boolean; url?: string };
 
-export type Speed = "today" | "admin" | "capped" | "review" | "security" | "talk" | "no-app" | "unclear";
+export type Speed = "today" | "admin" | "capped" | "review" | "security" | "partner" | "talk" | "no-app" | "unclear";
 
 export type Guide = {
   slug: string;
@@ -38,6 +38,7 @@ export type Guide = {
   headline: string;
   why: string;
   first: { minutes: [number, number] | null; text: string }; // until it works for you
+  limit?: { text: string; clash?: string }; // how many customers fit before approval
   everyone: { days: [number, number] | null; text: string; from: "provider" | "agent" | "none" }; // until any customer can connect
   effort: { minutes: [number, number]; parts: string[] }; // your own time. Always our estimate
   shortcuts: Note[];

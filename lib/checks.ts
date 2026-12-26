@@ -3,13 +3,14 @@ import { open, htmlToText } from "./net.ts";
 import { squash } from "./text.ts";
 import type { Check } from "./types.ts";
 
-/** Opens the page and looks for the line. True, false, or null when the page won't open for us. */
-export async function onPage(url: string, line: string): Promise<boolean | null> {
+/** Opens the page and looks for the line. True or false, or null when we can't read that page ourselves (many docs only load in a browser). */
+export async function onPage(url: string, line: string, others: string[] = []): Promise<boolean | null> {
   try {
     const page = await open(url);
     if (page.status !== 200) return null;
     const text = squash(htmlToText(page.text) + " " + page.text.replace(/\\u003[ce]|\\n|\\/g, " "));
-    return text.includes(squash(line)) ? true : text.length < 3000 ? null : false;
+    if (text.includes(squash(line))) return true;
+    return others.some((o) => o !== line && text.includes(squash(o))) ? false : null;
   } catch {
     return null;
   }

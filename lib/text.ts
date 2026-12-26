@@ -49,20 +49,18 @@ const N = "(\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|ten|twelve|
 
 const SPAN = new RegExp(`(up to|within|less than|under|at least|minimum of|around|about)?\\s*(?:an?\\s+)?${N}(?:\\s*(?:-|–|—|to|or|and)\\s*${N})?\\s*(?:of\\s+)?(business|working)?[\\s-]*(hour|day|week|month)s?\\b`, "i");
 
-/** The waiting time in the provider's own words: "24–48 hours", "several weeks". */
-export const span = (line: string) => line.match(SPAN)?.[0].trim() ?? null;
-
-/** The same as days, for drawing: "24–48 hours" gives [1, 2], "up to 10 business days" gives [1, 14]. */
+/** Waiting time in a sentence, in days. "24–48 hours" gives [1, 2]. With several in one line, the longest one counts:
+ *  "10 business days for feedback, then up to 10 weeks" gives [1, 70]. */
 export function days(line: string): [number, number] | null {
-  const m = line.toLowerCase().match(SPAN);
-  if (!m) return null;
-  if (VAGUE[m[2]]) return VAGUE[m[2]].map((n) => Math.max(1, Math.round(n * UNIT[m[5]]))) as [number, number];
-  const n = (s?: string) => (s === undefined ? undefined : NUM[s] ?? Number(s));
-  const each = UNIT[m[5]] * (m[4] && m[5] === "day" ? 1.4 : 1);
-  const lo = n(m[2])! * each;
-  const hi = (n(m[3]) ?? n(m[2]))! * each;
-  const from = m[3] || !/up to|within|less than|under/.test(m[1] ?? "") ? lo : Math.min(1, lo);
-  return [Math.max(1, Math.round(from)), Math.max(1, Math.round(hi))];
+  const all = [...line.toLowerCase().matchAll(new RegExp(SPAN.source, "gi"))].map((m): [number, number] => {
+    const each = UNIT[m[5]] * (m[4] && m[5] === "day" ? 1.4 : 1);
+    if (VAGUE[m[2]]) return [VAGUE[m[2]][0] * each, VAGUE[m[2]][1] * each];
+    const n = (s: string) => NUM[s] ?? Number(s);
+    const lo = n(m[2]) * each, hi = n(m[3] ?? m[2]) * each;
+    return [/up to|within|less than|under/.test(m[1] ?? "") && !m[3] ? Math.min(1, lo) : lo, hi];
+  });
+  if (!all.length) return null;
+  return [Math.max(1, Math.round(Math.min(...all.map((x) => x[0])))), Math.max(1, Math.round(Math.max(...all.map((x) => x[1]))))];
 }
 
 /** [28, 42] gives "4 to 6 weeks". */

@@ -43,6 +43,7 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
     ].map((p) => p.catch(() => [] as Page[]))),
   ]);
   const first: Record<string, Pick | null> = Object.assign({}, ...rounds.map((r) => r.picks));
+  if (process.env.DEBUG_AGENT) console.log(n, web.errors);
   if (!Object.values(first).some(Boolean)) {
     yield { error: "The search service we use is busy right now. Give it a minute and try again." };
     return;
@@ -124,16 +125,29 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
     Object.assign(chosen, Object.fromEntries(Object.entries(await lineFor(thin.map((q) => q.key))).filter(([, v]) => v)));
   }
   const where = (line: string) => theirs.find((p) => p.lines.includes(line))!.url;
+
+  // A second judge reads every line we want to quote. This is what stops a Play Store review time from
+  // turning up in a Google OAuth guide.
+  const about = `${n} reviewing or approving an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket`;
+  const statements = Object.fromEntries(Object.entries(chosen).filter(([, c]) => c && c.confidence >= 0.3).map(([k, c]) => [k,
+    k === "wait" ? `This line gives the time taken by ${about}: “${c!.line}”` : `This line from ${n}'s own site shows that the following is true. Claim: ${claimText(QUESTIONS.find((q) => q.key === k)!, settled[k].value)}. Line: “${c!.line}”`]));
+  const verdict = await web.judge({ provider: n }, statements).catch(() => ({}) as Record<string, number>);
   const proof: Record<string, Source> = {};
-  await Promise.all(Object.entries(chosen).map(async ([key, c]) => {
-    if (!c || c.confidence < 0.4) return;
-    const url = where(c.line);
-    const seen = await onPage(url, c.line);
-    if (seen === false && key !== "wait" && !pages.get(url)?.text.includes(c.line.slice(0, 30))) return;
-    proof[key] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(c.line, QUESTIONS.find((q) => q.key === key)!.proof), onPage: seen ?? undefined };
+  await Promise.all(Object.keys(statements).filter((k) => (verdict[k] ?? 0) >= 0.6).map(async (key) => {
+    const { line } = chosen[key]!;
+    const url = where(line);
+    const seen = await onPage(url, line, theirs.find((p) => p.url === url)!.lines.slice(0, 40));
+    if (seen === false && !pages.get(url)?.text.includes(line.slice(0, 24))) return;
+    proof[key] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line, QUESTIONS.find((q) => q.key === key)!.proof), ...(seen === null ? {} : { onPage: seen }) };
   }));
+  const dropped = Object.keys(statements).length - Object.keys(proof).length;
   const proved = Object.values(proof);
-  yield say("check", `Found the provider's own line for ${proved.length} answers. Opened the pages and saw ${proved.filter((s) => s.onPage).length} of them there`);
+  yield say("check", `Kept ${proved.length} lines from ${n}'s own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}. Opened the pages and saw ${proved.filter((s) => s.onPage).length} of them there`);
+  for (const k of ["gate", "wait", "cost"]) if (proof[k]) yield say("read", `${n} says: “${proof[k].quote}”`, proof[k].url);
+
+  // How many customers fit before approval? Pages go stale, so if two of theirs disagree we show both numbers.
+  const limits = settled.gate.value === "cap" ? await findLimits(web, n, theirs) : [];
+  if (new Set(limits.map((l) => l.number)).size > 1) yield say("doubt", `${n}'s own pages disagree on the limit: ${[...new Set(limits.map((l) => l.number))].join(" or ")}`);
 
   // 6. Try the public addresses.
   const { checks, settings } = await tryProvider(app.website, theirs.map((p) => pages.get(p.url)!.text).join("\n"));
@@ -152,12 +166,13 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
     const level = line && s.confidence >= 0.35 ? "quoted" : s.confidence >= 0.6 ? "read" : "unsure";
     return { key: q.key, value: s.value, confidence: +s.confidence.toFixed(2), level: s.value === "unsure" ? "unsure" : level, source: line ?? fallback(q), ...(s.note ? { note: s.note } : {}) };
   });
-  const waitLine = chosen.wait && proof.wait ? chosen.wait.line : undefined;
+  const waitLine = proof.wait ? chosen.wait!.line : undefined;
   const all = official();
   const pageFor = (re: RegExp, q: string) => proof[q]?.url ?? all.filter((p) => re.test(p.url + p.title)).sort((a, b) => useful(b) - useful(a))[0]?.url;
+  const door = await portal(web, app, all);
   const guide = compose({
-    app, answers, waitLine, checks, settings,
-    links: { portal: portal(app, all), create: pageFor(/oauth|app|auth|register|client/i, "create"), review: pageFor(/review|verif|certif|go-?live|publish|submit|approv/i, "wait") },
+    app, answers, waitLine, limits, checks, settings,
+    links: { portal: door, create: pageFor(/(creat|regist|new|get).{0,20}(app|client|oauth|key)|quick-?start|getting-?started/i, "create"), review: proof.wait?.url ?? pageFor(/review|verif|certif|go-?live|publish|submit|approv/i, "gate") },
     sources: all.sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: p.title.split(/\s[|–—]\s/)[0].slice(0, 90), official: true })),
   });
   yield say("done", `Wrote the guide. ${guide.unknown.length ? `${guide.unknown.length} thing${guide.unknown.length > 1 ? "s" : ""} nobody publishes went into an email you can send` : "Nothing left open"}`);
@@ -173,23 +188,33 @@ const WORDS: Record<string, [string, string]> = {
   cost: ["developer API pricing fee for apps", "pricing developer plan API access fee"],
 };
 
+const claimText = (q: Question, value: string) => (q.options ? `${q.ask} ${q.options[value]}` : q.ask);
 const claim = (n: string, q: Question, value: string) => q.key === "wait" ? `Which line says how long ${n}'s review, verification, certification or approval of a developer's app takes?`
   : `Which line best shows this about ${n}: “${q.options ? q.options[value] : q.ask}”`;
+
+const WHO = /user|install|connection|customer|tenant|account|organi[sz]ation|compan(y|ies)|store|merchant|workspace|site|location|athlete|portal|team/i;
+const CAP = /maximum|limit|up to|cap\b|capped|only|first|more than|at most|fewer than|before (it|your app|the app|approval|verif|certif)/i;
+
+async function findLimits(web: Web, n: string, theirs: { url: string; lines: string[] }[]) {
+  const seen = theirs.flatMap((p) => p.lines.filter((l) => CAP.test(l) && WHO.test(l) && /\d/.test(l) && !/per (second|minute|hour|day)|request|calls?\b|rate limit/i.test(l)).map((line) => ({ line, url: p.url }))).slice(0, 24);
+  const score = await web.judge({ provider: n }, Object.fromEntries(seen.map((s, i) => [`l${i}`, `This line gives the largest number of customers, users, installs or connections that a new or unapproved developer app can have at ${n}: “${s.line}”`]))).catch(() => ({}) as Record<string, number>);
+  return seen.flatMap((s, i) => {
+    if ((score[`l${i}`] ?? 0) < 0.7) return [];
+    const near = s.line.match(/(?:maximum\)?|limit(?:ed)?(?: to| of)?|up to|capped at|cap of|only|first|more than|at most|fewer than)\D{0,40}?(\d[\d,]*)/i)?.[1] ?? s.line.match(/(\d[\d,]*)\s+(?:\w+\s+){0,3}(?:users?|installs?|connections?|customers?|tenants?|accounts?|organi[sz]ations?|compan|stores?|merchants?|workspaces?|locations?|athletes?)/i)?.[1];
+    const number = near?.replace(/,/g, "");
+    return number && +number > 0 && +number <= 100_000 ? [{ number, url: s.url }] : [];
+  });
+}
 
 /** Lines with a number or a rule in them make better proof than marketing. */
 const weight = (q: Question, l: string) => (l.match(new RegExp(q.proof!.source, "gi"))?.length ?? 0) + (/\d/.test(l) ? 1 : 0) + (/\b(must|need|required?|only|until|before|limit|maximum|cannot|can't)\b/i.test(l) ? 1 : 0) - (l.length > 260 ? 1 : 0) - (/\?$/.test(l) ? 1 : 0);
 
-/** The page where you'd click "create app": a link on their own site that looks like a developer console. */
-function portal(app: App, pages: Page[]): string | undefined {
-  const links = pages.flatMap((p) => [...p.text.matchAll(/\[([^\]]{2,60})\]\((https:\/\/[^)\s]+)\)/g)].map((m) => ({ label: m[1], url: m[2].replace(/[?#].*$/, "") })));
-  const score = (l: { label: string; url: string }) => {
-    if (!isOfficial(l.url, app.brand) || /\.(png|jpg|svg|pdf)$/i.test(l.url)) return -1;
-    const u = new URL(l.url);
-    return (/^(my apps|app management|developer (portal|console|dashboard|center|hub)|create (an )?app|manage apps?|apps? console|apps & keys|your apps)/i.test(l.label.trim()) ? 4 : 0)
-      + (/\/(my-?apps?|apps?(\/(new|create|manage))?|console|dashboard|manage|applications?)\/?$/i.test(u.pathname) ? 3 : 0)
-      + (/^(developers?|dev|apps?|console|portal|my|account)\./i.test(u.hostname) ? 1 : 0) - (/docs?|documentation|blog|support|help|legal|terms/i.test(u.href) ? 3 : 0);
-  };
-  const best = links.map((l) => ({ ...l, s: score(l) })).sort((a, b) => b.s - a.s)[0];
-  return best && best.s >= 4 ? best.url : undefined;
+/** The page where you'd click "create app". The model picks from links we found on the provider's own pages. */
+async function portal(web: Web, app: App, pages: Page[]): Promise<string | undefined> {
+  const links = pages.flatMap((p) => [...p.text.matchAll(/\[([^\]]{2,60})\]\((https:\/\/[^)\s]+)\)/g)].map((m) => ({ label: m[1].trim(), url: m[2].replace(/[?#].*$/, "") })));
+  const likely = links.filter((l) => isOfficial(l.url, app.brand) && /app|console|portal|dashboard|developer|manage|integration|credential|client/i.test(l.label + new URL(l.url).pathname) && !/\.(png|jpe?g|svg|pdf)$|\/(docs?|documentation|blog|legal|terms|support|help|reference|changelog)\//i.test(l.url));
+  const some = [...new Map(likely.map((l) => [l.url, l])).values()].slice(0, 24);
+  if (!some.length) return;
+  const r = await web.choose({ provider: app.name }, { portal: { ask: `Which link opens the page or console where a developer signs in to create and manage their own OAuth app at ${app.name}? Not a page of instructions.`, lines: some.map((l) => `${l.label}: ${l.url}`) } }).catch(() => ({ portal: null }));
+  return r.portal && r.portal.confidence >= 0.4 ? r.portal.line.slice(r.portal.line.lastIndexOf(": https") + 2) : undefined;
 }
-
