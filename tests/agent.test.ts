@@ -72,6 +72,7 @@ test("a review you can skip isn't in the way", async () => {
   assert.equal((await run(web())).guide!.speed, "capped"); // private apps can have a limit too
   const { guide: doubted } = await run(web(["open"])); // no line we believe, so the review stays
   assert.equal(doubted!.speed, "review");
+  assert.equal((await run(web(["limit", "open?"]))).guide!.speed, "today"); // half a doubt about the line, but both rounds said yes
 });
 
 test("no OAuth means no app to create", async () => {

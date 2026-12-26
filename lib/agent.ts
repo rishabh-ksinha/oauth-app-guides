@@ -184,7 +184,9 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     if (!good.includes("gate")) good.push("gate");
   }
   const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
-  const skips = wayRound && settled.gate.value !== "partner" && (verdict.true_open?.yes ?? 0) >= 0.75;
+  // A strong line settles it. So does one good enough to quote, if both rounds of questions already said yes.
+  const said = verdict.true_open?.yes ?? 0, twice = early.open?.pick === "yes" && late.open?.pick === "yes" && settled.open.sure >= 0.8;
+  const skips = wayRound && settled.gate.value !== "partner" && (said >= 0.75 || (said >= 0.6 && twice));
   if (skips) {
     settled.gate = { value: limits.length ? "cap" : settled.admin.value === "yes" && settled.admin.sure >= 0.6 ? "admin" : "none", sure: settled.open.sure, torn: true };
     line.gate = line.open;
