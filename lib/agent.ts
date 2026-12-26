@@ -140,13 +140,13 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
       else book.push({ url: p.url, lines: toLines(p.text) });
     }
     const more = Object.fromEntries(thin.map((q) => [q.key, linesFor(q, 16)]));
-    const { replies } = await askAgain(thin, more);
+    const { replies } = await askAgain(thin, more); // a way round the review only counts if there's a line that says so
     takeLines(replies, more);
     for (const q of thin) {
       const c = replies[q.key], now = settled[q.key];
       if (!c) continue;
       if (c.pick === now.value) settled[q.key] = { ...now, sure: Math.max(now.sure, c.sure) };
-      else if (c.sure > now.sure + 0.1) settled[q.key] = { value: c.pick, sure: c.sure * 0.85, torn: true };
+      else if (c.sure > now.sure + 0.1 || (q.key === "open" && c.pick === "yes" && /\d/.test(replies.line_open?.pick ?? ""))) settled[q.key] = { value: c.pick, sure: c.sure * 0.85, torn: true };
     }
   }
 

@@ -117,8 +117,8 @@ export const QUESTIONS: Question[] = [
   {
     key: "open", group: "live", // the "gate" question asked the other way round. If the two disagree, we say so
     short: "Can customers connect without any review?",
-    ask: "An app that stays out of the provider's marketplace, such as a private or unlisted app shared with a link, can be connected by customers at many other companies without the provider reviewing it first. Test users and the developer's own company don't count.",
-    proof: /unlisted|not listed|private (app|distribut|integration)|(direct|shar|install)\w*.{0,24}\b(link|url)\b|without (a |any |our |being |going |needing )?(review|approv|listed|listing|publish|marketplace)|(n't|not) (have to|need|require).{0,40}(review|approv|listed|submi)|any (user|workspace|account|customer|compan|organi[sz]ation)|public(ly)? distribut/i,
+    ask: "An app that stays out of the provider's marketplace, such as a private or unlisted app shared with a link, can be connected by customers at other companies, even if only up to a limit, without the provider reviewing it first. Test users and the developer's own company don't count.",
+    proof: /unlisted|not listed|unpublished|no (review|approval)|private (app|distribut|integration|invite)|(direct|shar|install)\w*.{0,24}\b(link|url)\b|without (a |any |our |being |going |needing )?(review|approv|listed|listing|publish|marketplace)|(n't|not) (have to|need|require).{0,40}(review|approv|listed|submi)|any (user|workspace|account|customer|compan|organi[sz]ation)|public(ly)? distribut/i,
   },
   {
     key: "partner", group: "live", // asked on its own because it's the wait people find out about last
