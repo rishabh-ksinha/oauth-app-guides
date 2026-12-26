@@ -1,7 +1,7 @@
 // What our own server tries for itself, without an account: is the line really on that page,
 // and does the provider answer where its docs say it does?
 import { htmlToText, open } from "./net.ts";
-import { squash } from "./text.ts";
+import { squash, TRIED } from "./text.ts";
 import type { Look, Settings } from "./types.ts";
 
 type Seen = { text: string; moved: boolean } | null;
@@ -34,7 +34,7 @@ export const look: Look = async ({ site, signIn, lines }) => {
   const settings = found.filter((s): s is Settings => Boolean(s)).filter((s, i, all) => all.findIndex((x) => x.host === s.host) === i);
 
   const all = settings.map((s) => ({
-    text: s.register && s.host.startsWith("mcp.") ? "Its MCP server lets a client register itself" : `Publishes its OAuth settings${s.pkce ? ", with PKCE" : ""}`,
+    text: s.register && s.host.startsWith("mcp.") ? TRIED[2] : s.pkce ? TRIED[4] : TRIED[3],
     ok: true,
     url: `https://${s.host}`,
   }));
@@ -43,7 +43,7 @@ export const look: Look = async ({ site, signIn, lines }) => {
   if (door) {
     const r = await open(door, 5000, false).catch(() => null);
     const ok = Boolean(r && r.status !== 404 && r.status !== 410 && r.status < 500);
-    checks.unshift({ text: ok ? "The sign-in address answers" : "The sign-in address in the docs didn't answer us", ok, url: door });
+    checks.unshift({ text: ok ? TRIED[0] : TRIED[1], ok, url: door });
   }
   return { seen, checks, settings };
 };

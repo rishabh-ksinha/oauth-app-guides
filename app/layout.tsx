@@ -1,1 +1,30 @@
-export default function Layout({ children }: { children: React.ReactNode }) { return <html lang="en"><body>{children}</body></html>; }
+import "@fontsource-variable/overpass/wght.css";
+import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: { default: "How far is your OAuth app from live?", template: "%s" },
+  description: "Look up an app. See what stands between you and your customers connecting it, how long that takes, and what to do next.",
+};
+export const viewport: Viewport = { themeColor: "#006747" };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>
+        <header className="top">
+          <Link href="/" className="home">OAuth app guides</Link>
+          <nav>
+            <Link href="/#library">Library</Link>
+            <Link href="/checked">What I checked</Link>
+          </nav>
+        </header>
+        <main>{children}</main>
+        <footer>
+          <p>Made by Rishabh Kirti Sinha for Composio&apos;s take-home. Not run by Composio or any of the apps in it. Providers change their rules, so open the source before you plan around a date.</p>
+        </footer>
+      </body>
+    </html>
+  );
+}

@@ -1,5 +1,14 @@
 // Plain text work: splitting pages into lines, trimming a quote, reading a waiting time out of a sentence.
 
+/** Everything our server can say about a provider's addresses. */
+export const TRIED = [
+  "The sign-in address answers",
+  "The sign-in address in the docs didn't answer",
+  "The MCP server lets a client register itself",
+  "The OAuth settings are published",
+  "The OAuth settings are published, with PKCE",
+];
+
 export const squash = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "");
 
 export function clean(s: string) {

@@ -37,6 +37,7 @@ export type Guide = {
   speed: Speed;
   headline: string;
   why: string;
+  hard: string; // how hard it is, in a few words
   first: { minutes: [number, number] | null; text: string }; // until it works for you
   limit?: { text: string; clash?: string }; // how many customers fit before approval
   everyone: { days: [number, number] | null; text: string; from: "provider" | "agent" | "none" }; // until any customer can connect
@@ -50,7 +51,11 @@ export type Guide = {
   unknown: string[];
   email?: string;
   sources: Source[];
-  corrections?: { was: string; now: string; why: string }[];
+  sign?: { to: string; far: string; wait?: boolean }[]; // for a checked guide whose answer needs its own wording
+  extra?: Note; // a wait you only have if you want to be listed in their marketplace
+  tried?: string[]; // what we did ourselves, beyond reading
+  corrections?: { agent: string; now: string; url: string }[]; // what the agent got wrong or missed
+  open?: string[]; // what we still couldn't confirm
 };
 
 export type Settings = { host: string; pkce: boolean; refresh: boolean; register: boolean; authorize?: string };

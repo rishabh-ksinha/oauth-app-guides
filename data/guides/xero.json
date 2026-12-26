@@ -1,0 +1,558 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "xero",
+   "name": "Xero",
+   "website": "xero.com",
+   "brand": "xero",
+   "known": true,
+   "managed": false,
+   "key": false,
+   "toolkits": 1
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+     "title": "The standard authorization code flow — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/faq/getting-started",
+     "title": "Getting started FAQs — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 0.92,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/development-accounts",
+     "title": "Development accounts — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "cap",
+    "confidence": 0.8,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.xero.com/xero-developer-platform-commercial-terms",
+     "title": "Xero Developer Platform Commercial Terms — Xero Developer",
+     "official": true,
+     "quote": "2.1 Getting Certified: To offer Your Integration to our Users, you and Your App…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "unpublished",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+     "title": "Certification checkpoints — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "cost",
+    "value": "api",
+    "confidence": 0.98,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.xero.com/faq",
+     "title": "Xero Developer Frequently asked questions — Xero Developer",
+     "official": true,
+     "quote": "Monthly Tier Fee: No charge, $35 AUD, $245 AUD, $1445 AUD, Price on Application",
+     "onPage": true
+    }
+   },
+   {
+    "key": "admin",
+    "value": "no",
+    "confidence": 0.42,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/custom-connections",
+     "title": "Custom Connections — Xero Developer",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.92,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/overview/",
+     "title": "OAuth 2.0 — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "open",
+    "value": "unsure",
+    "confidence": 0.28,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/custom-connections",
+     "title": "Custom Connections — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "switch",
+    "value": "no",
+    "confidence": 0.56,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/app-listing/",
+     "title": "Xero App Store listing — Xero Developer",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.48,
+    "level": "unsure"
+   },
+   {
+    "key": "privacy",
+    "value": "unsure",
+    "confidence": 0.09,
+    "level": "unsure"
+   },
+   {
+    "key": "domain",
+    "value": "unsure",
+    "confidence": 0.24,
+    "level": "unsure"
+   },
+   {
+    "key": "business",
+    "value": "no",
+    "confidence": 0.9,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/getting-started-guide",
+     "title": "Getting started guide — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.51,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/overview/",
+     "title": "OAuth 2.0 — Xero Developer",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.96,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+     "title": "The standard authorization code flow — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "security",
+    "value": "no",
+    "confidence": 0.44,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/scopes",
+     "title": "Scopes — Xero Developer",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "scopes",
+    "value": "yes",
+    "confidence": 0.54,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/custom-connections",
+     "title": "Custom Connections — Xero Developer",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 0.83,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+     "title": "The standard authorization code flow — Xero Developer",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "expires",
+    "value": "unsure",
+    "confidence": 0.38,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+     "title": "The standard authorization code flow — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "rotates",
+    "value": "unsure",
+    "confidence": 0.24,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+     "title": "The standard authorization code flow — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "pkce",
+    "value": "supported",
+    "confidence": 0.97,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+     "title": "The standard authorization code flow — Xero Developer",
+     "official": true
+    }
+   },
+   {
+    "key": "hosts",
+    "value": "no",
+    "confidence": 0.54,
+    "level": "unsure"
+   }
+  ],
+  "limits": [
+   {
+    "number": "5",
+    "url": "https://developer.xero.com/faq"
+   }
+  ],
+  "checks": [
+   {
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://login.xero.com/identity/connect/authorize"
+   },
+   {
+    "text": "Publishes its OAuth settings, with PKCE",
+    "ok": true,
+    "url": "https://mcp.xero.com"
+   }
+  ],
+  "settings": [
+   {
+    "host": "mcp.xero.com",
+    "pkce": true,
+    "refresh": true,
+    "register": false,
+    "authorize": "https://mcp.xero.com/oauth/authorize"
+   }
+  ],
+  "links": {
+   "portal": "https://developer.xero.com/app/manage",
+   "create": "https://developer.xero.com/faq/getting-started",
+   "review": "https://developer.xero.com/xero-developer-platform-commercial-terms"
+  },
+  "sources": [
+   {
+    "url": "https://developer.xero.com/documentation/guides/oauth2/overview/",
+    "title": "OAuth 2.0",
+    "official": true
+   },
+   {
+    "url": "https://developer.xero.com/documentation/guides/oauth2/custom-connections",
+    "title": "Custom Connections",
+    "official": true
+   },
+   {
+    "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints/",
+    "title": "Certification checkpoints",
+    "official": true
+   },
+   {
+    "url": "https://developer.xero.com/documentation/guides/oauth2/overview",
+    "title": "OAuth 2.0",
+    "official": true
+   },
+   {
+    "url": "https://developer.xero.com/documentation/guides/oauth2/auth-flow/",
+    "title": "The standard authorization code flow",
+    "official": true
+   },
+   {
+    "url": "https://developer.xero.com/documentation/guides/oauth2/client-credentials",
+    "title": "Client Credentials",
+    "official": true
+   },
+   {
+    "url": "https://developer.xero.com/documentation/guides/oauth2/scopes",
+    "title": "Scopes",
+    "official": true
+   },
+   {
+    "url": "https://developer.xero.com/faq",
+    "title": "Xero Developer Frequently asked questions",
+    "official": true
+   }
+  ]
+ },
+ "fix": {
+  "on": "2026-12-26",
+  "truth": {
+   "oauth": [
+    "user"
+   ],
+   "create": [
+    "self"
+   ],
+   "sandbox": [
+    "yes"
+   ],
+   "gate": [
+    "cap"
+   ],
+   "wait": [
+    "unpublished"
+   ],
+   "cost": [
+    "api"
+   ]
+  },
+  "speed": "capped",
+  "hard": "Easy to start",
+  "headline": "Live today for 5 customers, and 50 if you pay. Certification comes after that.",
+  "why": "A free app takes 5 connections. With a card on file it takes 50, for $35 AUD a month. Past 50, Xero has to certify the app.",
+  "limit": {
+   "text": "5 on the free plan"
+  },
+  "everyone": {
+   "days": null,
+   "text": "They don't say",
+   "from": "none"
+  },
+  "sign": [
+   {
+    "to": "Working for you",
+    "far": "20 to 40 min"
+   },
+   {
+    "to": "Your first 5 customers",
+    "far": "Same day"
+   },
+   {
+    "to": "Up to 50",
+    "far": "Same day, $35 AUD a month"
+   },
+   {
+    "to": "More than 50",
+    "far": "Certification, no time given",
+    "wait": true
+   }
+  ],
+  "effort": {
+   "minutes": [
+    480,
+    1440
+   ],
+   "parts": [
+    "create and test the app",
+    "meet eight certification checkpoints"
+   ]
+  },
+  "steps": [
+   {
+    "who": "you",
+    "title": "Create the app",
+    "body": "Pick “Web app”. It asks for a name, your company's website and the redirect address. On Composio that's https://backend.composio.dev/api/v3.1/toolkits/auth/callback",
+    "link": {
+     "label": "Open My Apps",
+     "url": "https://developer.xero.com/app/manage"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Copy the client ID and make a secret",
+    "body": "Put the secret straight into your secret store. Don't paste it into a chat with an agent."
+   },
+   {
+    "who": "agent",
+    "title": "Connect a demo company",
+    "body": "Sign in once, refresh the token once and read one invoice."
+   },
+   {
+    "who": "agent",
+    "title": "Build the certification rules in now",
+    "body": "Show which organisation is connected, add a disconnect button, and show clear errors. They check all of it later.",
+    "link": {
+     "label": "Read the rules",
+     "url": "https://developer.xero.com/documentation/best-practices/managing-connections/connections"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Let the first five in",
+    "body": "Fix what breaks while it's five people."
+   },
+   {
+    "who": "you",
+    "title": "Put a card in before customer six",
+    "body": "That moves you to the Core plan, up to 50 connections.",
+    "link": {
+     "label": "See the plans",
+     "url": "https://developer.xero.com/pricing"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Clean up dead connections",
+    "body": "They count towards your limit until you delete them."
+   },
+   {
+    "who": "you",
+    "title": "Apply for certification at ten customers",
+    "body": "Xero wants ten before it certifies you, and you need the certificate at 51. Start early, because it doesn't say how long it takes.",
+    "link": {
+     "label": "See the path",
+     "url": "https://developer.xero.com/grow-with-xero"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Add it to Composio",
+    "body": "Make a custom auth config with your client ID and secret, then send one customer through it."
+   }
+  ],
+  "needs": [
+   "ten live customers",
+   "a disconnect button and a connection status",
+   "a security assessment, but only past 1,000 connections"
+  ],
+  "blockers": [
+   {
+    "text": "One customer can't connect and you're nowhere near your limit.",
+    "fix": "Each Xero organisation takes 5 uncertified apps. Yours may be the sixth. They remove one, or you get certified.",
+    "source": {
+     "url": "https://developer.xero.com/documentation/best-practices/managing-connections/connections",
+     "official": true
+    }
+   },
+   {
+    "text": "A tutorial says the limit is 25.",
+    "fix": "It used to be. The page that said so is gone, and Xero's pricing page says 5.",
+    "source": {
+     "url": "https://developer.xero.com/pricing",
+     "official": true
+    }
+   },
+   {
+    "text": "Quiet connections stop working.",
+    "fix": "Unused refresh tokens run out after 60 days. Refresh on a schedule.",
+    "source": {
+     "url": "https://developer.xero.com/faq",
+     "official": true
+    }
+   },
+   {
+    "text": "“Redirect URI mismatch” on the first try.",
+    "fix": "The address in the app and the one you send must match exactly, down to the last slash."
+   }
+  ],
+  "answers": [
+   {
+    "key": "gate",
+    "value": "cap",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.xero.com/documentation/best-practices/managing-connections/connections",
+     "official": true,
+     "quote": "The free Starter Tier allows up to 5 connections",
+     "onPage": true
+    }
+   },
+   {
+    "key": "expires",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.xero.com/faq",
+     "official": true,
+     "quote": "Unused refresh tokens expire after 60 days.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "security",
+    "value": "yes",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/pricing",
+     "official": true
+    }
+   },
+   {
+    "key": "customers",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.xero.com/grow-with-xero",
+     "official": true,
+     "quote": "Find customers who love your app, you'll need ten to get certified.",
+     "onPage": true
+    }
+   }
+  ],
+  "corrections": [
+   {
+    "agent": "It said customer six waits for approval.",
+    "now": "Customer six needs a card. Customer 51 needs certification.",
+    "url": "https://developer.xero.com/pricing"
+   }
+  ],
+  "open": [
+   "How long certification takes. Xero gives times for the security assessment, not for this."
+  ],
+  "unknown": [
+   "How long does certification usually take, from applying to approved?"
+  ],
+  "email": "Subject: How long does app certification take?\n\nHi Xero team,\n\nWe have a Xero app on the Core plan and we're heading for 50 connections. The docs cover the eight checkpoints well. We couldn't find how long certification takes.\n\nFrom applying to approved, what should we plan for? And does anything pause for existing customers while we wait?\n\nThanks,"
+ }
+}

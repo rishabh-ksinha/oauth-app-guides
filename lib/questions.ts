@@ -7,6 +7,7 @@ export type Question = {
   short: string; // how the question reads in the guide
   ask: string; // how we ask the model
   options?: Record<string, string>; // missing = a yes/no question
+  say?: Record<string, string>; // the same answers, short, for the guide
   main?: boolean; // the guide leans on this one, so we look twice and want a line from the provider
   proof?: RegExp; // what a line that proves it tends to contain
   email?: string; // what to ask the provider if nobody publishes the answer
@@ -22,6 +23,7 @@ export const QUESTIONS: Question[] = [
     key: "oauth", group: "start", main: true,
     short: "Can outside products connect with OAuth?",
     ask: "Can a third-party product connect its customers' accounts at this provider through an OAuth 2.0 sign-in and consent screen?",
+    say: { user: "Yes", server: "Only with a client ID made inside each customer's account", key: "No, API keys only", none: "No public API" },
     options: {
       user: "Yes. Users of a third-party product can sign in and approve access through OAuth 2.0",
       server: "Only server-to-server OAuth, with a client ID and secret made inside each customer's own account",
@@ -35,11 +37,12 @@ export const QUESTIONS: Question[] = [
     key: "create", group: "start", main: true,
     short: "How do you get a client ID?",
     ask: "How does an outside software developer get an OAuth client ID and client secret for this provider?",
+    say: { self: "You create it yourself", paid: "You create it yourself, on a paid plan", request: "You ask them for it", partner: "You become a partner first" },
     options: {
-      self: "Any developer can create the OAuth app themselves in a developer portal or account settings, right away",
+      self: "Any developer can create the OAuth app themselves in a developer portal or account settings, right away. A free developer or partner account that anyone can open counts",
       paid: "The developer creates it themselves, but only with a paid plan or paid account of the product",
       request: "The developer has to email, fill in a request form or contact the provider, and wait to be given access",
-      partner: "The developer first has to join a partner programme or sign a partner agreement",
+      partner: "The developer first has to be accepted into a partner programme, or sign a partner agreement, before getting any credentials",
     },
     proof: /(creat|regist|new|generat|request|apply|contact).{0,60}(app\b|application|integration|client|credential|key|partner|access)|client id|developer (portal|account|cent|console)/i,
     email: "How do we get a client ID and secret for a product that serves many of your customers?",
@@ -55,6 +58,7 @@ export const QUESTIONS: Question[] = [
     key: "gate", group: "live", main: true,
     short: "What stands between you and real customers?",
     ask: "What has to happen before customers of many different companies can connect through this OAuth app in production?",
+    say: { none: "Nothing", cap: "A limit, until they approve you or you pay for more", review: "Their review", security: "Their review and a security check", partner: "A partner agreement", admin: "Each customer's admin" },
     options: {
       none: "Nothing. The app works for any customer as soon as it is created",
       cap: "It works for a limited number of users, installs or connections until the provider verifies, certifies or approves it, or until a higher tier is bought",
@@ -70,6 +74,7 @@ export const QUESTIONS: Question[] = [
     key: "wait", group: "live", main: true,
     short: "How long does approval take?",
     ask: "How long does the provider say its app review, verification, certification or approval takes?",
+    say: { no_review: "There is no review", days: "Up to a week", weeks2: "One to two weeks", weeks6: "Two to six weeks", longer: "More than six weeks", unpublished: "They don't say" },
     options: {
       no_review: "There is no review or approval by the provider",
       days: "Up to one week",
@@ -85,6 +90,7 @@ export const QUESTIONS: Question[] = [
     key: "cost", group: "live", main: true,
     short: "What does going live cost?",
     ask: "What does the provider charge a developer for running an OAuth app that other companies' accounts connect to?",
+    say: { free: "Nothing", plan: "A paid plan", api: "API use, or a developer tier", review: "A review, listing or partner fee", security: "A security assessment", unpublished: "They don't say" },
     options: {
       free: "Nothing",
       plan: "A paid plan or subscription of the product is needed",
@@ -162,6 +168,7 @@ export const QUESTIONS: Question[] = [
     key: "pkce", group: "tech",
     short: "Is PKCE needed?",
     ask: "Does this provider's OAuth flow use PKCE (Proof Key for Code Exchange)?",
+    say: { required: "Yes", supported: "Supported, not required", no: "No" },
     options: {
       required: "PKCE is required",
       supported: "PKCE is supported or recommended, but not required",
@@ -176,6 +183,9 @@ export const QUESTIONS: Question[] = [
     proof: /(region|data ?cent|subdomain|instance|account-specific|base (url|path|uri)).{0,80}(url|host|endpoint|domain|api)/i,
   },
 ];
+
+/** An answer in a few words. */
+export const say = (key: string, value: string) => value === "unsure" ? "Not sure" : byKey[key].say?.[value] ?? value.replace(/^./, (c) => c.toUpperCase());
 
 export const MAIN = QUESTIONS.filter((q) => q.main);
 export const byKey = Object.fromEntries(QUESTIONS.map((q) => [q.key, q])) as Record<string, Question>;

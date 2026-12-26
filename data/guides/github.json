@@ -1,0 +1,462 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "github",
+   "name": "GitHub",
+   "website": "github.com",
+   "brand": "github",
+   "known": true,
+   "managed": true,
+   "key": false,
+   "toolkits": 1
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.github.com/en/developers/apps/building-oauth-apps/authorizing-oauth-apps",
+     "title": "Authorizing OAuth apps - GitHub Docs",
+     "official": true,
+     "quote": "GitHub's OAuth implementation supports the standard authorization code grant type and the OAuth 2.0…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app",
+     "title": "Authenticating to the REST API with an OAuth app - GitHub Docs",
+     "official": true,
+     "quote": "First, you'll need to register your application.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 0.84,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/billing/concepts/product-billing/cloud-and-local-sandboxes",
+     "title": "Billing for cloud and local sandboxes for GitHub Copilot - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "admin",
+    "confidence": 0.8,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+     "title": "Applying for publisher verification for your organization - GitHub Docs",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "wait",
+    "value": "no_review",
+    "confidence": 0.71,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+     "title": "Applying for publisher verification for your organization - GitHub Docs",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "cost",
+    "value": "free",
+    "confidence": 0.93,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/get-started/learning-about-github/githubs-plans",
+     "title": "GitHub's plans - GitHub Docs",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "admin",
+    "value": "no",
+    "confidence": 0.86,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+     "title": "Differences between GitHub Apps and OAuth apps - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+     "title": "Requirements for listing an app - GitHub Docs",
+     "official": true,
+     "quote": "…app outside of GitHub Marketplace then, after a free listing of your app in…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "open",
+    "value": "yes",
+    "confidence": 0.9,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "title": "Creating an OAuth app - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "switch",
+    "value": "unsure",
+    "confidence": 0.15,
+    "level": "unsure"
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.83,
+    "level": "read"
+   },
+   {
+    "key": "privacy",
+    "value": "no",
+    "confidence": 0.94,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+     "title": "Requirements for listing an app - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "domain",
+    "value": "no",
+    "confidence": 0.96,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+     "title": "Applying for publisher verification for your organization - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "business",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+     "title": "Applying for publisher verification for your organization - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.83,
+    "level": "read"
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+     "title": "Requirements for listing an app - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "security",
+    "value": "no",
+    "confidence": 0.83,
+    "level": "read"
+   },
+   {
+    "key": "scopes",
+    "value": "no",
+    "confidence": 0.92,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app",
+     "title": "Authenticating to the REST API with an OAuth app - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "special",
+    "value": "unsure",
+    "confidence": 0.42,
+    "level": "unsure",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app",
+     "title": "Authenticating to the REST API with an OAuth app - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "expires",
+    "value": "unsure",
+    "confidence": 0.46,
+    "level": "unsure",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "title": "Authorizing OAuth apps - GitHub Docs",
+     "official": true
+    }
+   },
+   {
+    "key": "rotates",
+    "value": "no",
+    "confidence": 0.66,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "title": "Authorizing OAuth apps - GitHub Docs",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "pkce",
+    "value": "supported",
+    "confidence": 0.6,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+     "title": "Authorizing OAuth apps - GitHub Docs",
+     "official": true,
+     "quote": "…the authentication flow with PKCE (Proof Key for Code Exchange). Required if codechallengemethod is…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "hosts",
+    "value": "no",
+    "confidence": 0.49,
+    "level": "unsure"
+   }
+  ],
+  "limits": [],
+  "checks": [
+   {
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://github.com/login/oauth/authorize"
+   }
+  ],
+  "settings": [],
+  "links": {
+   "create": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authenticating-to-the-rest-api-with-an-oauth-app",
+   "review": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization"
+  },
+  "sources": [
+   {
+    "url": "https://docs.github.com/en/apps/github-marketplace/selling-your-app-on-github-marketplace/pricing-plans-for-github-marketplace-apps",
+    "title": "Pricing plans for GitHub Marketplace apps - GitHub Docs",
+    "official": true
+   },
+   {
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+    "title": "Authorizing OAuth apps - GitHub Docs",
+    "official": true
+   },
+   {
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/scopes-for-oauth-apps",
+    "title": "Scopes for OAuth apps - GitHub Docs",
+    "official": true
+   },
+   {
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app",
+    "title": "Best practices for creating an OAuth app - GitHub Docs",
+    "official": true
+   },
+   {
+    "url": "https://blog.github.com/changelog/2026-08-14-multiple-redirect-uris-and-token-refresh-for-oauth-apps/",
+    "title": "Multiple redirect URIs and token refresh for OAuth apps - GitHub Changelog",
+    "official": true
+   },
+   {
+    "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+    "title": "Creating an OAuth app - GitHub Docs",
+    "official": true
+   },
+   {
+    "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/applying-for-publisher-verification-for-your-organization",
+    "title": "Applying for publisher verification for your organization - GitHub Docs",
+    "official": true
+   },
+   {
+    "url": "https://docs.github.com/en/apps/github-marketplace/creating-apps-for-github-marketplace/requirements-for-listing-an-app",
+    "title": "Requirements for listing an app - GitHub Docs",
+    "official": true
+   }
+  ]
+ },
+ "fix": {
+  "on": "2026-12-26",
+  "truth": {
+   "oauth": [
+    "user"
+   ],
+   "create": [
+    "self"
+   ],
+   "sandbox": [
+    "yes"
+   ],
+   "gate": [
+    "admin",
+    "none"
+   ],
+   "wait": [
+    "no_review"
+   ],
+   "cost": [
+    "free"
+   ]
+  },
+  "speed": "admin",
+  "hard": "Easy",
+  "headline": "Live the same day. Company accounts approve it once.",
+  "why": "Anyone with a GitHub account can connect as soon as the app exists. For repositories that belong to an organisation, one of its owners approves your app first.",
+  "everyone": {
+   "days": [
+    0,
+    0
+   ],
+   "text": "Same day",
+   "from": "agent"
+  },
+  "effort": {
+   "minutes": [
+    30,
+    60
+   ],
+   "parts": [
+    "create and test the app"
+   ]
+  },
+  "shortcuts": [
+   {
+    "text": "Composio already has a GitHub app you can use today.",
+    "fix": "Start with it. Make your own when you want your name on the consent screen, other scopes or your own rate limits."
+   },
+   {
+    "text": "GitHub would rather you built a GitHub App.",
+    "fix": "It asks for access to chosen repositories instead of all of them. Worth it if you only touch code.",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/differences-between-github-apps-and-oauth-apps",
+     "official": true
+    }
+   }
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Get four fields ready",
+    "body": "Name, homepage, one line on what it does, and the redirect address. On Composio that's https://backend.composio.dev/api/v3.1/toolkits/auth/callback"
+   },
+   {
+    "who": "you",
+    "title": "Open the form",
+    "body": "Settings, Developer settings, OAuth apps, New OAuth app. Make it under your company's organisation, so it doesn't leave with one person.",
+    "link": {
+     "label": "Open the form",
+     "url": "https://github.com/settings/applications/new"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Register it and make a client secret",
+    "body": "The docs say “Authorization callback URL”. The form says “Redirect URI”. Same thing, and it takes up to ten. Put the secret straight into your secret store."
+   },
+   {
+    "who": "agent",
+    "title": "Connect your own account",
+    "body": "Sign in once, refresh the token once and read your profile. That proves the redirect address and the scopes."
+   },
+   {
+    "who": "agent",
+    "title": "Write two lines for organisation owners",
+    "body": "What the app reads, and why. They get the approval request, and it's easy to ignore."
+   },
+   {
+    "who": "agent",
+    "title": "Add it to Composio",
+    "body": "Make a custom auth config with your client ID and secret, then send one customer through it."
+   }
+  ],
+  "needs": [],
+  "blockers": [
+   {
+    "text": "It works, but a company's private repositories are missing.",
+    "fix": "New organisations block unapproved OAuth apps by default. An owner has to approve yours.",
+    "source": {
+     "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+     "official": true
+    }
+   },
+   {
+    "text": "Connections stop after a while.",
+    "fix": "“Expire user access tokens” is ticked by default now. Refresh them, or untick it if your code can't.",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "official": true
+    }
+   },
+   {
+    "text": "“Redirect URI mismatch” on the first try.",
+    "fix": "The address in the app and the one you send must match exactly, down to the last slash."
+   }
+  ],
+  "answers": [
+   {
+    "key": "gate",
+    "value": "admin",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
+     "official": true,
+     "quote": "When you create a new organization, OAuth app access restrictions are enabled by default.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "official": true
+    }
+   }
+  ],
+  "tried": [
+   "Opened the “Register a new OAuth app” form in a signed-in account. It needs a name and a homepage, takes ten redirect addresses and shows no review step. Nothing was submitted."
+  ],
+  "open": [
+   "Nobody registered a real app for this guide, so the last three steps come from the docs."
+  ],
+  "unknown": [],
+  "email": null
+ }
+}

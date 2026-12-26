@@ -1,0 +1,547 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "procore",
+   "name": "Procore",
+   "website": "procore.com",
+   "brand": "procore",
+   "known": true,
+   "managed": false,
+   "key": false,
+   "toolkits": 8
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/building-apps-create-new",
+     "title": "Create an App",
+     "official": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://dev.support.procore.com/process-guides/mulesoft/user-manual/",
+     "title": "Mulesoft - User Manual",
+     "official": true,
+     "quote": "Step 1: Create Procore OAuth Application",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 0.96,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.procore.com/documentation/development-environments",
+     "title": "Procore Developers",
+     "official": true,
+     "quote": "…can use a Developer Sandbox, but only Procore customers can enable On-Demand or Monthly…"
+    }
+   },
+   {
+    "key": "gate",
+    "value": "review",
+    "confidence": 0.77,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.procore.com/documentation/verification-and-production-access",
+     "title": "Procore Developers",
+     "official": true,
+     "quote": "Until approval, the app can’t be installed in a customer’s production environment."
+    }
+   },
+   {
+    "key": "wait",
+    "value": "unpublished",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/verification-and-production-access",
+     "title": "Procore Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "cost",
+    "value": "unpublished",
+    "confidence": 0.99,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/building-apps-create-new",
+     "title": "Create an App",
+     "official": true
+    }
+   },
+   {
+    "key": "admin",
+    "value": "yes",
+    "confidence": 0.96,
+    "level": "quoted",
+    "source": {
+     "url": "https://support.procore.com/faq/how-do-integrations-with-procore-access-my-companys-data",
+     "title": "How do integrations with Procore access my company's data? - Procore",
+     "official": true,
+     "quote": "…time of installation, Procore Administrators are notified of the permissions the app requires, and…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.94,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.procore.com/documentation/verification-and-production-access",
+     "title": "Procore Developers",
+     "official": true,
+     "quote": "…a deliverable, bound to the client’s Procore account, and never listed on the Marketplace."
+    }
+   },
+   {
+    "key": "open",
+    "value": "no",
+    "confidence": 0.72,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/marketplace-checklist",
+     "title": "Procore Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "partner",
+    "value": "no",
+    "confidence": 0.68,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/marketplace-checklist",
+     "title": "Procore Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "switch",
+    "value": "yes",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/building-apps-create-new",
+     "title": "Create an App",
+     "official": true
+    }
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.72,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/listing-your-app",
+     "title": "Procore Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "privacy",
+    "value": "unsure",
+    "confidence": 0.48,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/building-apps-create-new",
+     "title": "Create an App",
+     "official": true
+    }
+   },
+   {
+    "key": "domain",
+    "value": "no",
+    "confidence": 0.86,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/verification-and-production-access",
+     "title": "Procore Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "business",
+    "value": "yes",
+    "confidence": 0.76,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.procore.com/documentation/verification-and-production-access",
+     "title": "Procore Developers",
+     "official": true,
+     "quote": "Step 1: Verify your organization"
+    }
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.76,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/marketplace-checklist",
+     "title": "Procore Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/marketplace-checklist",
+     "title": "Procore Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "security",
+    "value": "no",
+    "confidence": 0.54,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.procore.com/documentation/new-account",
+     "title": "Procore Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "scopes",
+    "value": "unsure",
+    "confidence": 0.16,
+    "level": "unsure"
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 0.86,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/api-security-overview",
+     "title": "Procore Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "expires",
+    "value": "no",
+    "confidence": 0.68,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.procore.com/documentation/api-security-overview",
+     "title": "Procore Developers",
+     "official": true,
+     "quote": "A refresh token requests a new access token after the current one expires, and…"
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "rotates",
+    "value": "yes",
+    "confidence": 0.76,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.procore.com/documentation/api-security-overview",
+     "title": "Procore Developers",
+     "official": true,
+     "quote": "A refresh token requests a new access token after the current one expires, and…"
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "pkce",
+    "value": "supported",
+    "confidence": 1,
+    "level": "tested",
+    "source": {
+     "url": "https://auth.procore.com/.well-known/oauth-authorization-server",
+     "official": true
+    }
+   },
+   {
+    "key": "hosts",
+    "value": "no",
+    "confidence": 0.94,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/marketplace-checklist",
+     "title": "Procore Developers",
+     "official": true
+    }
+   }
+  ],
+  "limits": [],
+  "checks": [
+   {
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://login.procore.com/oauth/authorize"
+   },
+   {
+    "text": "Publishes its OAuth settings, with PKCE",
+    "ok": true,
+    "url": "https://auth.procore.com"
+   }
+  ],
+  "settings": [
+   {
+    "host": "auth.procore.com",
+    "pkce": true,
+    "refresh": true,
+    "register": false,
+    "authorize": "https://auth.procore.com/authorize"
+   }
+  ],
+  "links": {
+   "portal": "https://developers.procore.com/developers",
+   "create": "https://dev.support.procore.com/process-guides/mulesoft/user-manual/",
+   "review": "https://developers.procore.com/documentation/verification-and-production-access"
+  },
+  "sources": [
+   {
+    "url": "https://developers.procore.com/documentation/oauth-auth-grant-flow",
+    "title": "Procore Developers",
+    "official": true
+   },
+   {
+    "url": "https://developers.procore.com/documentation/oauth-keys",
+    "title": "Procore Developers",
+    "official": true
+   },
+   {
+    "url": "https://developers.procore.com/documentation/oauth-introduction",
+    "title": "Procore Developers",
+    "official": true
+   },
+   {
+    "url": "https://procore.github.io/documentation/oauth-keys",
+    "title": "OAuth Credentials Management",
+    "official": true
+   },
+   {
+    "url": "https://developers.procore.com/documentation/content/building-apps-create-new",
+    "title": "Create an App",
+    "official": true
+   },
+   {
+    "url": "https://developers.procore.com/documentation/new-account",
+    "title": "Procore Developers",
+    "official": true
+   },
+   {
+    "url": "https://developers.procore.com/documentation/marketplace-checklist",
+    "title": "Procore Developers",
+    "official": true
+   },
+   {
+    "url": "https://developers.procore.com/documentation/verification-and-production-access",
+    "title": "Procore Developers",
+    "official": true
+   }
+  ]
+ },
+ "fix": {
+  "on": "2026-12-26",
+  "truth": {
+   "oauth": [
+    "user"
+   ],
+   "create": [
+    "self"
+   ],
+   "sandbox": [
+    "yes"
+   ],
+   "gate": [
+    "partner",
+    "review"
+   ],
+   "wait": [
+    "unpublished"
+   ],
+   "cost": [
+    "unpublished"
+   ]
+  },
+  "speed": "partner",
+  "hard": "Hard",
+  "headline": "Build today. Going live depends on who it's for.",
+  "why": "A private app for one customer needs your company verified and a promise to follow the API terms. An app you sell to many customers needs a signed partnership agreement and a technical review.",
+  "everyone": {
+   "days": null,
+   "text": "They don't say",
+   "from": "none"
+  },
+  "sign": [
+   {
+    "to": "Working in a sandbox",
+    "far": "30 to 60 min"
+   },
+   {
+    "to": "One customer, private app",
+    "far": "Verification, no time given",
+    "wait": true
+   },
+   {
+    "to": "Many customers",
+    "far": "Partners only",
+    "wait": true
+   }
+  ],
+  "effort": {
+   "minutes": [
+    180,
+    600
+   ],
+   "parts": [
+    "create and test the app",
+    "verification",
+    "production request"
+   ]
+  },
+  "steps": [
+   {
+    "who": "you",
+    "title": "Sign up with a company email",
+    "body": "Verification turns down Gmail, Yahoo and Outlook addresses, and it happens once for the whole company.",
+    "link": {
+     "label": "Open the developer portal",
+     "url": "https://developers.procore.com/"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Create the app",
+    "body": "My Apps, Create a New App. Then add a Data Connector component, because that's what makes the client ID and secret.",
+    "link": {
+     "label": "See the screens",
+     "url": "https://developers.procore.com/documentation/content/building-apps-create-new"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Create a sandbox",
+    "body": "The app doesn't come with one. It's on the Sandboxes tab."
+   },
+   {
+    "who": "agent",
+    "title": "Install it in the sandbox and connect",
+    "body": "Use the installation key from the saved version. On Composio the redirect address is https://backend.composio.dev/api/v3.1/toolkits/auth/callback"
+   },
+   {
+    "who": "you",
+    "title": "Apply for verification now",
+    "body": "Choose private developer or marketplace partner. It runs alongside the build, and nobody says how long it takes.",
+    "link": {
+     "label": "Compare the two",
+     "url": "https://developers.procore.com/documentation/content/verification-and-production-access"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Write the use cases",
+    "body": "Private: a description of what the app does. Partner: enough for a technical review."
+   },
+   {
+    "who": "you",
+    "title": "Ask for production access",
+    "body": "Each app needs its own request. Until it's approved, no customer can install the app."
+   },
+   {
+    "who": "agent",
+    "title": "Add it to Composio",
+    "body": "Make a custom auth config with your client ID and secret, then send one customer through it."
+   }
+  ],
+  "needs": [
+   "a company email address",
+   "a description of your use cases",
+   "for partners: a signed partnership agreement and a technical review"
+  ],
+  "blockers": [
+   {
+    "text": "There's no client ID on the app's page.",
+    "fix": "Add a Data Connector component to a version. That creates the credentials.",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/building-apps-create-new",
+     "official": true
+    }
+   },
+   {
+    "text": "A customer can't install the app.",
+    "fix": "Production access is per app. Check that this one has its own approval.",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/verification-and-production-access",
+     "official": true
+    }
+   },
+   {
+    "text": "You want one paying pilot before you're certified.",
+    "fix": "Procore allows a pilot with a single customer. Arrange it with its marketplace team.",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/verification-and-production-access",
+     "official": true
+    }
+   },
+   {
+    "text": "“Redirect URI mismatch” on the first try.",
+    "fix": "The address in the app and the one you send must match exactly, down to the last slash."
+   }
+  ],
+  "answers": [
+   {
+    "key": "gate",
+    "value": "partner",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/verification-and-production-access",
+     "official": true,
+     "quote": "Until approval, the app can't be installed in a customer's production environment.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "business",
+    "value": "yes",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/verification-and-production-access",
+     "official": true
+    }
+   }
+  ],
+  "corrections": [
+   {
+    "agent": "It said Procore reviews every app.",
+    "now": "Only the ones sold through its marketplace. A private app gets an attestation and no review.",
+    "url": "https://developers.procore.com/documentation/content/verification-and-production-access"
+   }
+  ],
+  "open": [
+   "How long verification and production access take.",
+   "Whether the partnership costs anything."
+  ],
+  "unknown": [
+   "How long does company verification take?",
+   "Does the marketplace partnership have a fee?"
+  ],
+  "email": "Subject: Timing for verification and marketplace partnership\n\nHi Procore team,\n\nWe're building an integration for several Procore customers. The docs explain the steps clearly, but not how long they take.\n\n1. How long do company verification and production access usually take?\n2. Is there a fee for the marketplace partnership?\n\nThanks,"
+ }
+}

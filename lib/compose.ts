@@ -20,14 +20,28 @@ export type Found = {
   sources: Source[];
 };
 
-export function compose({ made, app, answers, waitLine, limits = [], checks, settings, links, sources }: Found): Guide {
+/** One short quote per page is plenty. The other answers keep their link. */
+export function oneQuoteEach(answers: Answer[]): Answer[] {
+  const used = new Set<string>();
+  const main = new Set(QUESTIONS.filter((q) => q.main).map((q) => q.key));
+  for (const a of [...answers].sort((x, y) => Number(main.has(y.key)) - Number(main.has(x.key)))) {
+    if (!a.source?.quote) continue;
+    if (used.has(a.source.url)) a.source = { ...a.source, quote: undefined };
+    else used.add(a.source.url);
+  }
+  return answers;
+}
+
+export function compose({ made, app, answers: found, waitLine, limits = [], checks, settings, links, sources }: Found): Guide {
+  const answers = oneQuoteEach(found.map((a) => ({ ...a })));
   const n = app.name;
   const get = (k: string) => answers.find((a) => a.key === k);
   const is = (k: string, ...v: string[]) => { const a = get(k); return Boolean(a && a.level !== "unsure" && v.includes(a.value)); };
   const yes = (k: string) => is(k, "yes");
   const src = (k: string) => get(k)?.source;
 
-  const talk = is("create", "request", "partner");
+  // "Partner" can also mean a free account anyone can open, so we want to see it in writing before we say "talk to them first".
+  const talk = is("create", "request", "partner") && (get("create")!.level === "quoted" || is("sandbox", "no"));
   const speed: Speed =
     is("oauth", "key", "server", "none") ? "no-app"
     : talk ? "talk"
@@ -67,6 +81,8 @@ export function compose({ made, app, answers, waitLine, limits = [], checks, set
     "no-app": ["No OAuth app to create.", is("oauth", "server") ? `Each customer makes a client ID and secret inside their own ${n} account and gives them to you.` : is("oauth", "none") ? `${n} has no public API that we could find.` : `${n} works with API keys, so customers paste a key instead of signing in.`],
     unclear: ["We couldn't pin this one down.", `The pages we found disagree, or don't say what happens before customers can connect. The email below asks ${n} directly.`],
   };
+
+  const HARD: Record<Speed, string> = { today: "Easy", admin: "Easy", capped: "Easy to start", review: "Medium", security: "Hard", partner: "Hard", talk: "Hard", "no-app": "Nothing to create", unclear: "Can't tell yet" };
 
   const ASKED: [string, string, [number, number]][] = [
     ["privacy", "privacy policy", [20, 60]], ["domain", "domain check", [10, 20]], ["login", "test login", [10, 20]],
@@ -137,10 +153,11 @@ export function compose({ made, app, answers, waitLine, limits = [], checks, set
 
   return {
     slug: app.slug, name: n, website: app.website, made, by: "agent",
-    speed, headline: HEAD[speed][0], why: HEAD[speed][1],
+    speed, headline: HEAD[speed][0], why: HEAD[speed][1], hard: HARD[speed],
     ...(few ? { limit: { text: `${few} before approval`, ...(numbers.length > 1 ? { clash: `Their own pages give different numbers: ${list(numbers)}. Plan for ${few}.` } : {}) } } : {}),
     first: talk ? { minutes: null, text: "After they reply" } : { minutes: [20, 40], text: "20 to 40 min" },
     everyone,
+    ...(["today", "admin"].includes(speed) && told ? { extra: { text: `Being listed in ${n}'s marketplace is a separate review: ${sayDays(told)}.`, fix: "Customers can connect without it.", source: src("wait") } } : {}),
     effort: { minutes: [parts.reduce((s, p) => s + p[1][0], 0), parts.reduce((s, p) => s + p[1][1], 0)], parts: parts.map((p) => p[0]) },
     shortcuts, steps, needs, blockers: blockers.slice(0, 6), answers, checks, unknown, email, sources,
   };

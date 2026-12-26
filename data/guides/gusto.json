@@ -1,0 +1,513 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "gusto",
+   "name": "Gusto",
+   "website": "gusto.com",
+   "brand": "gusto",
+   "known": true,
+   "managed": false,
+   "key": false,
+   "toolkits": 1
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
+     "title": "OAuth2",
+     "official": true,
+     "quote": "Authentication is done using OAuth2.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 0.93,
+    "level": "read",
+    "source": {
+     "url": "https://docs.gusto.com/embedded-payroll/docs/quickstart",
+     "title": "Quickstart",
+     "official": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 0.92,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "title": "Introduction",
+     "official": true,
+     "quote": "…need to create a demo company so that you can explore our product and…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "security",
+    "confidence": 0.69,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "title": "Introduction",
+     "official": true,
+     "quote": "…you must have an approved Production Pre-Approval and Security Review — the information for…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "weeks2",
+    "confidence": 0.59,
+    "level": "quoted",
+    "source": {
+     "url": "https://dev.gusto.com/",
+     "title": "Gusto Developer Portal",
+     "official": true,
+     "quote": "…we usually estimate about 1 to 2 months from the time demo keys are…"
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "cost",
+    "value": "unpublished",
+    "confidence": 0.96,
+    "level": "read",
+    "source": {
+     "url": "https://embedded.gusto.com/partners",
+     "title": "Embedded payroll partners | Gusto Embedded",
+     "official": true
+    }
+   },
+   {
+    "key": "admin",
+    "value": "yes",
+    "confidence": 0.94,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
+     "title": "OAuth2",
+     "official": true,
+     "quote": "Only primary admins or full access admins on the Gusto account can enable and…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.88,
+    "level": "read",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "title": "Introduction",
+     "official": true
+    }
+   },
+   {
+    "key": "open",
+    "value": "no",
+    "confidence": 0.96,
+    "level": "read",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
+     "title": "OAuth2",
+     "official": true
+    }
+   },
+   {
+    "key": "switch",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/authentication",
+     "title": "Authentication",
+     "official": true,
+     "quote": "After passing QA, Gusto will issue your production credentials via the Developer Portal.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.88,
+    "level": "read",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "title": "Introduction",
+     "official": true
+    }
+   },
+   {
+    "key": "privacy",
+    "value": "unsure",
+    "confidence": 0.46,
+    "level": "unsure",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+     "title": "Security Review",
+     "official": true
+    }
+   },
+   {
+    "key": "domain",
+    "value": "no",
+    "confidence": 0.75,
+    "level": "read"
+   },
+   {
+    "key": "business",
+    "value": "unsure",
+    "confidence": 0.34,
+    "level": "unsure"
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.86,
+    "level": "read",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "title": "Introduction",
+     "official": true
+    }
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.88,
+    "level": "read",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/scopes",
+     "title": "Scopes",
+     "official": true
+    }
+   },
+   {
+    "key": "security",
+    "value": "yes",
+    "confidence": 0.98,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "title": "Introduction",
+     "official": true,
+     "quote": "…approved Production Pre-Approval and Security Review — the information for both is collected in…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "scopes",
+    "value": "no",
+    "confidence": 0.66,
+    "level": "read",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "title": "Introduction",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "title": "Introduction",
+     "official": true
+    }
+   },
+   {
+    "key": "expires",
+    "value": "unsure",
+    "confidence": 0.3,
+    "level": "unsure",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
+     "title": "OAuth2",
+     "official": true
+    }
+   },
+   {
+    "key": "rotates",
+    "value": "unsure",
+    "confidence": 0.44,
+    "level": "unsure",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
+     "title": "OAuth2",
+     "official": true
+    }
+   },
+   {
+    "key": "pkce",
+    "value": "no",
+    "confidence": 0.85,
+    "level": "read"
+   },
+   {
+    "key": "hosts",
+    "value": "no",
+    "confidence": 0.83,
+    "level": "read"
+   }
+  ],
+  "waitLine": "It depends on the type of app integration, but we usually estimate about 1 to 2 months from the time demo keys are issued to the time production keys are issued (including a QA review).",
+  "limits": [],
+  "checks": [
+   {
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://api.gusto.com/oauth/authorize"
+   },
+   {
+    "text": "Publishes its OAuth settings",
+    "ok": true,
+    "url": "https://api.gusto.com"
+   }
+  ],
+  "settings": [
+   {
+    "host": "api.gusto.com",
+    "pkce": false,
+    "refresh": true,
+    "register": false,
+    "authorize": "https://app.gusto.com/oauth/authorize"
+   }
+  ],
+  "links": {
+   "portal": "https://dev.gusto.com/applications",
+   "create": "https://docs.gusto.com/embedded-payroll/docs/quickstart",
+   "review": "https://dev.gusto.com/"
+  },
+  "sources": [
+   {
+    "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
+    "title": "OAuth2",
+    "official": true
+   },
+   {
+    "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+    "title": "Security Review",
+    "official": true
+   },
+   {
+    "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+    "title": "Introduction",
+    "official": true
+   },
+   {
+    "url": "https://docs.gusto.com/embedded-payroll/docs/quickstart",
+    "title": "Quickstart",
+    "official": true
+   },
+   {
+    "url": "https://docs.gusto.com/app-integrations/docs/authentication",
+    "title": "Authentication",
+    "official": true
+   },
+   {
+    "url": "https://docs.gusto.com/app-integrations/reference/oauth-access-token",
+    "title": "Create a System Access Token or Refresh an Access Token",
+    "official": true
+   },
+   {
+    "url": "https://docs.gusto.com/embedded-payroll/docs/oauth2",
+    "title": "Migrate an existing company",
+    "official": true
+   },
+   {
+    "url": "https://dev.gusto.com/",
+    "title": "Gusto Developer Portal",
+    "official": true
+   }
+  ]
+ },
+ "fix": {
+  "on": "2026-12-26",
+  "truth": {
+   "oauth": [
+    "user"
+   ],
+   "create": [
+    "self"
+   ],
+   "sandbox": [
+    "yes"
+   ],
+   "gate": [
+    "security",
+    "review"
+   ],
+   "wait": [
+    "weeks6",
+    "longer"
+   ],
+   "cost": [
+    "unpublished"
+   ]
+  },
+  "speed": "security",
+  "hard": "Hard",
+  "headline": "Demo keys today. Plan one to two months for live ones.",
+  "why": "Live keys need three yeses, in order: a pre-approval, a security review and a quality check. Payroll data is why, so expect real questions about your security.",
+  "everyone": {
+   "days": [
+    30,
+    60
+   ],
+   "text": "1 to 2 months",
+   "from": "provider"
+  },
+  "effort": {
+   "minutes": [
+    960,
+    2400
+   ],
+   "parts": [
+    "create and test the app",
+    "pre-approval form",
+    "security papers",
+    "quality check"
+   ]
+  },
+  "steps": [
+   {
+    "who": "you",
+    "title": "Apply for production pre-approval first",
+    "body": "Gusto suggests waiting for the answer before you build anything.",
+    "link": {
+     "label": "Open the instructions",
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Collect the security papers",
+    "body": "SOC 2 or ISO 27001 if you have one, the last penetration test, and who handles incidents. Without an audit, describe your controls: background checks, MFA, encryption.",
+    "link": {
+     "label": "See the list",
+     "url": "https://docs.gusto.com/app-integrations/docs/security-review"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Create the app",
+    "body": "Demo keys come straight away.",
+    "link": {
+     "label": "Open the developer portal",
+     "url": "https://dev.gusto.com/"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Build against the demo",
+    "body": "Use api.gusto-demo.com and a demo company. On Composio the redirect address is https://backend.composio.dev/api/v3.1/toolkits/auth/callback"
+   },
+   {
+    "who": "you",
+    "title": "Answer the security review",
+    "body": "It stops whenever Gusto asks something and starts again when you reply."
+   },
+   {
+    "who": "you",
+    "title": "Go through the quality check",
+    "body": "They try the finished integration in the demo, then issue the live keys.",
+    "link": {
+     "label": "See what comes first",
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Swap in the live keys",
+    "body": "Change the client ID, the secret and the address to api.gusto.com together.",
+    "link": {
+     "label": "Check the addresses",
+     "url": "https://docs.gusto.com/app-integrations/docs/authentication"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Add it to Composio",
+    "body": "Make a custom auth config with your client ID and secret, then send one customer through it."
+   }
+  ],
+  "needs": [
+   "security audit reports, or a written description of your controls",
+   "a penetration test report",
+   "a named security contact"
+  ],
+  "blockers": [
+   {
+    "text": "The security review has gone quiet.",
+    "fix": "It's probably waiting for you. Look in the inbox you gave as the contact.",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+     "official": true
+    }
+   },
+   {
+    "text": "A customer can't finish connecting.",
+    "fix": "Only a primary or full-access admin can turn on an app. Send the link to that person.",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
+     "official": true
+    }
+   },
+   {
+    "text": "It works in the demo and fails live.",
+    "fix": "Demo and live have different keys and different addresses. Change both.",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/authentication",
+     "official": true
+    }
+   },
+   {
+    "text": "“Redirect URI mismatch” on the first try.",
+    "fix": "The address in the app and the one you send must match exactly, down to the last slash."
+   }
+  ],
+  "answers": [
+   {
+    "key": "wait",
+    "value": "longer",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://dev.gusto.com/",
+     "official": true,
+     "quote": "we usually estimate about 1 to 2 months",
+     "onPage": true
+    }
+   },
+   {
+    "key": "security",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/security-review",
+     "official": true,
+     "quote": "Penetration test report(s)",
+     "onPage": true
+    }
+   }
+  ],
+  "open": [
+   "Whether a team without SOC 2 gets through. Gusto accepts a description of your controls, but doesn't say how often that works."
+  ],
+  "unknown": [
+   "Is there any fee for the app, the review or API use?"
+  ]
+ }
+}

@@ -1,0 +1,583 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "google",
+   "name": "Google",
+   "website": "google.com",
+   "brand": "google",
+   "known": true,
+   "managed": true,
+   "key": true,
+   "toolkits": 39
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.google.com/workspace/guides/configure-oauth-consent?hl=en",
+     "title": "Configure the OAuth consent screen and choose scopes  |  Google Workspace  |  Google for Developers",
+     "official": true,
+     "quote": "When using OAuth 2.0 for authorization with Google Workspace APIs, you need to configure…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/15549257?hl=en",
+     "title": "Manage OAuth Clients - Google Cloud Platform Console Help",
+     "official": true,
+     "quote": "To create an OAuth 2.0 client ID in the console:",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 0.76,
+    "level": "read",
+    "source": {
+     "url": "https://mapsplatform.google.com/maps-demo-key/",
+     "title": "Get a Maps Demo Key with no credit card - Google Maps Platform",
+     "official": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "review",
+    "confidence": 0.63,
+    "level": "read",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+     "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "unpublished",
+    "confidence": 0.51,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+     "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "cost",
+    "value": "unpublished",
+    "confidence": 0.87,
+    "level": "read",
+    "source": {
+     "url": "https://docs.cloud.google.com/free/docs/free-cloud-features",
+     "title": "Free Google Cloud features and trial offer | Google Cloud Free Program | Google Cloud Documentation",
+     "official": true
+    }
+   },
+   {
+    "key": "admin",
+    "value": "no",
+    "confidence": 0.59,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+     "title": "App review process and requirements for the Google Workspace Marketplace | Google for Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+     "title": "App review process and requirements for the Google Workspace Marketplace | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "open",
+    "value": "unsure",
+    "confidence": 0.22,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+     "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "switch",
+    "value": "yes",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2/policies",
+     "title": "OAuth 2.0 Policies | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "video",
+    "value": "unsure",
+    "confidence": 0.38,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+     "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "privacy",
+    "value": "yes",
+    "confidence": 0.78,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+     "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
+     "official": true,
+     "quote": "The privacy policy must be visible to users, hosted within the same domain as…"
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "domain",
+    "value": "yes",
+    "confidence": 0.65,
+    "level": "read",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+     "title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "business",
+    "value": "no",
+    "confidence": 0.82,
+    "level": "read",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+     "title": "Restricted scope verification | App verification to use Google Authorization APIs | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.7,
+    "level": "read",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+     "title": "Sensitive scope verification | App verification to use Google Authorization APIs | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.96,
+    "level": "read",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+     "title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+     "official": true
+    }
+   },
+   {
+    "key": "security",
+    "value": "no",
+    "confidence": 0.44,
+    "level": "unsure",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/13463817?hl=en",
+     "title": "Frequently Asked Questions - Google Cloud Platform Console Help",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "scopes",
+    "value": "yes",
+    "confidence": 0.8,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid",
+     "title": "Setup | Web guides | Google for Developers",
+     "official": true,
+     "quote": "…to the Data Access page to configure the Google API scopes your application requires.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2",
+     "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "expires",
+    "value": "unsure",
+    "confidence": 0.37,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2",
+     "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "rotates",
+    "value": "no",
+    "confidence": 0.8,
+    "level": "read",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2",
+     "title": "Using OAuth 2.0 to Access Google APIs | Authorization | Google for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "pkce",
+    "value": "supported",
+    "confidence": 1,
+    "level": "tested",
+    "source": {
+     "url": "https://accounts.google.com/.well-known/oauth-authorization-server",
+     "official": true
+    }
+   },
+   {
+    "key": "hosts",
+    "value": "no",
+    "confidence": 0.61,
+    "level": "read"
+   }
+  ],
+  "limits": [],
+  "checks": [
+   {
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://accounts.google.com/o/oauth2/v2/auth"
+   },
+   {
+    "text": "Publishes its OAuth settings, with PKCE",
+    "ok": true,
+    "url": "https://accounts.google.com"
+   }
+  ],
+  "settings": [
+   {
+    "host": "accounts.google.com",
+    "pkce": true,
+    "refresh": true,
+    "register": false,
+    "authorize": "https://accounts.google.com/o/oauth2/v2/auth"
+   }
+  ],
+  "links": {
+   "portal": "https://console.developers.google.com/",
+   "create": "https://support.google.com/cloud/answer/15549257?hl=en",
+   "review": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+  },
+  "sources": [
+   {
+    "url": "https://developers.google.com/workspace/marketplace/about-app-review",
+    "title": "App review process and requirements for the Google Workspace Marketplace",
+    "official": true
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
+    "title": "Sensitive scope verification",
+    "official": true
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification",
+    "title": "Restricted scope verification",
+    "official": true
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2",
+    "title": "Using OAuth 2.0 to Access Google APIs",
+    "official": true
+   },
+   {
+    "url": "https://developers.google.com/workspace/marketplace/configure-oauth-consent-screen",
+    "title": "Configure OAuth",
+    "official": true
+   },
+   {
+    "url": "https://developers.google.com/workspace/guides/configure-oauth-consent?hl=en",
+    "title": "Configure the OAuth consent screen and choose scopes ",
+    "official": true
+   },
+   {
+    "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/overview",
+    "title": "OAuth app state overview",
+    "official": true
+   },
+   {
+    "url": "https://support.google.com/cloud/answer/15544987?hl=en",
+    "title": "Get started with the Google Auth Platform - Google Cloud Platform Console Help",
+    "official": true
+   }
+  ]
+ },
+ "fix": {
+  "on": "2026-12-26",
+  "truth": {
+   "oauth": [
+    "user"
+   ],
+   "create": [
+    "self"
+   ],
+   "sandbox": [
+    "yes"
+   ],
+   "gate": [
+    "review",
+    "security"
+   ],
+   "wait": [
+    "weeks2",
+    "weeks6"
+   ],
+   "cost": [
+    "free",
+    "security"
+   ]
+  },
+  "speed": "review",
+  "hard": "Depends on scopes",
+  "headline": "Your scopes decide. Days, two weeks, or six weeks and a security check.",
+  "why": "Signing people in takes almost nothing. Sending mail or reading a calendar is “sensitive” and gets reviewed. Reading Gmail or all of Drive is “restricted”, which adds a security assessment every year.",
+  "everyone": {
+   "days": [
+    14,
+    42
+   ],
+   "text": "2 to 6 weeks",
+   "from": "provider"
+  },
+  "limit": {
+   "text": "100 people before they verify you"
+  },
+  "sign": [
+   {
+    "to": "Working for you",
+    "far": "30 to 60 min"
+   },
+   {
+    "to": "Your first 100 people",
+    "far": "Same day, with a warning"
+   },
+   {
+    "to": "Sensitive scopes",
+    "far": "10 business days",
+    "wait": true
+   },
+   {
+    "to": "Restricted scopes",
+    "far": "6 weeks",
+    "wait": true
+   }
+  ],
+  "effort": {
+   "minutes": [
+    240,
+    600
+   ],
+   "parts": [
+    "create and test the app",
+    "consent screen",
+    "scope answers",
+    "video"
+   ]
+  },
+  "shortcuts": [
+   {
+    "text": "Composio already has a Google app you can use today.",
+    "fix": "Let customers connect through it while Google reviews yours, then move them over."
+   },
+   {
+    "text": "Files only? Ask for drive.file.",
+    "fix": "It covers files the user picks in your app, and it isn't sensitive. All of Drive is restricted.",
+    "source": {
+     "url": "https://developers.google.com/workspace/drive/api/guides/api-specific-auth",
+     "official": true
+    }
+   }
+  ],
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Pick the smallest scopes that work",
+    "body": "Do this before anything else, because it decides the wait. Compare each scope with Google's restricted list.",
+    "link": {
+     "label": "Open the restricted list",
+     "url": "https://support.google.com/cloud/answer/13464325"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Make a project and fill in the consent screen",
+    "body": "Name, logo, support email, homepage and privacy policy, on a domain you've verified.",
+    "link": {
+     "label": "Open the console",
+     "url": "https://console.cloud.google.com/auth/overview"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Create the OAuth client",
+    "body": "Web application, with your redirect address. On Composio that's https://backend.composio.dev/api/v3.1/toolkits/auth/callback Put the secret straight into your secret store."
+   },
+   {
+    "who": "agent",
+    "title": "Test with your own account",
+    "body": "Add yourself as a test user first. Test sign-ins run out after seven days, so don't debug that."
+   },
+   {
+    "who": "you",
+    "title": "Publish the app",
+    "body": "People outside your list can connect now. They see an “unverified app” warning, and the count stops at 100 for good."
+   },
+   {
+    "who": "agent",
+    "title": "Write the scope answers and the video script",
+    "body": "One paragraph per scope: which feature uses it, and why a smaller one won't do."
+   },
+   {
+    "who": "you",
+    "title": "Record the video and send it off",
+    "body": "Show the consent screen, then every scope being used. Then press “Prepare for verification”.",
+    "link": {
+     "label": "See what they ask for",
+     "url": "https://support.google.com/cloud/answer/13461325"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Restricted scopes: book the security assessment",
+    "body": "An outside lab does it, once a year. Google's page for its Health API puts the price at $500 to $4,500.",
+    "link": {
+     "label": "See the price",
+     "url": "https://developers.google.com/health/app-verification"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Add it to Composio",
+    "body": "Make a custom auth config with your client ID and secret, then send one customer through it."
+   }
+  ],
+  "needs": [
+   "a public privacy policy",
+   "proof that you own your domain",
+   "a screen recording of the connection working",
+   "a reason for every scope"
+  ],
+  "blockers": [
+   {
+    "text": "Your own test connection dies after a week.",
+    "fix": "Test users' sign-ins expire after seven days. Publishing the app ends that.",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/15549945",
+     "official": true
+    }
+   },
+   {
+    "text": "New people can't connect, and nothing changed.",
+    "fix": "You've used up the 100. The count covers the project's whole life and can't be reset.",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/15549945",
+     "official": true
+    }
+   },
+   {
+    "text": "The review drags on.",
+    "fix": "Google's clock depends on how fast you answer. Watch the project's contact inbox.",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/13463817",
+     "official": true
+    }
+   },
+   {
+    "text": "“Redirect URI mismatch” on the first try.",
+    "fix": "The address in the app and the one you send must match exactly, down to the last slash."
+   }
+  ],
+  "answers": [
+   {
+    "key": "wait",
+    "value": "weeks6",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/13463817",
+     "official": true,
+     "quote": "Restricted scope: 6 weeks",
+     "onPage": true
+    }
+   },
+   {
+    "key": "cost",
+    "value": "security",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developers.google.com/health/app-verification",
+     "official": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "review",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/13463817",
+     "official": true
+    }
+   }
+  ],
+  "corrections": [
+   {
+    "agent": "It found no waiting time.",
+    "now": "Google publishes one in a small table: 2 to 3 business days for the brand, 10 for sensitive scopes, 6 weeks for restricted ones.",
+    "url": "https://support.google.com/cloud/answer/13463817"
+   },
+   {
+    "agent": "It gave one answer for all of Google.",
+    "now": "There isn't one. It turns on which scopes you ask for.",
+    "url": "https://support.google.com/cloud/answer/13464325"
+   }
+  ],
+  "open": [
+   "How close the real wait is. Google says its estimates aren't guaranteed."
+  ],
+  "unknown": [],
+  "email": null
+ }
+}

@@ -1,0 +1,576 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "docusign",
+   "name": "DocuSign",
+   "website": "docusign.com",
+   "brand": "docusign",
+   "known": true,
+   "managed": false,
+   "key": false,
+   "toolkits": 1
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.docusign.com/platform/auth/authcode/",
+     "title": "Authorization Code Grant authentication | Docusign | Documentation",
+     "official": true,
+     "quote": "Confidential Authorization Code Grant is an OAuth 2.0 flow used by server-hosted integrations to…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://ecom.docusign.com/plans-and-pricing/developer",
+     "title": "Docusign Developer API | Plans & Pricing",
+     "official": true,
+     "quote": "…a Docusign integration : Create an app in your developer account and choose configuration…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 0.96,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.docusign.com/platform/build-integration/",
+     "title": "Build a Docusign integration | Docusign | Documentation",
+     "official": true,
+     "quote": "A Docusign developer account (sometimes referred to as a demo account) enables you to…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "partner",
+    "confidence": 0.7,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.docusign.com/platform/go-live/",
+     "title": "Docusign Go-Live | Docusign | Documentation",
+     "official": true,
+     "quote": "To launch a public integration, you must join the Docusign Partner Program.",
+     "onPage": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "wait",
+    "value": "days",
+    "confidence": 0.99,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish/",
+     "title": "Publish an extension app to the Docusign App Center | Docusign | Documentation",
+     "official": true,
+     "quote": "It may take a few days for the Docusign app review team to finish…",
+     "onPage": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "cost",
+    "value": "plan",
+    "confidence": 0.8,
+    "level": "quoted",
+    "source": {
+     "url": "https://www.docusign.com/blog/docusign-plans-and-pricing",
+     "title": "Docusign Plans & Pricing (2026): Every Plan & Cost Explained",
+     "official": true,
+     "quote": "You can build for free with a developer account, and production plans start at…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "admin",
+    "value": "no",
+    "confidence": 0.58,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.docusign.com/platform/auth/consent",
+     "title": "Obtain and revoke consent | Docusign | Documentation",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.96,
+    "level": "read",
+    "source": {
+     "url": "https://developers.docusign.com/platform/auth",
+     "title": "Authenticate | Docusign | Documentation",
+     "official": true
+    }
+   },
+   {
+    "key": "open",
+    "value": "no",
+    "confidence": 0.76,
+    "level": "read",
+    "source": {
+     "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+     "title": "Go-Live | Docusign | Documentation",
+     "official": true
+    }
+   },
+   {
+    "key": "partner",
+    "value": "yes",
+    "confidence": 0.48,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.docusign.com/platform/go-live/",
+     "title": "Docusign Go-Live | Docusign | Documentation",
+     "official": true,
+     "quote": "To launch a public integration, you must join the Docusign Partner Program.",
+     "onPage": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "switch",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.docusign.com/platform/account",
+     "title": "Developer account | Platform 101",
+     "official": true,
+     "quote": "…Docusign integration, you must promote your app's integration key to the production environment through…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.88,
+    "level": "read",
+    "source": {
+     "url": "https://developers.docusign.com/partner/app-review-process",
+     "title": "Application review process | Docusign | Documentation",
+     "official": true
+    }
+   },
+   {
+    "key": "privacy",
+    "value": "unsure",
+    "confidence": 0.24,
+    "level": "unsure"
+   },
+   {
+    "key": "domain",
+    "value": "no",
+    "confidence": 0.46,
+    "level": "unsure"
+   },
+   {
+    "key": "business",
+    "value": "unsure",
+    "confidence": 0.46,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.docusign.com/platform/go-live/",
+     "title": "Docusign Go-Live | Docusign | Documentation",
+     "official": true
+    }
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.7,
+    "level": "read",
+    "source": {
+     "url": "https://developers.docusign.com/platform/build-integration/",
+     "title": "Build a Docusign integration | Docusign | Documentation",
+     "official": true
+    }
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.83,
+    "level": "read"
+   },
+   {
+    "key": "security",
+    "value": "no",
+    "confidence": 0.68,
+    "level": "read",
+    "source": {
+     "url": "https://ecom.docusign.com/plans-and-pricing/developer",
+     "title": "Docusign Developer API | Plans & Pricing",
+     "official": true
+    }
+   },
+   {
+    "key": "scopes",
+    "value": "no",
+    "confidence": 0.49,
+    "level": "unsure",
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 0.83,
+    "level": "read",
+    "source": {
+     "url": "https://developers.docusign.com/platform/auth/consent/obtaining-admin-consent-external",
+     "title": "How to obtain admin consent for external applications | Docusign | Documentation",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "expires",
+    "value": "unsure",
+    "confidence": 0.22,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token/",
+     "title": "How to get an access token with Confidential Authorization Code Grant | Docusign | Documentation",
+     "official": true
+    }
+   },
+   {
+    "key": "rotates",
+    "value": "unsure",
+    "confidence": 0.34,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.docusign.com/platform/auth/confidential-authcode-get-token/",
+     "title": "How to get an access token with Confidential Authorization Code Grant | Docusign | Documentation",
+     "official": true
+    }
+   },
+   {
+    "key": "pkce",
+    "value": "supported",
+    "confidence": 0.6,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.docusign.com/platform/configure-app",
+     "title": "Configure your app | Docusign | Documentation",
+     "official": true,
+     "quote": "…also enable the Optional PKCE code challenge for Confidential Authorization Code Grant by selecting…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "hosts",
+    "value": "yes",
+    "confidence": 0.59,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.docusign.com/platform/auth/reference/scopes/",
+     "title": "Authentication scopes | Docusign | Documentation",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   }
+  ],
+  "waitLine": "It may take a few days for the Docusign app review team to finish reviewing your submission.",
+  "limits": [],
+  "checks": [
+   {
+    "text": "Publishes its OAuth settings, with PKCE",
+    "ok": true,
+    "url": "https://mcp.docusign.com"
+   }
+  ],
+  "settings": [
+   {
+    "host": "mcp.docusign.com",
+    "pkce": true,
+    "refresh": true,
+    "register": false,
+    "authorize": "https://account.docusign.com/oauth/auth"
+   }
+  ],
+  "links": {
+   "create": "https://ecom.docusign.com/plans-and-pricing/developer",
+   "review": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish/"
+  },
+  "sources": [
+   {
+    "url": "https://developers.docusign.com/platform/go-live/",
+    "title": "Docusign Go-Live",
+    "official": true
+   },
+   {
+    "url": "https://ecom.docusign.com/plans-and-pricing/developer",
+    "title": "Docusign Developer API",
+    "official": true
+   },
+   {
+    "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+    "title": "Go-Live",
+    "official": true
+   },
+   {
+    "url": "https://developers.docusign.com/docs/esign-rest-api/go-live.md",
+    "title": "Go-Live",
+    "official": true
+   },
+   {
+    "url": "https://ecom.docusign.com/isv/plans-and-pricing/developer",
+    "title": "Docusign Developer API",
+    "official": true
+   },
+   {
+    "url": "https://www.docusign.com/blog/docusign-plans-and-pricing",
+    "title": "Docusign Plans & Pricing (2026): Every Plan & Cost Explained",
+    "official": true
+   },
+   {
+    "url": "https://developers.docusign.com/partner/app-review-process",
+    "title": "Application review process",
+    "official": true
+   },
+   {
+    "url": "https://developers.docusign.com/extension-apps/build-an-extension-app/publish/",
+    "title": "Publish an extension app to the Docusign App Center",
+    "official": true
+   }
+  ]
+ },
+ "fix": {
+  "on": "2026-12-26",
+  "truth": {
+   "oauth": [
+    "user"
+   ],
+   "create": [
+    "self"
+   ],
+   "sandbox": [
+    "yes"
+   ],
+   "gate": [
+    "partner"
+   ],
+   "wait": [
+    "days"
+   ],
+   "cost": [
+    "plan"
+   ]
+  },
+  "speed": "partner",
+  "hard": "Hard",
+  "headline": "Two days for your own company. Partners only for everyone else's.",
+  "why": "One app that many Docusign customers connect to is a “public integration”, and only partners may launch those. A partner needs a year in business and at least 20 people. Smaller than that, each customer has to bring their own key.",
+  "everyone": {
+   "days": null,
+   "text": "They don't say",
+   "from": "none"
+  },
+  "sign": [
+   {
+    "to": "Working for you",
+    "far": "20 to 40 min"
+   },
+   {
+    "to": "Your own company, live",
+    "far": "Up to 2 days",
+    "wait": true
+   },
+   {
+    "to": "Many customers, one app",
+    "far": "Partners only",
+    "wait": true
+   },
+   {
+    "to": "Each customer brings a key",
+    "far": "Up to 2 days each",
+    "wait": true
+   }
+  ],
+  "effort": {
+   "minutes": [
+    240,
+    960
+   ],
+   "parts": [
+    "create and test the app",
+    "partner application or customer instructions"
+   ]
+  },
+  "steps": [
+   {
+    "who": "agent",
+    "title": "Check that you qualify",
+    "body": "At least a year in business, 20 or more people, and a company website. Find out before you build.",
+    "link": {
+     "label": "Read the requirements",
+     "url": "https://partners.docusign.com/s/join-now"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Make a free developer account and an app",
+    "body": "You get an integration key, which is Docusign's name for a client ID. It works in the demo environment straight away.",
+    "link": {
+     "label": "See how",
+     "url": "https://developers.docusign.com/platform/build-integration"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Connect the demo account",
+    "body": "Authorization code flow, with your redirect address. On Composio that's https://backend.composio.dev/api/v3.1/toolkits/auth/callback"
+   },
+   {
+    "who": "you",
+    "title": "20 people or more: apply to be a partner",
+    "body": "They review the application, then send agreements to sign. No time is given, so start now.",
+    "link": {
+     "label": "Open the application",
+     "url": "https://partners.docusign.com/s/join-now"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Fewer: write instructions for your customers",
+    "body": "Each one makes an integration key in their own account and gives you its key and secret. Docusign calls it Bring Your Own Key.",
+    "link": {
+     "label": "Read Docusign's answer",
+     "url": "https://community.docusign.com/go-live-70/go-live-for-a-public-integration-when-every-customer-uses-their-own-docusign-account-27596"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Take the key live",
+    "body": "You need a paid production account. Most keys pass at once. The rest are looked at within 24 to 48 hours.",
+    "link": {
+     "label": "Open the go-live page",
+     "url": "https://developers.docusign.com/platform/go-live/"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Set the live values again",
+    "body": "Secrets and redirect addresses aren't copied to production. Forget this and every live sign-in fails."
+   },
+   {
+    "who": "agent",
+    "title": "Add it to Composio",
+    "body": "Make a custom auth config with your client ID and secret, then send one customer through it."
+   }
+  ],
+  "needs": [
+   "a paid production account with API access",
+   "for partners: a year in business, 20 people and a company website"
+  ],
+  "blockers": [
+   {
+    "text": "The partner application comes back refused.",
+    "fix": "Small teams report being turned down for having fewer than 20 people. Bring Your Own Key is the way round that Docusign suggests.",
+    "source": {
+     "url": "https://community.docusign.com/developer-tools-175/go-live-path-for-a-public-integration-from-an-isv-with-under-20-employees-27679",
+     "official": true
+    }
+   },
+   {
+    "text": "A guide says to make 20 API calls first.",
+    "fix": "Docusign dropped that rule on 3 October 2025. Plenty of pages still repeat it.",
+    "source": {
+     "url": "https://community.docusign.com/go-live-70/no-more-20-api-calls-introducing-the-streamlined-integration-go-live-experience-in-apps-keys-25623",
+     "official": true
+    }
+   },
+   {
+    "text": "It worked in the demo and fails live.",
+    "fix": "Production has its own secret and its own redirect list, and both start empty.",
+    "source": {
+     "url": "https://developers.docusign.com/platform/go-live/",
+     "official": true
+    }
+   },
+   {
+    "text": "“Redirect URI mismatch” on the first try.",
+    "fix": "The address in the app and the one you send must match exactly, down to the last slash."
+   }
+  ],
+  "answers": [
+   {
+    "key": "gate",
+    "value": "partner",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.docusign.com/platform/go-live/",
+     "official": true,
+     "quote": "To launch a public integration, you must join the Docusign Partner Program.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "days",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developers.docusign.com/platform/go-live/",
+     "official": true
+    }
+   },
+   {
+    "key": "partner",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://partners.docusign.com/s/join-now",
+     "official": true,
+     "quote": "in operation for at least one year and employ 20 or more people",
+     "onPage": true
+    }
+   },
+   {
+    "key": "cost",
+    "value": "plan",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developers.docusign.com/platform/go-live/",
+     "official": true
+    }
+   }
+  ],
+  "corrections": [
+   {
+    "agent": "It found the partner rule, but not who can become a partner.",
+    "now": "A year in business and 20 people. For a small team that's the whole answer.",
+    "url": "https://partners.docusign.com/s/join-now"
+   },
+   {
+    "agent": "It took the review time from a page about App Center extensions.",
+    "now": "The go-live page has the right one: 24 to 48 hours.",
+    "url": "https://developers.docusign.com/platform/go-live/"
+   }
+  ],
+  "open": [
+   "How long a partner application takes.",
+   "Whether Docusign makes exceptions under 20 people. A developer asked in its forum in September and nobody had answered."
+  ],
+  "unknown": [
+   "How long does a partner application take?",
+   "Is there a way in for companies under 20 people?"
+  ],
+  "email": "Subject: Public integration from a small team\n\nHi Docusign team,\n\nWe're building a product where each customer connects their own Docusign account. As we read the go-live page, that makes it a public integration, so we need to join the Partner Program.\n\n1. How long does the application usually take?\n2. We have fewer than 20 people. Is there a way in, or should each customer bring their own integration key?\n\nThanks,"
+ }
+}

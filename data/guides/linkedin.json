@@ -1,0 +1,518 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "linkedin",
+   "name": "LinkedIn",
+   "website": "linkedin.com",
+   "brand": "linkedin",
+   "known": true,
+   "managed": true,
+   "key": false,
+   "toolkits": 2
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+     "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+     "official": true,
+     "quote": "To request an authorization code, you must direct the member's browser to LinkedIn's OAuth…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+     "title": "LinkedIn 2-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+     "official": true,
+     "quote": "Create a new application on the Developer Portal.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "unsure",
+    "confidence": 0.44,
+    "level": "unsure",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools?view=li-lts-2026-04",
+     "title": "API Development Tools - LinkedIn | Microsoft Learn",
+     "official": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "review",
+    "confidence": 0.62,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart",
+     "title": "Quickstart on Development Tier - LinkedIn | Microsoft Learn",
+     "official": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "weeks6",
+    "confidence": 0.71,
+    "level": "unsure",
+    "source": {
+     "url": "https://www.linkedin.com/help/linkedin/answer/a1665329",
+     "title": "Send an app verification request for a LinkedIn Page | LinkedIn Help",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "cost",
+    "value": "free",
+    "confidence": 0.55,
+    "level": "quoted",
+    "source": {
+     "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+     "title": "API Terms of Use",
+     "official": true,
+     "quote": "…does not charge a fee for use of the APIs, but may choose to…",
+     "onPage": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "admin",
+    "value": "no",
+    "confidence": 0.9,
+    "level": "read",
+    "source": {
+     "url": "https://www.linkedin.com/help/linkedin/answer/a548360/associate-an-app-with-a-linkedin-page",
+     "title": "Associate an app with a LinkedIn Page | LinkedIn Help",
+     "official": true
+    }
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.96,
+    "level": "read",
+    "source": {
+     "url": "https://www.linkedin.com/help/linkedin/answer/a1449586",
+     "title": "Developer application review status definitions | LinkedIn Help",
+     "official": true
+    }
+   },
+   {
+    "key": "open",
+    "value": "unsure",
+    "confidence": 0,
+    "level": "unsure",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+     "title": "LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+     "official": true
+    }
+   },
+   {
+    "key": "switch",
+    "value": "no",
+    "confidence": 0.61,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools?view=li-lts-2026-04",
+     "title": "API Development Tools - LinkedIn | Microsoft Learn",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.73,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-08",
+     "title": "Community Management App Review - LinkedIn",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "privacy",
+    "value": "no",
+    "confidence": 0.46,
+    "level": "unsure",
+    "source": {
+     "url": "https://www.linkedin.com/help/linkedin/answer/a1667239",
+     "title": "Create a new app for a LinkedIn Page | LinkedIn Help",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "domain",
+    "value": "no",
+    "confidence": 0.84,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-08",
+     "title": "Community Management App Review - LinkedIn",
+     "official": true
+    }
+   },
+   {
+    "key": "business",
+    "value": "yes",
+    "confidence": 0.41,
+    "level": "unsure",
+    "source": {
+     "url": "https://www.linkedin.com/help/linkedin/answer/a526048",
+     "title": "Accessing LinkedIn APIs | LinkedIn Help",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.74,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-08",
+     "title": "Community Management App Review - LinkedIn",
+     "official": true
+    }
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+     "title": "LinkedIn API Partner Support - LinkedIn | Microsoft Learn",
+     "official": true
+    }
+   },
+   {
+    "key": "security",
+    "value": "no",
+    "confidence": 0.75,
+    "level": "read"
+   },
+   {
+    "key": "scopes",
+    "value": "yes",
+    "confidence": 0.84,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+     "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+     "official": true
+    }
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+     "title": "Getting Access to LinkedIn APIs - LinkedIn | Microsoft Learn",
+     "official": true,
+     "quote": "Most permissions and partner programs require explicit approval from LinkedIn.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "expires",
+    "value": "yes",
+    "confidence": 0.9,
+    "level": "quoted",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/faq",
+     "title": "Verified on LinkedIn - FAQ - LinkedIn | Microsoft Learn",
+     "official": true,
+     "quote": "If the refresh token has also expired (after 1 year), the member must complete…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "rotates",
+    "value": "no",
+    "confidence": 0.51,
+    "level": "quoted",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
+     "title": "Refresh Tokens with OAuth 2.0 - LinkedIn | Microsoft Learn",
+     "official": true,
+     "quote": "When you use a refresh token to generate a new access token, the lifespan…",
+     "onPage": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "pkce",
+    "value": "supported",
+    "confidence": 0.6,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow-native",
+     "title": "Authenticating with OAuth 2.0 for Native Clients - LinkedIn | Microsoft Learn",
+     "official": true
+    }
+   },
+   {
+    "key": "hosts",
+    "value": "no",
+    "confidence": 0.83,
+    "level": "read"
+   }
+  ],
+  "limits": [],
+  "checks": [],
+  "settings": [],
+  "links": {
+   "portal": "https://linkedin.com/developers/",
+   "create": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+   "review": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart"
+  },
+  "sources": [
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/faq",
+    "title": "Verified on LinkedIn - FAQ - LinkedIn",
+    "official": true
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart",
+    "title": "Quickstart on Development Tier - LinkedIn",
+    "official": true
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-08",
+    "title": "Community Management App Review - LinkedIn",
+    "official": true
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+    "title": "LinkedIn API Partner Support - LinkedIn",
+    "official": true
+   },
+   {
+    "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+    "title": "API Terms of Use",
+    "official": true
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/lead-sync/marketing-leads-integration-requirements?view=li-lms-2026-11",
+    "title": "Integration Requirements for Lead Sync Generation - LinkedIn",
+    "official": true
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-06",
+    "title": "Community Management App Review - LinkedIn",
+    "official": true
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+    "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn",
+    "official": true
+   }
+  ]
+ },
+ "fix": {
+  "on": "2026-12-26",
+  "truth": {
+   "oauth": [
+    "user"
+   ],
+   "create": [
+    "self"
+   ],
+   "sandbox": [
+    "yes",
+    "no"
+   ],
+   "gate": [
+    "review",
+    "partner"
+   ],
+   "wait": [
+    "unpublished"
+   ],
+   "cost": [
+    "free",
+    "unpublished"
+   ]
+  },
+  "speed": "review",
+  "hard": "Medium",
+  "headline": "Sign-in and posting work today. Everything else needs LinkedIn's yes.",
+  "why": "Names, email addresses and posting for a member are open to every developer. Company pages, ads, recruiting and sales data each have their own application.",
+  "everyone": {
+   "days": null,
+   "text": "They don't say",
+   "from": "none"
+  },
+  "sign": [
+   {
+    "to": "Sign-in, and posting for a member",
+    "far": "Same day"
+   },
+   {
+    "to": "Company pages",
+    "far": "Review, no time given",
+    "wait": true
+   },
+   {
+    "to": "Sales and recruiting data",
+    "far": "Partners only",
+    "wait": true
+   }
+  ],
+  "effort": {
+   "minutes": [
+    120,
+    300
+   ],
+   "parts": [
+    "create and test the app",
+    "access request",
+    "video for the higher tier"
+   ]
+  },
+  "steps": [
+   {
+    "who": "you",
+    "title": "Have a LinkedIn Page for your company",
+    "body": "The form won't take the app without one, and you can't change the Page later."
+   },
+   {
+    "who": "you",
+    "title": "Create the app",
+    "body": "Name, Page, logo and privacy policy, then accept the API terms. A Page admin has to verify the app after that.",
+    "link": {
+     "label": "Open the form",
+     "url": "https://www.linkedin.com/developers/apps/new"
+    }
+   },
+   {
+    "who": "you",
+    "title": "Add the open products",
+    "body": "On the Products tab, add the two that need no review: sign-in, and sharing on a member's behalf."
+   },
+   {
+    "who": "agent",
+    "title": "Connect your own account",
+    "body": "Read your name and email, then post once and delete it. On Composio the redirect address is https://backend.composio.dev/api/v3.1/toolkits/auth/callback"
+   },
+   {
+    "who": "agent",
+    "title": "Write the access request",
+    "body": "What you build, which data you keep and for how long. A refused app can't apply again, so get it right."
+   },
+   {
+    "who": "you",
+    "title": "Apply for the product you need",
+    "body": "Company pages need an app of their own. LinkedIn won't add that product to an app that already has others.",
+    "link": {
+     "label": "See what they ask for",
+     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review"
+    }
+   },
+   {
+    "who": "agent",
+    "title": "Keep moving while you wait",
+    "body": "Let customers connect through Composio's own LinkedIn app now, and move them when yours is approved."
+   },
+   {
+    "who": "agent",
+    "title": "Add it to Composio",
+    "body": "Make a custom auth config with your client ID and secret, then send one customer through it."
+   }
+  ],
+  "needs": [
+   "a LinkedIn Page for your company",
+   "a public privacy policy",
+   "a registered company with its own domain",
+   "a screen recording, for the higher tier"
+  ],
+  "blockers": [
+   {
+    "text": "The product you want is greyed out.",
+    "fix": "Community Management has to be the only product on its app. Make a second app for it.",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
+     "official": true
+    }
+   },
+   {
+    "text": "The application was refused.",
+    "fix": "That app can't try again. Read the requirements, make a new app and send a new form.",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review",
+     "official": true
+    }
+   },
+   {
+    "text": "You need compliance data.",
+    "fix": "LinkedIn has closed that one. It isn't taking requests.",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+     "official": true
+    }
+   },
+   {
+    "text": "“Redirect URI mismatch” on the first try.",
+    "fix": "The address in the app and the one you send must match exactly, down to the last slash."
+   }
+  ],
+  "answers": [
+   {
+    "key": "gate",
+    "value": "review",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+     "official": true,
+     "quote": "Most permissions and partner programs require explicit approval from LinkedIn.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "unpublished",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
+     "official": true
+    }
+   }
+  ],
+  "tried": [
+   "Opened the “Create an app” form in a signed-in account. It insists on a LinkedIn Page and warns that the choice “can't be undone once the app is saved”. Nothing was submitted."
+  ],
+  "corrections": [
+   {
+    "agent": "It said customers wait until LinkedIn approves the app.",
+    "now": "Not for sign-in and posting. Those are open to every developer.",
+    "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access"
+   }
+  ],
+  "open": [
+   "How long approval takes. LinkedIn gives one number, up to 30 business days, and only for a bigger ads tier."
+  ],
+  "unknown": [
+   "How long does Community Management access usually take?"
+  ],
+  "email": "Subject: Community Management API access, how long should we plan for?\n\nHi LinkedIn team,\n\nWe're building a product that manages company Pages for our customers, and we're about to apply for the Community Management API.\n\nHow long does the review usually take, for the development tier and then for the standard tier?\n\nThanks,"
+ }
+}

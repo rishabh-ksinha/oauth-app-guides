@@ -8,10 +8,11 @@
 //   6  let a second judge read every line before we quote it
 //   7  open the pages, try the public addresses, write the guide
 import { compose, type Found } from "./compose.ts";
-import { identify, isOfficial, type App } from "./identify.ts";
+import { identify, type App } from "./identify.ts";
 import { Busy } from "./mcp.ts";
+import { isOfficial } from "./official.ts";
 import { byKey, MAIN, QUESTIONS, type Question } from "./questions.ts";
-import { shortQuote, toLines, type Line } from "./text.ts";
+import { days, shortQuote, toLines, type Line } from "./text.ts";
 import type { Answer, Guide, LogLine, Look, Source } from "./types.ts";
 import { soft, Web, type Ask, type Page, type Reply } from "./web.ts";
 
@@ -181,6 +182,10 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const numbers = uniq(limits.map((l) => l.number));
   if (numbers.length > 1) yield say("doubt", `${n}'s own pages disagree on the limit: ${numbers.join(" or ")}`);
   for (const c of tried.checks) yield say("check", c.text, c.url);
+
+  // The provider's own number beats the range the model picked.
+  const told = proof.wait ? days(line.wait.full) : null;
+  if (told) settled.wait = { ...settled.wait, value: told[1] <= 7 ? "days" : told[1] <= 14 ? "weeks2" : told[1] <= 42 ? "weeks6" : "longer" };
 
   const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (/postman|sdk|blog|changelog|news/i.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p;
   const answers: Answer[] = QUESTIONS.map((q) => {
