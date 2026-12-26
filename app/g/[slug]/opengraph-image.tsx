@@ -1,8 +1,8 @@
-import { guideImage, size as signSize } from "../../../components/signImage.tsx";
+import { guideImage, size as chartSize } from "../../../components/chartImage.tsx";
 import { library } from "../../../lib/library.ts";
 
-export const alt = "A road sign: how long until this app's customers can connect";
-export const size = signSize;
+export const alt = "A chart: how long until this app's customers can connect";
+export const size = chartSize;
 export const contentType = "image/png";
 export const generateStaticParams = () => library.map((g) => ({ slug: g.slug }));
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {

@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { GuideView } from "./GuideView.tsx";
 import { Search } from "./Search.tsx";
-import { Sign } from "./Sign.tsx";
 import { pack } from "../lib/pack.ts";
 import type { Guide, LogLine } from "../lib/types.ts";
 
@@ -41,15 +40,18 @@ export function Live({ app, names, serverFirst }: { app: string; names: string[]
   }, [app, serverFirst]);
 
   const steps = (
-    <ol className="log" aria-live="polite">
-      {log.map((l, i) => (
-        <li key={i} className={l.kind}>
-          <time>{l.at.toFixed(1)}s</time>
-          <span>{l.text} {l.url && <a href={l.url} target="_blank" rel="noreferrer noopener">{new URL(l.url).hostname.replace(/^www\./, "")}</a>}</span>
-        </li>
-      ))}
-      {!guide && !error && <li className="busy"><time /><span>Working</span></li>}
-    </ol>
+    <div className="log">
+      <header><span>Agent</span><span>{log.length} steps, {(log.at(-1)?.at ?? 0).toFixed(1)}s</span></header>
+      <ol aria-live="polite">
+        {log.map((l, i) => (
+          <li key={i} className={l.kind}>
+            <time>{l.at.toFixed(1)}s</time>
+            <span>{l.text} {l.url && <a href={l.url} target="_blank" rel="noreferrer noopener">{new URL(l.url).hostname.replace(/^www\./, "")}</a>}</span>
+          </li>
+        ))}
+        {!guide && !error && <li className="busy"><time /><span>Reading</span></li>}
+      </ol>
+    </div>
   );
 
   if (guide) {
@@ -57,17 +59,16 @@ export function Live({ app, names, serverFirst }: { app: string; names: string[]
       <>
         <GuideView guide={guide} link={link} />
         <section className="after">
-          <details>
-            <summary>What the agent did, {log.length} steps in {log.at(-1)?.at.toFixed(0)} seconds</summary>
-            {steps}
-          </details>
+          <h2>What the agent did</h2>
+          {steps}
         </section>
       </>
     );
   }
   return (
-    <div className="live">
-      <Sign name={<h1>{app}</h1>} line={error ? "No guide for this one yet." : "The agent is reading. Give it ten to twenty seconds."} rows={error ? [] : [{ to: "Working for you", far: "Looking" }, { to: "Any customer can connect", far: "Looking" }]} />
+    <section>
+      <h1>{app}</h1>
+      <p className="lede">{error ? "No guide for this one yet." : "The agent is reading the docs. Give it ten to twenty seconds."}</p>
       {steps}
       {error && (
         <div className="failed" role="alert">
@@ -75,6 +76,6 @@ export function Live({ app, names, serverFirst }: { app: string; names: string[]
           <Search names={names} value={app} />
         </div>
       )}
-    </div>
+    </section>
   );
 }

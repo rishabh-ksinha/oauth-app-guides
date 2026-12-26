@@ -1,8 +1,6 @@
 # OAuth app guides
 
-A customer asks your agent to work with Xero, or Gusto, or Docusign. How long until any customer can connect?
-
-Look up an app and you get a guide: how long until it works for you, how long until it works for everyone, which steps need you, which ones your coding agent can do, and what to do when you're stuck. If the app isn't there, an agent reads its docs and writes the guide while you watch.
+Look up an app and see how long until it works for you, how long until any customer can connect, which steps need you, and which ones your coding agent can do. If the app isn't there, an agent reads its docs and writes the guide while you watch.
 
 **Site:** https://oauth-app-guides-roan.vercel.app
 
@@ -49,7 +47,7 @@ Eight guides, against the providers' own pages, on 26 December 2026. On its own 
 ## Limits
 
 - No OAuth app was registered and no review was sent. The create-app forms on GitHub and LinkedIn were opened to see what they ask for, and that's where it stopped. Waiting times are what providers claim.
-- Your own hours are my estimate.
+- Your own time is my estimate.
 - Some docs only load in a browser, so the server can't confirm those lines. The guide says which ones it did.
 - When a provider's pages disagree, two runs can come out differently.
 - Six guides in the library are the agent's own drafts, and say so.
@@ -59,4 +57,4 @@ Eight guides, against the providers' own pages, on 26 December 2026. On its own 
 
 Let people report how long their review really took. Nobody publishes that number, and it's worth more than anything in the docs.
 
-Built with Next.js.
+Built with Next.js. The look follows [Composio's public brand book](https://brand.composio.dev/guidelines), but this isn't an official Composio page.
