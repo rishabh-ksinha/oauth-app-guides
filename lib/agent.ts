@@ -168,7 +168,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     ...Object.fromEntries(waits.map((l, i) => [`also_${i}`, { ask: holds("wait", l) }])),
     ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holds(k, l) }])),
     ...Object.fromEntries(Object.entries(about).map(([k, p]) => [`page_${k}`, { ask: showsIt(n, byKey[k], settled[k].value, titleOf(p), p.url, linesOn(book, p.url, byKey[k])) }])),
-    ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.full}”` }])),
+    ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line from ${n} says how many customers, users, installs or connections an app can have before ${n} approves, verifies or lists it. Line: “${l.full}”` }])),
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
   };
   const { replies: verdict } = Object.keys(checks).length ? await soft(web.ask({ provider: n }, checks), NOTHING) : NOTHING;
@@ -190,10 +190,10 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     line.gate = line.partner;
     if (!good.includes("gate")) good.push("gate");
   }
-  const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
+  const trust = limitLines.map((l, i) => ({ l, yes: verdict[`limit_${i}`]?.yes ?? 0 })).sort((a, b) => b.yes - a.yes), cap = trust[0];
+  const limits = trust.filter(({ l, yes }) => (yes >= 0.7 && yes >= cap.yes - 0.06) || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ l }) => ({ number: l.number, url: l.url })); // in a table of plans, the first number is the smallest plan
   // "Up to 25 accounts until it's listed" beats whatever the model picked. It's written down, and it's what a developer hits first.
-  const cap = limitLines.map((l, i) => ({ l, yes: verdict[`limit_${i}`]?.yes ?? 0 })).sort((a, b) => b.yes - a.yes)[0];
-  if (cap && ((["none", "admin"].includes(settled.gate.value) && cap.yes >= 0.8) || (settled.gate.value === "review" && cap.yes >= 0.85))) {
+  if (cap?.yes >= 0.9 && ["none", "admin", "review"].includes(settled.gate.value)) {
     settled.gate = { value: "cap", sure: cap.yes * 0.9, torn: true };
     line.gate = cap.l;
     if (!good.includes("gate")) good.push("gate");
@@ -311,7 +311,7 @@ const TABLE_ROW = new RegExp(`^(?:\\w+ ){0,3}(?:${WHO})\\b[^:]{0,30}: *(\\d[\\d,
 
 /** Lines that might say how many customers fit before approval. Pages go stale, so we keep every number and who said it. */
 function limitCandidates(book: { url: string; lines: Line[] }[]) {
-  const seen = book.flatMap((p) => p.lines.map((l) => ({ ...l, url: p.url }))).filter(({ text: l }) => TABLE_ROW.test(l) || (/maximum|limit|up to|cap(ped)?\b|only|first|more than|at most|fewer than|less than|before/i.test(l) && new RegExp(`\\b(${WHO})\\b`, "i").test(l) && !/per (second|minute|hour|day)|requests?\b|calls?\b|rate limit/i.test(l)));
+  const seen = [...new Map(book.flatMap((p) => p.lines.map((l) => [l.text, { ...l, url: p.url }] as const))).values()].filter(({ text: l }) => TABLE_ROW.test(l) || (/maximum|limit|up to|cap(ped)?\b|only|first|more than|at most|fewer than|less than|before/i.test(l) && new RegExp(`\\b(${WHO})\\b`, "i").test(l) && !/per (second|minute|hour|day)|requests?\b|calls?\b|rate limit/i.test(l)));
   return seen.flatMap((s) => {
     const number = (s.text.match(TABLE_ROW) ?? s.text.match(BEFORE_NUMBER) ?? s.text.match(AFTER_NUMBER))?.[1].replace(/,/g, "");
     return number && +number > 1 && +number <= 100_000 ? [{ ...s, number }] : [];

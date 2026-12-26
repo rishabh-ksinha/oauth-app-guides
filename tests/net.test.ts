@@ -32,4 +32,7 @@ test("docs for an old API version don't count", () => {
   assert.ok(isOld("https://docs.gusto.com/app-integrations/v2024-04-01/docs/security-review", today));
   assert.ok(!isOld("https://docs.gusto.com/app-integrations/v2026-06-15/docs/security-review", today));
   assert.ok(!isOld("https://docs.gusto.com/app-integrations/docs/security-review", today));
+  assert.ok(isOld("https://developer.spotify.com/blog/2021-05-27-improving-the-developer-experience", today));
+  assert.ok(isOld("https://example.com/blog/2024/03/12/new-limits", today));
+  assert.ok(!isOld("https://developer.spotify.com/blog/2026-07-23-web-api-quota-updates", today));
 });
