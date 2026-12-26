@@ -27,6 +27,7 @@ export class FakeWeb extends Web {
         return [k, { pick: hit?.[0] ?? "none", sure: hit ? 0.9 : 0, yes: 0 }];
       }
       if (kind === "true") return [k, { pick: "yes", sure: 1, yes: this.distrust.includes(key) ? 0.1 : 0.95 }];
+      if (kind === "also") return [k, { pick: "no", sure: 1, yes: /up to 2 weeks/.test(a.ask) && this.lines.spare ? 0.9 : 0.05 }];
       if (kind === "limit") return [k, { pick: "yes", sure: 1, yes: /limited to/.test(a.ask) && !this.distrust.includes("limit") ? 0.95 : 0.1 }];
       if (k === "door") return [k, { pick: "line1", sure: 0.9, yes: 0 }];
       const v = this.answers[k] ?? (QUESTIONS.find((q) => q.key === k)?.options ? undefined : "no");

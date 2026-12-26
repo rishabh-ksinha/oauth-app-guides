@@ -36,6 +36,12 @@ test("a line the second judge doesn't believe is thrown out", async () => {
   assert.ok(log.some((l) => /threw out 1/.test(l)));
 });
 
+test("if the chosen line about waiting is wrong, the next one gets its turn", async () => {
+  const { guide: g } = await run(new FakeWeb(CAPPED, { ...LINES, wait: "", spare: "yes" }));
+  assert.equal(g!.everyone.text, "up to 2 weeks");
+  assert.equal(g!.everyone.from, "provider");
+});
+
 test("a line that isn't on the page any more is thrown out", async () => {
   const { guide: g } = await run(new FakeWeb(CAPPED, LINES), false);
   assert.ok(g!.answers.every((a) => !a.source?.quote));

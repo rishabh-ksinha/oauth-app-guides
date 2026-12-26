@@ -155,13 +155,19 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const doors = appLinks(official(), app);
   const wayRound = reviewed && settled.open.value === "yes";
   const limitLines = settled.gate.value === "cap" || wayRound ? limitCandidates(book) : [];
+  const waits = noApp ? [] : linesFor(byKey.wait, 12); // the waiting time matters most, so every line with a time in it gets read
   const checks: Record<string, Ask> = {
+    ...Object.fromEntries(waits.map((l, i) => [`also_${i}`, { ask: holdsUp(n, byKey.wait, "", l.full) }])),
     ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holdsUp(n, byKey[k], settled[k].value, l.full) }])),
     ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.full}”` }])),
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
   };
   const { replies: verdict } = Object.keys(checks).length ? await soft(web.ask({ provider: n }, checks), NOTHING) : NOTHING;
   const good = Object.keys(line).filter((k) => (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
+  if (!good.includes("wait")) {
+    const [next] = waits.map((l, i) => ({ l, yes: verdict[`also_${i}`]?.yes ?? 0 })).filter((x) => x.yes >= 0.6 && days(x.l.full)).sort((a, b) => b.yes - a.yes);
+    if (next) { line.wait = next.l; good.push("wait"); }
+  }
   if (good.includes("partner") && settled.partner.value === "yes" && settled.partner.sure >= 0.7 && ["review", "security"].includes(settled.gate.value)) {
     settled.gate = { value: "partner", sure: settled.partner.sure * 0.85, torn: true };
     line.gate = line.partner;
