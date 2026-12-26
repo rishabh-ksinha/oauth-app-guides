@@ -233,7 +233,7 @@
     "confidence": 1,
     "level": "tested",
     "source": {
-     "url": "https://login.salesforce.com/.well-known/oauth-authorization-server",
+     "url": "https://login.salesforce.com/.well-known/openid-configuration",
      "official": true
     }
    },
@@ -260,7 +260,7 @@
    {
     "text": "The OAuth settings are published, with PKCE",
     "ok": true,
-    "url": "https://login.salesforce.com"
+    "url": "https://login.salesforce.com/.well-known/openid-configuration"
    }
   ],
   "settings": [
@@ -269,14 +269,16 @@
     "pkce": true,
     "refresh": true,
     "register": true,
-    "authorize": "https://login.salesforce.com/services/oauth2/authorize"
+    "authorize": "https://login.salesforce.com/services/oauth2/authorize",
+    "at": "https://login.salesforce.com/.well-known/openid-configuration"
    },
    {
     "host": "api.salesforce.com",
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://login.salesforce.com/services/oauth2/authorize"
+    "authorize": "https://login.salesforce.com/services/oauth2/authorize",
+    "at": "https://api.salesforce.com/.well-known/oauth-authorization-server"
    }
   ],
   "links": {

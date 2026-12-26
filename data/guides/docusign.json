@@ -291,12 +291,12 @@
    {
     "text": "The OAuth settings are published",
     "ok": true,
-    "url": "https://account-d.docusign.com"
+    "url": "https://account-d.docusign.com/.well-known/openid-configuration"
    },
    {
     "text": "The OAuth settings are published, with PKCE",
     "ok": true,
-    "url": "https://mcp.docusign.com"
+    "url": "https://mcp.docusign.com/.well-known/oauth-authorization-server"
    }
   ],
   "settings": [
@@ -305,14 +305,16 @@
     "pkce": false,
     "refresh": false,
     "register": false,
-    "authorize": "https://account-d.docusign.com/oauth/auth"
+    "authorize": "https://account-d.docusign.com/oauth/auth",
+    "at": "https://account-d.docusign.com/.well-known/openid-configuration"
    },
    {
     "host": "mcp.docusign.com",
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://account.docusign.com/oauth/auth"
+    "authorize": "https://account.docusign.com/oauth/auth",
+    "at": "https://mcp.docusign.com/.well-known/oauth-authorization-server"
    }
   ],
   "links": {
@@ -542,7 +544,8 @@
     "source": {
      "url": "https://developers.docusign.com/platform/go-live/",
      "official": true
-    }
+    },
+    "text": "24 to 48 hours, if a key needs a look"
    },
    {
     "key": "partner",

@@ -297,7 +297,7 @@
    {
     "text": "The OAuth settings are published, with PKCE",
     "ok": true,
-    "url": "https://auth.procore.com"
+    "url": "https://auth.procore.com/.well-known/oauth-authorization-server"
    }
   ],
   "settings": [
@@ -306,7 +306,8 @@
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://auth.procore.com/authorize"
+    "authorize": "https://auth.procore.com/authorize",
+    "at": "https://auth.procore.com/.well-known/oauth-authorization-server"
    }
   ],
   "links": {
@@ -328,11 +329,6 @@
    {
     "url": "https://developers.procore.com/documentation/oauth-introduction",
     "title": "Procore Developers",
-    "official": true
-   },
-   {
-    "url": "https://procore.github.io/documentation/oauth-keys",
-    "title": "OAuth Credentials Management",
     "official": true
    },
    {
@@ -513,13 +509,35 @@
     "source": {
      "url": "https://developers.procore.com/documentation/content/verification-and-production-access",
      "official": true,
-     "quote": "Until approval, the app can't be installed in a customer's production environment.",
+     "quote": "completed technical feasibility and a signed Partnership Agreement",
      "onPage": true
     }
    },
    {
     "key": "business",
     "value": "yes",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/verification-and-production-access",
+     "official": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.procore.com/documentation/content/building-apps-create-new",
+     "official": true,
+     "quote": "Go to the My Apps page and select Create a New App.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "unpublished",
     "confidence": 1,
     "level": "read",
     "source": {

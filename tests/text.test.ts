@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { days, sayDays, shortQuote, titleOf, toLines } from "../lib/text.ts";
+import { days, own, sayDays, shortQuote, titleOf, toLines } from "../lib/text.ts";
 
 const wait = (line: string) => { const d = days(line); return d && sayDays(d); };
 
@@ -35,6 +35,7 @@ test("a page with no title is named after its address", () => {
   assert.equal(titleOf({ url: "https://docs.attio.com/rest-api/how-to/rate-limiting", title: "N/A" }), "Rate limiting");
   assert.equal(titleOf({ url: "https://docs.attio.com/oauth", title: "Token - Attio Docs" }), "Token");
   assert.equal(titleOf({ url: "https://www.attio.com/" }), "attio.com");
+  assert.equal(shortQuote("Before your application can use OAuth for user login, you"), "Before your application can use OAuth for user login, you…");
   assert.equal(titleOf({ url: "https://github.com/livechat/lc-sdk-go/blob/master/examples/echo/README.md", title: "examples/echo/README.md" }), "livechat/lc-sdk-go on GitHub");
 });
 
@@ -42,4 +43,9 @@ test("a page's summary box isn't its text", () => {
   const lines = toLines("Summary: App review explained. A 72-hour SLA and a checklist.\n\nThe response time is within 5 business days.").map((l) => l.text);
   assert.ok(!lines.some((l) => /72-hour/.test(l)));
   assert.ok(lines.includes("The response time is within 5 business days."));
+});
+
+test("whose page it is", () => {
+  assert.equal(own("Xero"), "Xero's");
+  assert.equal(own("QuickBooks"), "QuickBooks'");
 });

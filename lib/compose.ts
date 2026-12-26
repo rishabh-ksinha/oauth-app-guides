@@ -1,7 +1,7 @@
 // Answers in, guide out. Every sentence in a guide is written here, by hand. The agent only decides which ones are true.
 import { byKey, QUESTIONS } from "./questions.ts";
 import type { App } from "./identify.ts";
-import { days, sayDays } from "./text.ts";
+import { days, own, sayDays } from "./text.ts";
 import type { Answer, Check, Guide, Note, Settings, Source, Speed, Step } from "./types.ts";
 
 export const CALLBACK = "https://backend.composio.dev/api/v3.1/toolkits/auth/callback";
@@ -23,21 +23,22 @@ export type Found = {
 
 const label = (s: Source) => (s.title || s.url).toLowerCase();
 
-/** One short quote per page is plenty. The other answers keep their link. */
+/** One short quote per page is plenty, and the answer that matters most gets it. The others keep their link. */
 export function oneQuoteEach(answers: Answer[]): Answer[] {
-  const used = new Set<string>();
-  const main = new Set(QUESTIONS.filter((q) => q.main).map((q) => q.key));
-  for (const a of [...answers].sort((x, y) => Number(main.has(y.key)) - Number(main.has(x.key)))) {
+  const used = new Set<string>(), order = ["gate", "wait", "cost", "create", "sandbox", "oauth"];
+  const rank = (a: Answer) => (order.indexOf(a.key) + 1 || order.length + 1);
+  for (const a of [...answers].sort((x, y) => rank(x) - rank(y))) {
     if (!a.source?.quote) continue;
-    const quote = used.has(a.source.url) ? undefined : a.source.quote.replace(/ +([.,;:!?)])/g, "$1");
-    used.add(a.source.url);
-    a.source = { ...a.source, quote };
+    const { quote, ...page } = a.source, free = !used.has(page.url);
+    used.add(page.url);
+    a.source = free ? { ...page, quote: quote.replace(/ +([.,;:!?)])/g, "$1") } : { url: page.url, title: page.title, official: page.official };
+    if (!free && a.level === "quoted") a.level = "read"; // no words to show, so don't claim any
   }
   return answers;
 }
 
 export function compose({ made, app, answers: found, waitLine, limits = [], skips, checks, settings, links, sources }: Found): Guide {
-  const answers = oneQuoteEach(found.map((a) => ({ ...a })));
+  const answers = oneQuoteEach(found.map((a) => ({ ...a, ...(a.value === "unpublished" && !a.source?.quote ? { source: undefined } : {}) }))); // no page can show that nobody wrote it down
   const n = app.name;
   const get = (k: string) => answers.find((a) => a.key === k);
   const is = (k: string, ...v: string[]) => { const a = get(k); return Boolean(a && a.level !== "unsure" && v.includes(a.value)); };
@@ -45,7 +46,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
   const src = (k: string) => get(k)?.source;
 
   // "Partner" can also mean a free account anyone can open, so we want to see it in writing before we say "talk to them first".
-  const talk = is("create", "request", "partner") && (get("create")!.level === "quoted" || is("sandbox", "no"));
+  const talk = is("create", "request", "partner") && (found.some((a) => a.key === "create" && a.level === "quoted") || is("sandbox", "no"));
   const speed: Speed =
     is("oauth", "key", "server", "none") ? "no-app"
     : talk ? "talk"
@@ -66,6 +67,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
   const guess = get("wait")!.level !== "unsure" ? BUCKET[get("wait")!.value] : undefined;
   const reviewTime = told ? sayDays(told) : guess ? sayDays(guess) : undefined;
   const door = speed === "partner" || speed === "talk";
+  if (told) get("wait")!.text = sayDays(told).replace(/^./, (c) => c.toUpperCase());
   const everyone: Guide["everyone"] =
     speed === "today" ? { days: [0, 0], text: "Same day", from: "agent" }
     : speed === "admin" ? { days: [0, 0], text: "Same day, once each admin approves", from: "agent" }
@@ -75,12 +77,12 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
     : { days: null, text: get("wait")!.level === "unsure" ? "No date found" : "They don't say", from: "none" };
 
   const HEAD: Record<Speed, [string, string]> = {
-    today: ["Open to everyone the day you create it.", skips ? `${n} only reviews apps that go in its marketplace. Keep yours private, share the link, and any customer can connect.` : `You don't need ${n}'s approval for this. Create the app, test it, and any customer can connect.`],
+    today: ["Open to everyone the day you create it.", skips ? `${n} only reviews apps that go in its marketplace. Keep yours private, share the link, and any customer can connect.` : `You don't need ${own(n)} approval for this. Create the app, test it, and any customer can connect.`],
     admin: ["No review, but each customer's admin has to say yes.", `Your app works as soon as you create it. The wait moves to your customers, because an admin at each company approves it first.`],
     capped: [`Live today for ${few ? `up to ${few}` : "a few"} customers. The rest wait for approval.`, `${n} starts a new app with a limit${few ? ` of ${few}` : ""}. To go past it you need their approval${is("cost", "api", "plan") ? " or a higher plan" : ""}.`],
     review: [`Build today. Customers wait until ${n} approves the app.`, `You can create the app and test it yourself. Nobody outside your company can connect until ${n} has looked at it.`],
     security: ["Build today. Customers wait for a review and a security check.", `You can create the app and test it yourself. ${n} wants a security assessment before it lets everyone in, and you usually pay for that.`],
-    partner: ["Build today. Customers wait for a partner agreement.", `You can create the app and test it yourself. Selling it to other companies means joining ${n}'s partner programme first.`],
+    partner: ["Build today. Customers wait for a partner agreement.", `You can create the app and test it yourself. Selling it to other companies means joining ${own(n)} partner programme first.`],
     talk: [`You can't start alone. ${n} has to let you in first.`, is("create", "partner") ? `Client IDs come with a partner agreement, so the first job is a conversation.` : `Client IDs are handed out on request, so the first job is an email.`],
     "no-app": ["No OAuth app to create.", is("oauth", "server") ? `Each customer makes a client ID and secret inside their own ${n} account and gives them to you.` : is("oauth", "none") ? `${n} has no public API that we could find.` : `${n} works with API keys, so customers paste a key instead of signing in.`],
     unclear: ["We couldn't pin this one down.", `The pages we found disagree, or don't say what happens before customers can connect. The email below asks ${n} directly.`],
@@ -100,7 +102,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
 
   const steps: Step[] = [];
   const add = (who: Step["who"], title: string, body: string, link?: Step["link"]) => steps.push({ who, title, body, ...(link ? { link } : {}) });
-  const portal = links.portal ? { label: `Open ${n}'s developer page`, url: links.portal } : links.create ? { label: "Open their instructions", url: links.create } : undefined;
+  const portal = links.portal ? { label: `Open ${own(n)} developer page`, url: links.portal } : links.create ? { label: "Open their instructions", url: links.create } : undefined;
 
   if (speed === "no-app") {
     if (is("oauth", "server")) {
@@ -118,7 +120,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
       add("agent", `Write to ${n}`, "Say what you're building, which data you need and how many customers are waiting. The email below is a start.");
       add("you", is("create", "partner") ? "Apply to the partner programme" : "Ask for access", "This is the step that takes the time, so do it first.", links.create ? { label: "Open their page", url: links.create } : undefined);
     } else {
-      add("you", is("create", "paid") ? `Sign in to a paid ${n} account` : `Sign in to ${n}'s developer page`, is("create", "paid") ? "The developer page only appears on a paid plan. Ask for a free developer account before you buy one." : "Use a company account you won't lose, because the app will belong to it.", portal);
+      add("you", is("create", "paid") ? `Sign in to a paid ${n} account` : `Sign in to ${own(n)} developer page`, is("create", "paid") ? "The developer page only appears on a paid plan. Ask for a free developer account before you buy one." : "Use a company account you won't lose, because the app will belong to it.", portal);
     }
     add("agent", "Get the form ready", `App name, logo, website, support email and the redirect address. On Composio the redirect address is ${CALLBACK}`);
     add("you", "Create the app and copy the client ID and secret", `${skips ? "If it asks which kind, pick private or unlisted. The public kind waits for their review. " : ""}${yes("scopes") ? "Pick your scopes on this page too, because the app can only ask for the ones set here. " : ""}Put the secret straight into your secret store. Don't paste it into a chat with an agent.`);
@@ -151,7 +153,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
   const shortcuts: Note[] = [];
   if (app.managed && speed !== "no-app") shortcuts.push({ text: `Composio already has its own ${n} app.`, fix: "You can use it today. Make your own when you want your name on the consent screen, other scopes or your own rate limits." });
   const mcp = settings.find((s) => s.register && s.host.startsWith("mcp."));
-  if (mcp || app.self) shortcuts.push({ text: `${n}'s MCP server needs no OAuth app.`, fix: "The client registers itself when a user connects. Good enough if its tools cover what you need." });
+  if (mcp || app.self) shortcuts.push({ text: `${own(n)} MCP server needs no OAuth app.`, fix: "The client registers itself when a user connects. Good enough if its tools cover what you need." });
   if (app.key && speed !== "no-app") shortcuts.push({ text: "An API key works too.", fix: "Fine for your own account or one pilot customer. Not for many." });
 
   const unknown = answers.filter((a) => byKey[a.key]?.email && (a.level === "unsure" || a.value === "unpublished" || (a.key === "wait" && reviewed && !everyone.days))).filter((a) => reviewed || !["wait", "cost"].includes(a.key) || speed === "unclear").map((a) => byKey[a.key].email!);
@@ -163,7 +165,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
     ...(few ? { limit: { text: `${few} before approval`, ...(numbers.length > 1 ? { clash: `Their own pages give different numbers: ${list(numbers)}. Plan for ${few}.` } : {}) } } : {}),
     first: talk ? { minutes: null, text: "After they reply" } : { minutes: [20, 40], text: "20 to 40 min" },
     everyone,
-    ...(["today", "admin"].includes(speed) && told ? { extra: { text: `Being listed in ${n}'s marketplace is a separate review: ${sayDays(told)}.`, fix: "Customers can connect without it.", source: src("wait") } } : {}),
+    ...(["today", "admin"].includes(speed) && told ? { extra: { text: `Being listed in ${own(n)} marketplace is a separate review: ${sayDays(told)}.`, fix: "Customers can connect without it.", source: src("wait") } } : {}),
     effort: { minutes: [parts.reduce((s, p) => s + p[1][0], 0), parts.reduce((s, p) => s + p[1][1], 0)], parts: parts.map((p) => p[0]) },
     shortcuts, steps, needs, blockers: blockers.slice(0, 6), answers, checks, unknown, email,
     sources: sources.filter((s, i) => sources.findIndex((o) => label(o) === label(s)) === i), // the same page often lives at two addresses

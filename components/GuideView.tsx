@@ -1,7 +1,8 @@
 import { Copy } from "./Copy.tsx";
 import { guideRows, ownTime, WaitChart } from "./WaitChart.tsx";
-import { matters, toMarkdown } from "../lib/markdown.ts";
-import { byKey, say } from "../lib/questions.ts";
+import { shown, toMarkdown } from "../lib/markdown.ts";
+import { byKey, told } from "../lib/questions.ts";
+import { own } from "../lib/text.ts";
 import type { Answer, Guide, Note, Source } from "../lib/types.ts";
 
 const HOW: Record<Answer["level"], string> = { tested: "Tried", quoted: "Their words", read: "Read", unsure: "Not sure" };
@@ -29,7 +30,7 @@ function Proof({ a }: { a: Answer }) {
     <tr>
       <th scope="row">{q.group === "review" ? `They ask for ${q.short}` : q.short}</th>
       <td>
-        <b>{say(a.key, a.value)}</b>
+        <b>{told(a)}</b>
         {a.source?.quote && <q>{a.source.quote}</q>}
         {a.note && <span className="torn">{a.note}</span>}
       </td>
@@ -43,10 +44,8 @@ function Proof({ a }: { a: Answer }) {
 }
 
 export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
-  const asked = g.answers.filter((a) => matters(g, a.key));
-  const known = asked.filter((a) => a.level !== "unsure");
-  const main = asked.filter((a) => byKey[a.key].main);
-  const rest = known.filter((a) => !byKey[a.key].main && !(byKey[a.key].group === "review" && a.value === "no"));
+  const asked = g.answers.filter((a) => shown(g, a));
+  const main = asked.filter((a) => byKey[a.key].main), rest = asked.filter((a) => !byKey[a.key].main);
   const tried = [...(g.tried ?? []).map((text) => ({ text, url: undefined })), ...g.checks];
   const rows = guideRows(g);
   return (
@@ -61,7 +60,7 @@ export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
         <p>{g.why}</p>
         {g.limit?.clash && <p>{g.limit.clash}</p>}
         <p className="soft">
-          {g.by === "checked" ? <>Written by the agent, then checked against {g.name}&apos;s pages on {day(g.made)}.</> : <>Written by the agent on {day(g.made)}. Nobody has checked it, so open the sources before you plan around it.</>}
+          {g.by === "checked" ? <>Written by the agent, then checked against {own(g.name)} pages on {day(g.made)}.</> : <>Written by the agent on {day(g.made)}. Nobody has checked it, so open the sources before you plan around it.</>}
           {(g.by === "checked" || g.everyone.from === "provider") && ` Waiting times are what ${g.name} says.`} Your own time is an estimate{rows.length ? "" : `: ${ownTime(g).split(": ")[1]}`}.
         </p>
         <div className="actions">
@@ -139,7 +138,7 @@ export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
         {tried.length > 0 && (
           <>
             <h3>What was tried</h3>
-            <ul className="plain">{tried.map((c) => <li key={c.text}>{c.text}{c.url && <> <Out href={c.url}>{new URL(c.url).hostname}</Out></>}</li>)}</ul>
+            <ul className="plain">{tried.map((c) => <li key={c.text}>{c.text}{c.url && <> {/^The OAuth settings/.test(c.text) ? <Out href={c.url}>{where({ url: c.url, official: true })}</Out> : <code>{c.url.replace("https://", "")}</code>}</>}</li>)}</ul>
           </>
         )}
       </section>

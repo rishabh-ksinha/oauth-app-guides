@@ -100,12 +100,7 @@
     "key": "listing",
     "value": "no",
     "confidence": 0.98,
-    "level": "read",
-    "source": {
-     "url": "https://developers.facebook.com/docs/apps/review/faqs/%23graph-api-3-0",
-     "title": "Facebook App Review FAQ - Documentation - Meta for Developers",
-     "official": true
-    }
+    "level": "read"
    },
    {
     "key": "open",
@@ -256,7 +251,7 @@
    {
     "text": "The OAuth settings are published",
     "ok": true,
-    "url": "https://facebook.com"
+    "url": "https://facebook.com/.well-known/openid-configuration"
    }
   ],
   "settings": [
@@ -265,14 +260,16 @@
     "pkce": false,
     "refresh": false,
     "register": false,
-    "authorize": "https://facebook.com/dialog/oauth/"
+    "authorize": "https://facebook.com/dialog/oauth/",
+    "at": "https://facebook.com/.well-known/openid-configuration"
    },
    {
     "host": "api.facebook.com",
     "pkce": false,
     "refresh": false,
     "register": false,
-    "authorize": "https://facebook.com/dialog/oauth/"
+    "authorize": "https://facebook.com/dialog/oauth/",
+    "at": "https://api.facebook.com/.well-known/openid-configuration"
    }
   ],
   "links": {
@@ -289,11 +286,6 @@
    {
     "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide",
     "title": "App Review submission walkthrough",
-    "official": true
-   },
-   {
-    "url": "https://developers.facebook.com/docs/apps/review/faqs/%23graph-api-3-0",
-    "title": "Facebook App Review FAQ - Documentation - Meta for Developers",
     "official": true
    },
    {

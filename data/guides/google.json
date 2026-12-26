@@ -289,7 +289,7 @@
    {
     "text": "The OAuth settings are published, with PKCE",
     "ok": true,
-    "url": "https://accounts.google.com"
+    "url": "https://accounts.google.com/.well-known/oauth-authorization-server"
    }
   ],
   "settings": [
@@ -298,7 +298,8 @@
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://accounts.google.com/o/oauth2/v2/auth"
+    "authorize": "https://accounts.google.com/o/oauth2/v2/auth",
+    "at": "https://accounts.google.com/.well-known/oauth-authorization-server"
    }
   ],
   "links": {
@@ -545,7 +546,8 @@
      "official": true,
      "quote": "Restricted scope: 6 weeks",
      "onPage": true
-    }
+    },
+    "text": "10 business days for sensitive scopes, 6 weeks for restricted ones"
    },
    {
     "key": "cost",
@@ -555,7 +557,8 @@
     "source": {
      "url": "https://developers.google.com/health/app-verification",
      "official": true
-    }
+    },
+    "text": "A security assessment, for restricted scopes only"
    },
    {
     "key": "gate",
@@ -565,6 +568,30 @@
     "source": {
      "url": "https://support.google.com/cloud/answer/13463817",
      "official": true
+    }
+   },
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.google.com/identity/protocols/oauth2",
+     "official": true,
+     "quote": "Google APIs use the OAuth 2.0 protocol for authentication and authorization.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://support.google.com/cloud/answer/15549945",
+     "official": true,
+     "quote": "…limited to up to 100 test users listed in the OAuth consent screen",
+     "onPage": true
     }
    }
   ],

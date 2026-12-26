@@ -12,7 +12,7 @@ import { identify, type App } from "./identify.ts";
 import { Busy } from "./mcp.ts";
 import { isOfficial, isOld } from "./official.ts";
 import { byKey, MAIN, QUESTIONS, type Question } from "./questions.ts";
-import { days, sayDays, shortQuote, titleOf, toLines, type Line } from "./text.ts";
+import { days, own, sayDays, shortQuote, titleOf, toLines, type Line } from "./text.ts";
 import type { Answer, Guide, LogLine, Look, Source } from "./types.ts";
 import { soft, Web, type Ask, type Page, type Reply } from "./web.ts";
 
@@ -119,7 +119,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   else if (open.value === "yes" && open.sure >= 0.7 && ["none", "admin"].includes(gate.value)) settled.gate = { ...gate, sure: Math.max(gate.sure, open.sure * 0.85) };
   else if (open.value === "no" && open.sure >= 0.7 && ["none", "admin"].includes(gate.value)) settled.gate = { ...gate, sure: gate.sure * 0.6, torn: true };
   if (settled.gate.value === "admin" && settled.admin.value === "no") settled.admin = { value: "unsure", sure: 0, torn: true };
-  yield say("doubt", doubts.length ? `Asked again with only ${n}'s own words. Changed or doubted: ${doubts.join("; ")}` : `Asked again with only ${n}'s own words. Nothing changed`);
+  yield say("doubt", doubts.length ? `Asked again with only ${own(n)} own words. Changed or doubted: ${doubts.join("; ")}` : `Asked again with only ${own(n)} own words. Nothing changed`);
 
   // 5. Look again where a main answer has no line behind it. If it looks like a review stands in the way, also look for
   //    a way round it. Many providers only review what goes in their marketplace, and say so on another page.
@@ -154,13 +154,20 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   //    Google OAuth guide. The same call finds the "create app" link and the customer limit.
   const pageOf = (l: Line) => book.find((p) => p.lines.some((x) => x.text === l.text))!;
   const holds = (k: string, l: Line) => holdsUp(n, byKey[k], settled[k].value, l.full, titleOf(pages.get(pageOf(l).url) ?? pageOf(l)));
+  const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : k === "wait" ? -3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (BESIDE_THE_POINT.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p; // "14 days" on a pricing page is a trial, not a review
   const doors = appLinks(official(), app);
+  // An answer without a line still gets a page to open, if the judge agrees that the page shows it.
+  const about = Object.fromEntries(QUESTIONS.flatMap((q) => {
+    const { value } = settled[q.key], p = value === "unsure" || value === "unpublished" || (value === "no" && !q.main) ? undefined : pageAbout(q.key);
+    return p ? [[q.key, p]] : [];
+  }));
   const wayRound = reviewed && settled.open.value === "yes";
   const limitLines = settled.gate.value === "cap" || wayRound ? limitCandidates(book) : [];
   const waits = noApp ? [] : linesFor(byKey.wait, 12); // the waiting time matters most, so every line with a time in it gets read
   const checks: Record<string, Ask> = {
     ...Object.fromEntries(waits.map((l, i) => [`also_${i}`, { ask: holds("wait", l) }])),
     ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holds(k, l) }])),
+    ...Object.fromEntries(Object.entries(about).map(([k, p]) => [`page_${k}`, { ask: showsIt(n, byKey[k], settled[k].value, titleOf(p), p.url, linesOn(book, p.url, byKey[k])) }])),
     ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.full}”` }])),
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
   };
@@ -176,7 +183,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   if (now && longer) {
     line.wait = longer.l;
     settled.wait = { ...settled.wait, torn: true };
-    yield say("doubt", `${n}'s own pages give two waiting times, ${sayDays(now)} and ${sayDays(longer.time!)}. Going with the longer one`);
+    yield say("doubt", `${own(n)} own pages give two waiting times, ${sayDays(now)} and ${sayDays(longer.time!)}. Going with the longer one`);
   }
   if (good.includes("partner") && settled.partner.value === "yes" && settled.partner.sure >= 0.7 && ["review", "security"].includes(settled.gate.value)) {
     settled.gate = { value: "partner", sure: settled.partner.sure * 0.85, torn: true };
@@ -198,32 +205,37 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   // 7. Open the pages and see if the lines are there. Try the addresses.
   const lines = good.map((k) => ({ url: pageOf(line[k]).url, line: line[k].text, nearby: pageOf(line[k]).lines.slice(0, 40).map((l) => l.text) }));
   const signIn = signInAddress(official().map((p) => p.text).join("\n"), app.brand);
-  const tried = await look({ site: app.website, signIn, lines }).catch(() => ({ seen: [], checks: [], settings: [] }));
+  const mostUseful = () => official().sort((a, b) => useful(b) - useful(a)).slice(0, 8);
+  const shows = Object.fromEntries(Object.entries(about).filter(([k]) => (verdict[`page_${k}`]?.yes ?? 0) >= 0.6));
+  const linked = uniq([...(door ? [door] : []), ...[...mostUseful(), ...Object.values(shows)].map((p) => p.url)]);
+  const tried: Awaited<ReturnType<Look>> = await look({ site: app.website, signIn, lines, pages: linked }).catch(() => ({ seen: [], checks: [], settings: [] }));
+  const gone = tried.gone ?? [];
+  for (const k of Object.keys(shows)) if (gone.includes(shows[k].url)) delete shows[k];
+  for (const u of gone) pages.delete(u); // search engines keep pages the provider took down. We don't send anyone there
   const proof: Record<string, Source> = {};
   good.forEach((k, i) => {
     const seen = tried.seen[i] ?? null, { url } = lines[i];
-    if (seen === false) return; // we opened the page and the line isn't there any more
+    if (seen === false || gone.includes(url)) return; // we opened the page and the line isn't there any more
     proof[k] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line[k].text, byKey[k].proof), ...(seen === null ? {} : { onPage: seen }) };
   });
   const kept = Object.keys(proof).length, dropped = Object.keys(line).length - kept, there = tried.seen.filter(Boolean).length;
   if (kept) {
-    yield say("check", `Kept ${kept} line${kept > 1 ? "s" : ""} from ${n}'s own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}`);
+    yield say("check", `Kept ${kept} line${kept > 1 ? "s" : ""} from ${own(n)} own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}`);
     yield say("check", there ? `Opened the pages ourselves and found ${there} of the ${kept} there` : `Their pages only load in a browser, so the wording comes through the search service`);
-  } else yield say("check", `No line on ${n}'s pages is good enough to quote`);
+  } else yield say("check", `No line on ${own(n)} pages is good enough to quote`);
   for (const k of ["gate", "wait", "cost"]) if (proof[k]) yield say("read", `${n} says: “${proof[k].quote}”`, proof[k].url);
   const numbers = uniq(limits.map((l) => l.number));
-  if (numbers.length > 1) yield say("doubt", `${n}'s own pages disagree on the limit: ${numbers.join(" or ")}`);
+  if (numbers.length > 1) yield say("doubt", `${own(n)} own pages disagree on the limit: ${numbers.join(" or ")}`);
   for (const c of tried.checks) yield say("check", c.text, c.url);
 
   // The provider's own number beats the range the model picked.
   const told = proof.wait ? days(line.wait.full) : null;
   if (told) settled.wait = { ...settled.wait, value: told[1] <= 7 ? "days" : told[1] <= 14 ? "weeks2" : told[1] <= 42 ? "weeks6" : "longer" };
 
-  const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : k === "wait" ? -3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (BESIDE_THE_POINT.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p; // "14 days" on a pricing page is a trial, not a review
   const answers: Answer[] = QUESTIONS.map((q) => {
     const s = settled[q.key], published = tried.settings.find((x) => x.pkce && (!x.host.startsWith("mcp.") || (signIn && x.authorize && new URL(x.authorize).host === new URL(signIn).host)));
-    if (q.key === "pkce" && published) return { key: q.key, value: s.value === "required" ? "required" : "supported", confidence: 1, level: "tested", source: { url: `https://${published.host}/.well-known/oauth-authorization-server`, official: true } };
-    const page = proof[q.key] ? undefined : pageAbout(q.key);
+    if (q.key === "pkce" && published) return { key: q.key, value: s.value === "required" ? "required" : "supported", confidence: 1, level: "tested", source: { url: published.at ?? `https://${published.host}/.well-known/oauth-authorization-server`, official: true } };
+    const page = shows[q.key];
     const guess = q.key === "wait" && !proof.wait && !["unpublished", "no_review"].includes(s.value); // a waiting time without a line is a guess, so we don't show it
     return {
       key: q.key, value: guess ? "unsure" : s.value, confidence: +s.sure.toFixed(2),
@@ -236,8 +248,8 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
 
   const result: Found = {
     made: state.today, app, answers, waitLine: proof.wait ? line.wait.full : undefined, limits, ...(skips ? { skips } : {}), checks: tried.checks, settings: tried.settings,
-    links: { portal: door, create: proof.create?.url ?? pageAbout("create")?.url, review: proof.wait?.url ?? proof.gate?.url ?? pageAbout("gate")?.url },
-    sources: official().sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: titleOf(p), official: true })),
+    links: { portal: door && !gone.includes(door) ? door : undefined, create: (proof.create ?? shows.create)?.url, review: (proof.wait ?? proof.gate ?? shows.gate)?.url },
+    sources: mostUseful().map((p) => ({ url: p.url, title: titleOf(p), official: true })),
   };
   const guide = compose(result);
   yield say("done", `Wrote the guide. ${guide.unknown.length ? `${guide.unknown.length} thing${guide.unknown.length > 1 ? "s" : ""} it couldn't find went into an email you can send` : "Nothing left open"}`);
@@ -270,14 +282,19 @@ const weight = (q: Question, l: string) => {
 };
 
 const whichLine = (n: string, q: Question, lines: Line[]): Ask => ({
-  ask: q.key === "wait" ? `Which line says how long ${n}'s review, verification, certification or approval of a developer's app takes?`
-    : q.options ? `Which of these lines from ${n}'s own site best answers this? ${q.ask}` : `Which of these lines from ${n}'s own site best shows whether this is true? ${q.ask}`,
+  ask: q.key === "wait" ? `Which line says how long ${own(n)} review, verification, certification or approval of a developer's app takes?`
+    : q.options ? `Which of these lines from ${own(n)} own site best answers this? ${q.ask}` : `Which of these lines from ${own(n)} own site best shows whether this is true? ${q.ask}`,
   options: Object.fromEntries([...lines.map((l, i) => [`line${i + 1}`, l.full]), ["none", "None of these lines answers it"]]),
 });
 
 const holdsUp = (n: string, q: Question, value: string, line: string, page: string) =>
-  q.key === "wait" ? `This line, from ${n}'s page “${page}”, gives the time ${n} takes to review or approve an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket. Line: “${line}”`
-  : `This line from ${n}'s own site shows that the claim is ${value === "no" ? "false" : "true"}. Claim: ${q.options ? `${q.ask} ${q.options[value]}` : q.ask} Line: “${line}”`;
+  q.key === "wait" ? `This line, from ${own(n)} page “${page}”, gives the time ${n} takes to review or approve an OAuth app or API integration made by an outside developer. Not a phone app, an ad, an identity check, a payment or a support ticket. Line: “${line}”`
+  : `This line from ${own(n)} own site shows that the claim is ${value === "no" ? "false" : "true"}. Claim: ${q.options ? `${q.ask} ${q.options[value]}` : q.ask} Line: “${line}”`;
+
+const linesOn = (book: { url: string; lines: Line[] }[], url: string, q: Question) => (book.find((p) => p.url === url)?.lines ?? []).filter((l) => q.proof!.test(l.full)).sort((x, y) => weight(q, y.full) - weight(q, x.full)).slice(0, 3).map((l) => l.full);
+
+const showsIt = (n: string, q: Question, value: string, title: string, url: string, lines: string[]) =>
+  `A developer opens a page on ${own(n)} own site to check an answer. Question: ${q.ask} Answer: ${q.options ? q.options[value] : value}. The page is about that, and shows the answer. Page: “${title}”, ${url}.${lines.length ? ` Lines on it: ${lines.map((l) => `“${l}”`).join(" ")}` : ""}`;
 
 const WHO = "users?|installs?|installations?|connections?|customers?|tenants?|accounts?|organi[sz]ations?|compan(?:y|ies)|stores?|merchants?|workspaces?|sites?|locations?|athletes?|portals?|teams?";
 const BEFORE_NUMBER = /(?:maximum\)?|limit(?:ed)?(?: to| of)?|up to|capped at|cap of|only|first|more than|at most|fewer than|less than)\D{0,40}?(\d[\d,]*)/i;

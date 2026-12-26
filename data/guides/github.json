@@ -348,7 +348,7 @@
   "speed": "admin",
   "hard": "Easy",
   "headline": "Live the same day. Company accounts approve it once.",
-  "why": "Anyone with a GitHub account can connect as soon as the app exists. For repositories that belong to an organisation, one of its owners approves your app first.",
+  "why": "Anyone with a GitHub account can connect as soon as the app exists. For repositories that belong to an organization, one of its owners approves your app first.",
   "everyone": {
    "days": [
     0,
@@ -389,7 +389,7 @@
    {
     "who": "you",
     "title": "Open the form",
-    "body": "Settings, Developer settings, OAuth apps, New OAuth app. Make it under your company's organisation, so it doesn't leave with one person.",
+    "body": "Settings, Developer settings, OAuth apps, New OAuth app. Make it under your company's organization, so it doesn't leave with one person.",
     "link": {
      "label": "Open the form",
      "url": "https://github.com/settings/applications/new"
@@ -407,7 +407,7 @@
    },
    {
     "who": "agent",
-    "title": "Write two lines for organisation owners",
+    "title": "Write two lines for organization owners",
     "body": "What the app reads, and why. They get the approval request, and it's easy to ignore."
    },
    {
@@ -420,7 +420,7 @@
   "blockers": [
    {
     "text": "It works, but a company's private repositories are missing.",
-    "fix": "New organisations block unapproved OAuth apps by default. An owner has to approve yours.",
+    "fix": "New organizations block unapproved OAuth apps by default. An owner has to approve yours.",
     "source": {
      "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions",
      "official": true
@@ -428,9 +428,9 @@
    },
    {
     "text": "Connections stop after a while.",
-    "fix": "“Expire user access tokens” is ticked by default now. Refresh them, or untick it if your code can't.",
+    "fix": "Access tokens run out after eight hours, so refresh them. You can still untick “Expire user access tokens”, but not on apps made from 5 January 2027.",
     "source": {
-     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "url": "https://blog.github.com/changelog/2026-12-04-require-expiring-user-tokens-for-new-github-apps-and-oauth-apps-ga-ga/",
      "official": true
     }
    },
@@ -456,10 +456,44 @@
     "key": "create",
     "value": "self",
     "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "official": true,
+     "quote": "You can create and register an OAuth app under your personal account or under…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 1,
     "level": "read",
     "source": {
      "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
      "official": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "no_review",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+     "official": true
+    }
+   },
+   {
+    "key": "cost",
+    "value": "free",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps",
+     "official": true,
+     "quote": "Anyone can share their apps with other users for free on GitHub Marketplace",
+     "onPage": true
     }
    }
   ],

@@ -9,7 +9,7 @@ export type Page = { url: string; title: string; text: string };
 export type Ask = { ask: string; options?: Record<string, string> }; // no options = a yes/no question
 export type Reply = { pick: string; sure: number; yes: number }; // yes = how likely a yes is, from 0 to 1
 
-const plain = (u: string) => u.replace(/^http:/, "https:").replace(/#.*$/, "").replace(/\?version=.*$/, "").replace(/\/$/, "");
+const plain = (u: string) => u.replace(/^http:/, "https:").replace(/(#|%23).*$/, "").replace(/\?version=.*$/, "").replace(/\/$/, "");
 
 /** Carry on without this if it fails, unless we've been told to slow down. */
 export const soft = <T>(p: Promise<T>, empty: T) => p.catch((e) => { if (e instanceof Busy) throw e; return empty; });

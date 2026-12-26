@@ -251,7 +251,7 @@
    {
     "text": "The OAuth settings are published, with PKCE",
     "ok": true,
-    "url": "https://accounts.spotify.com"
+    "url": "https://accounts.spotify.com/.well-known/oauth-authorization-server"
    }
   ],
   "settings": [
@@ -260,7 +260,8 @@
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://accounts.spotify.com/authorize"
+    "authorize": "https://accounts.spotify.com/authorize",
+    "at": "https://accounts.spotify.com/.well-known/oauth-authorization-server"
    }
   ],
   "links": {

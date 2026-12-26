@@ -272,7 +272,7 @@
    {
     "text": "The OAuth settings are published",
     "ok": true,
-    "url": "https://api.gusto.com"
+    "url": "https://api.gusto.com/.well-known/oauth-authorization-server"
    }
   ],
   "settings": [
@@ -281,7 +281,8 @@
     "pkce": false,
     "refresh": true,
     "register": false,
-    "authorize": "https://app.gusto.com/oauth/authorize"
+    "authorize": "https://app.gusto.com/oauth/authorize",
+    "at": "https://api.gusto.com/.well-known/oauth-authorization-server"
    }
   ],
   "links": {
@@ -488,7 +489,8 @@
      "official": true,
      "quote": "we usually estimate about 1 to 2 months",
      "onPage": true
-    }
+    },
+    "text": "1 to 2 months"
    },
    {
     "key": "security",
@@ -499,6 +501,18 @@
      "url": "https://docs.gusto.com/app-integrations/docs/security-review",
      "official": true,
      "quote": "Penetration test report(s)",
+     "onPage": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "review",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
+     "official": true,
+     "quote": "To launch on Gusto you must have an approved Production Pre-Approval and Security…",
      "onPage": true
     }
    }

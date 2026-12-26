@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { investigate, type Event } from "../lib/agent.ts";
 import { Busy } from "../lib/mcp.ts";
+import { told } from "../lib/questions.ts";
 import { BESIDE, FakeWeb, look, PAGES, SLOWER } from "./fake.ts";
 
 const CAPPED = { oauth: "user", create: "self", sandbox: "yes", gate: "cap", wait: "weeks2", cost: "unpublished" };
@@ -67,6 +68,29 @@ test("it doesn't point at a page that's about something else", async () => {
   const { guide: g } = await run(new FakeWeb({ ...CAPPED, gate: "review", wait: "unpublished" }, {}, [], beside));
   assert.equal(g!.everyone.text, "They don't say");
   for (const key of ["wait", "gate"]) assert.equal(g!.answers.find((a) => a.key === key)!.source, undefined);
+});
+
+test("a page is only linked if the judge agrees it shows the answer, and nothing is linked for “They don't say”", async () => {
+  const row = async (distrust: string[], key: string, answers = {}) => (await run(new FakeWeb({ ...CAPPED, ...answers }, {}, distrust))).guide!.answers.find((a) => a.key === key)!;
+  assert.ok((await row([], "gate")).source);
+  assert.equal((await row(["pages"], "gate")).source, undefined);
+  assert.equal((await row([], "wait", { wait: "unpublished" })).source, undefined);
+});
+
+test("the table gives the same waiting time as the chart, and never claims words it doesn't show", async () => {
+  const { guide: g } = await run(new FakeWeb(CAPPED, LINES, [], [...PAGES, SLOWER]));
+  assert.equal(told(g!.answers.find((a) => a.key === "wait")!), "Up to 6 weeks");
+  assert.equal(g!.everyone.text, "up to 6 weeks");
+  for (const a of g!.answers) if (a.level === "quoted") assert.ok(a.source?.quote, a.key);
+});
+
+test("a page the provider took down isn't linked anywhere", async () => {
+  const dead = "https://docs.acmecrm.com/publish/faq";
+  const run2 = async (gone: string[]) => {
+    for await (const e of investigate("acmecrm.com", async (job) => ({ ...(await look(true)(job)), gone: gone.filter((u) => job.pages!.includes(u)) }), new FakeWeb(CAPPED, LINES, ["wait"], [...PAGES, SLOWER]))) if ("guide" in e) return JSON.stringify(e.guide);
+  };
+  assert.ok((await run2([]))!.includes(dead));
+  assert.ok(!(await run2([dead]))!.includes(dead));
 });
 
 test("a line that isn't on the page any more is thrown out", async () => {

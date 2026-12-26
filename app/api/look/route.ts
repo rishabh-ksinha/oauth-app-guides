@@ -9,6 +9,7 @@ export async function POST(req: Request) {
   const job = (await req.json().catch(() => null)) as Parameters<Look>[0] | null;
   const fine = job && str(job.site, 100) && /^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(job.site) && (job.signIn === undefined || (str(job.signIn, 500) && URL.canParse(job.signIn)))
     && Array.isArray(job.lines) && job.lines.length <= 25
+    && (job.pages === undefined || (Array.isArray(job.pages) && job.pages.length <= 30 && job.pages.every((u) => str(u, 500) && URL.canParse(u))))
     && job.lines.every((l) => str(l.url, 500) && URL.canParse(l.url) && str(l.line, 450) && Array.isArray(l.nearby) && l.nearby.length <= 40 && l.nearby.every((n) => str(n, 450)));
   if (!fine) return new Response("That isn't something we can look up.", { status: 400 });
   return Response.json(await look(job));

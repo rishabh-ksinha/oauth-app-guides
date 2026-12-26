@@ -27,7 +27,7 @@ The agent searches with Exa and judges with Parallel, through their free public 
 
 ## How the agent works
 
-It asks the same 24 questions about every provider, first of the open web and then again with only the provider's own pages in front of it. It picks the line that proves each answer. A second judge reads that line. If a review seems to be in the way, it looks for a way round it first, like a private app. Then the server opens the page to see if the line is really there, and tries the provider's sign-in address.
+It asks the same 24 questions about every provider, first of the open web and then again with only the provider's own pages in front of it. It picks the line that proves each answer. A second judge reads that line, or the page if there's no line to quote. If a review seems to be in the way, it looks for a way round it first, like a private app. Then the server opens the page to see if the line is really there, and tries the provider's sign-in address.
 
 Forums, resellers and docs for old API versions don't count as proof. Start reading at `lib/agent.ts`.
 

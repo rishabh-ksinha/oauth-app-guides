@@ -16,6 +16,7 @@ export type Source = {
 export type Answer = {
   key: string;
   value: string; // the option picked, or yes / no / unsure
+  text?: string; // the same answer with the provider's own numbers in it
   confidence: number; // 0 to 1
   level: Level;
   source?: Source;
@@ -58,9 +59,9 @@ export type Guide = {
   open?: string[]; // what we still couldn't confirm
 };
 
-export type Settings = { host: string; pkce: boolean; refresh: boolean; register: boolean; authorize?: string };
+export type Settings = { host: string; pkce: boolean; refresh: boolean; register: boolean; authorize?: string; at?: string }; // at = where the file is
 
 /** Opening other people's pages needs a server. Everything else in the agent also runs in a browser, so this part is passed in. */
-export type Look = (job: { site: string; signIn?: string; lines: { url: string; line: string; nearby: string[] }[] }) => Promise<{ seen: (boolean | null)[]; checks: Check[]; settings: Settings[] }>;
+export type Look = (job: { site: string; signIn?: string; lines: { url: string; line: string; nearby: string[] }[]; pages?: string[] }) => Promise<{ seen: (boolean | null)[]; checks: Check[]; settings: Settings[]; gone?: string[] }>; // pages = what we want to link to, gone = the ones that aren't there any more
 
 export type LogLine = { text: string; url?: string; kind?: "find" | "ask" | "read" | "check" | "doubt" | "done" };

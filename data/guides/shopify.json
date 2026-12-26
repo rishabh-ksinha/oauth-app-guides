@@ -261,7 +261,7 @@
     "confidence": 1,
     "level": "tested",
     "source": {
-     "url": "https://accounts.shopify.com/.well-known/oauth-authorization-server",
+     "url": "https://accounts.shopify.com/.well-known/openid-configuration",
      "official": true
     }
    },
@@ -282,7 +282,7 @@
    {
     "text": "The OAuth settings are published, with PKCE",
     "ok": true,
-    "url": "https://accounts.shopify.com"
+    "url": "https://accounts.shopify.com/.well-known/openid-configuration"
    }
   ],
   "settings": [
@@ -291,7 +291,8 @@
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://accounts.shopify.com/oauth/authorize"
+    "authorize": "https://accounts.shopify.com/oauth/authorize",
+    "at": "https://accounts.shopify.com/.well-known/openid-configuration"
    }
   ],
   "links": {

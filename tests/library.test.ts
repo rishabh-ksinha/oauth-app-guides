@@ -45,3 +45,28 @@ test("the README tells the same score as the site", () => {
   const marks = saved.filter((s) => s.fix).flatMap(score), n = (r: string) => marks.filter((m) => m.result === r).length;
   assert.ok(readFileSync("README.md", "utf8").includes(`${n("right")} of ${marks.length} main answers right, ${n("wrong")} wrong and left ${n("left open")} open`));
 });
+
+test("no saved guide links to a page we know is dead, or to a bare host as proof", () => {
+  for (const g of library) {
+    const all = JSON.stringify(g);
+    assert.ok(!all.includes("%23"), g.name);
+    for (const dead of ["procore.github.io/documentation/oauth-keys", "developers.facebook.com/docs/apps/review/faqs"]) assert.ok(!all.includes(dead), `${g.name} ${dead}`);
+    for (const c of g.checks.filter((c) => /^The OAuth settings/.test(c.text))) assert.match(c.url!, /\/\.well-known\//, g.name);
+  }
+});
+
+test("in a checked guide every main answer has a page behind it, unless nobody publishes it", () => {
+  for (const g of library.filter((g) => g.by === "checked")) for (const { key } of MAIN) {
+    const a = g.answers.find((x) => x.key === key)!;
+    assert.notEqual(a.level, "unsure", `${g.name} ${key}`);
+    if (a.value !== "unpublished") assert.ok(a.source, `${g.name} ${key}`);
+    if (a.level === "quoted") assert.ok(a.source!.quote, `${g.name} ${key}`);
+  }
+});
+
+test("open questions are listed once", () => {
+  for (const g of library) {
+    const open = toMarkdown(g).split("## Still open")[1]?.split("##")[0] ?? "";
+    if (g.open?.length) for (const q of g.unknown) assert.ok(!open.includes(q), `${g.name}: ${q}`);
+  }
+});

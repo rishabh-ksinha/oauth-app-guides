@@ -24,7 +24,7 @@ export async function publicUrl(raw: string): Promise<URL> {
 }
 
 /** Opens a page, following at most four redirects and checking each one. Reads at most 1.5 MB. */
-export async function open(raw: string, ms = 7000, follow = true): Promise<{ status: number; url: string; text: string; location?: string }> {
+export async function open(raw: string, ms = 7000, follow = true, read = true): Promise<{ status: number; url: string; text: string; location?: string }> {
   let url = raw;
   for (let hop = 0; hop < 5; hop++) {
     const u = await publicUrl(url);
@@ -37,6 +37,7 @@ export async function open(raw: string, ms = 7000, follow = true): Promise<{ sta
       await res.body?.cancel();
       continue;
     }
+    if (!read) { await res.body?.cancel(); return { status: res.status, url, text: "" }; }
     const reader = res.body?.getReader();
     const parts: Uint8Array[] = [];
     let size = 0;

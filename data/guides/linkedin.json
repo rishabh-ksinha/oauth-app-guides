@@ -505,6 +505,17 @@
      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
      "official": true
     }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "text": "Yes, with the open products",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access#open-permissions-consumer",
+     "official": true
+    }
    }
   ],
   "tried": [

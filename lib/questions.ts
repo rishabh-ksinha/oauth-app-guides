@@ -187,5 +187,8 @@ export const QUESTIONS: Question[] = [
 /** An answer in a few words. */
 export const say = (key: string, value: string) => value === "unsure" ? "Not sure" : byKey[key].say?.[value] ?? value.replace(/^./, (c) => c.toUpperCase());
 
+/** The answer the way a guide shows it. */
+export const told = (a: { key: string; value: string; text?: string }) => a.text ?? say(a.key, a.value);
+
 export const MAIN = QUESTIONS.filter((q) => q.main);
 export const byKey = Object.fromEntries(QUESTIONS.map((q) => [q.key, q])) as Record<string, Question>;

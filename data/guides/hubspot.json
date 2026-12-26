@@ -293,7 +293,7 @@
    {
     "text": "The OAuth settings are published, with PKCE",
     "ok": true,
-    "url": "https://app.hubspot.com"
+    "url": "https://app.hubspot.com/.well-known/oauth-authorization-server"
    }
   ],
   "settings": [
@@ -302,21 +302,24 @@
     "pkce": true,
     "refresh": false,
     "register": false,
-    "authorize": "https://app.hubspot.com/oauth/authorize"
+    "authorize": "https://app.hubspot.com/oauth/authorize",
+    "at": "https://app.hubspot.com/.well-known/oauth-authorization-server"
    },
    {
     "host": "api.hubspot.com",
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://mcp.hubspot.com/oauth/authorize/user"
+    "authorize": "https://mcp.hubspot.com/oauth/authorize/user",
+    "at": "https://api.hubspot.com/.well-known/oauth-authorization-server"
    },
    {
     "host": "mcp.hubspot.com",
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://mcp.hubspot.com/oauth/authorize/user"
+    "authorize": "https://mcp.hubspot.com/oauth/authorize/user",
+    "at": "https://mcp.hubspot.com/.well-known/oauth-authorization-server"
    }
   ],
   "links": {

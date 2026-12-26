@@ -21,6 +21,9 @@ export function clean(s: string) {
     .trim();
 }
 
+/** "Xero" becomes "Xero's", and "QuickBooks" becomes "QuickBooks'". */
+export const own = (name: string) => (/s$/i.test(name) ? `${name}'` : `${name}'s`);
+
 /** What to call a page. Some come back with no title, or "N/A", so the end of the address has to do. */
 export function titleOf(page: { url: string; title?: string }): string {
   const { hostname, pathname } = new URL(page.url);
@@ -66,7 +69,7 @@ export function toLines(page: string): Line[] {
 /** At most 14 words, centred on the part that matters. Links carry people to the rest. */
 export function shortQuote(line: string, hit?: RegExp, max = 14): string {
   const words = line.split(" ");
-  if (words.length <= max) return line;
+  if (words.length <= max) return /\b(you|the|an?|to|of|and|or|for|with|in|on|is|are|your|that|which|by|from|must)$/i.test(line) ? `${line}…` : line; // a page can break a sentence in half
   const at = hit ? line.slice(0, Math.max(0, line.search(hit))).split(" ").length - 1 : 0;
   const start = Math.max(0, Math.min(at - 4, words.length - max));
   const cut = words.slice(start, start + max).join(" ").replace(/[,;:(–-]+$/, "");

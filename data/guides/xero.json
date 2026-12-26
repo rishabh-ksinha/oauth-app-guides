@@ -271,7 +271,7 @@
    {
     "text": "The OAuth settings are published, with PKCE",
     "ok": true,
-    "url": "https://mcp.xero.com"
+    "url": "https://mcp.xero.com/.well-known/oauth-authorization-server"
    }
   ],
   "settings": [
@@ -280,7 +280,8 @@
     "pkce": true,
     "refresh": true,
     "register": false,
-    "authorize": "https://mcp.xero.com/oauth/authorize"
+    "authorize": "https://mcp.xero.com/oauth/authorize",
+    "at": "https://mcp.xero.com/.well-known/oauth-authorization-server"
    }
   ],
   "links": {
@@ -537,6 +538,16 @@
      "official": true,
      "quote": "Find customers who love your app, you'll need ten to get certified.",
      "onPage": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "unpublished",
+    "confidence": 1,
+    "level": "read",
+    "source": {
+     "url": "https://developer.xero.com/documentation/xero-app-store/app-partner-guides/certification-checkpoints",
+     "official": true
     }
    }
   ],
