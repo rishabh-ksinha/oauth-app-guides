@@ -111,6 +111,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
       if (q.main) doubts.push(q.short.toLowerCase().replace(/\?$/, ""));
     }
   }
+  if (settled.pkce.value === "no" && line.pkce) settled.pkce = { value: "supported", sure: 0.6 }; // they wouldn't write about it otherwise
   // "gate" and "open" are one question asked two ways. When the customer-facing answer is clear, it settles a torn gate.
   const open = settled.open, gate = settled.gate;
   if (open.value === "yes" && open.sure >= 0.7 && (gate.torn || gate.sure < 0.7) && !["none", "admin", "cap"].includes(gate.value)) settled.gate = { value: settled.admin.value === "yes" ? "admin" : "none", sure: open.sure * 0.85, torn: true };

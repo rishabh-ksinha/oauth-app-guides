@@ -15,7 +15,7 @@ export async function call(url: string, name: string, args: Record<string, unkno
     method: "POST",
     headers: { "content-type": "application/json", accept: "application/json, text/event-stream", ...(key ? { authorization: `Bearer ${key}` } : {}) },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }),
-    signal: AbortSignal.timeout(25_000),
+    signal: AbortSignal.timeout(12_000),
   });
   const body = await res.text();
   if (res.status === 429) throw new Busy(host, Number(res.headers.get("retry-after")) || undefined);

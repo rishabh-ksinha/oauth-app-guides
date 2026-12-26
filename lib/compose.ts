@@ -43,14 +43,17 @@ export function compose({ made, app, answers, waitLine, limits = [], checks, set
   const few = speed === "capped" && numbers.length ? numbers[0] : undefined;
 
   // How long. The provider's own number wins, then the agent's reading, then an honest blank.
+  // A review time says nothing about how long it takes to become a partner, so those two stay blank.
   const told = waitLine ? days(waitLine) : null;
-  const guess = BUCKET[get("wait")?.value ?? ""];
+  const guess = get("wait")!.level !== "unsure" ? BUCKET[get("wait")!.value] : undefined;
+  const reviewTime = told ? sayDays(told) : guess ? sayDays(guess) : undefined;
+  const door = speed === "partner" || speed === "talk";
   const everyone: Guide["everyone"] =
     speed === "today" ? { days: [0, 0], text: "Same day", from: "agent" }
     : speed === "admin" ? { days: [0, 0], text: "Same day, once each admin approves", from: "agent" }
     : speed === "no-app" ? { days: [0, 0], text: "No app needed", from: "agent" }
-    : told ? { days: told, text: sayDays(told), from: "provider" }
-    : guess && get("wait")!.level !== "unsure" ? { days: guess, text: `Around ${sayDays(guess)}`, from: "agent" }
+    : told && !door ? { days: told, text: sayDays(told), from: "provider" }
+    : guess && !door ? { days: guess, text: `Around ${sayDays(guess)}`, from: "agent" }
     : { days: null, text: "They don't say", from: "none" };
 
   const HEAD: Record<Speed, [string, string]> = {
@@ -103,7 +106,7 @@ export function compose({ made, app, answers, waitLine, limits = [], checks, set
     if (["review", "capped", "security", "partner"].includes(speed)) {
       add("agent", "Write the review answers", `One sentence per scope on why you need it.${needs.length ? ` Be ready for ${list(needs)}.` : ""}`);
       if (yes("video")) add("you", "Record the video", "Show the sign-in, the consent screen, and the feature that uses the data.");
-      add("you", "Send it for review", everyone.days ? `Plan for ${everyone.text.toLowerCase().replace(/^around /, "")}.` : "They don't say how long it takes, so ask before you promise anyone a date.", links.review ? { label: "Open the review page", url: links.review } : undefined);
+      add("you", "Send it for review", reviewTime ? `Plan for ${reviewTime}.` : "They don't say how long it takes, so ask before you promise anyone a date.", links.review ? { label: "Open the review page", url: links.review } : undefined);
       add("agent", "Keep moving while you wait", app.managed ? `Let customers connect through Composio's own ${n} app now, and move them when yours is approved.` : speed === "capped" ? "Work with the customers inside the limit." : "Keep building against your test account.");
     }
     if (yes("switch")) add("you", "Swap in the live keys", `${n} keeps test and live apart, so change the client ID, the secret and the addresses together.`);

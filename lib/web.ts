@@ -34,7 +34,7 @@ export class Web {
         } catch (e) {
           this.notes.push(`${name}: ${String(e).slice(0, 200)}`);
           // Exa's "busy" means a few seconds. Parallel's means up to an hour, so there's no point in waiting for it.
-          if (go === 2 || (go && who === "parallel") || (e instanceof Busy && who === "parallel")) throw e;
+          if (go === 2 || (who === "parallel" && (go || e instanceof Busy || (e as Error).name === "TimeoutError"))) throw e;
           await new Promise((r) => setTimeout(r, 700 * (go + 1)));
         }
       }
