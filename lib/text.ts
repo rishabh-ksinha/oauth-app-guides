@@ -50,27 +50,29 @@ const N = "(\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|ten|twelve|
 const SPAN = new RegExp(`(up to|within|less than|under|at least|minimum of|around|about)?\\s*(?:an?\\s+)?${N}(?:\\s*(?:-|–|—|to|or|and)\\s*${N})?\\s*(?:of\\s+)?(business|working)?[\\s-]*(hour|day|week|month)s?\\b`, "i");
 
 /** Waiting time in a sentence, in days. "24–48 hours" gives [1, 2]. With several in one line, the longest one counts:
- *  "10 business days for feedback, then up to 10 weeks" gives [1, 70]. */
+ *  "10 business days for feedback, then up to 10 weeks" gives [0, 70], and a 0 reads as "up to". */
 export function days(line: string): [number, number] | null {
   const all = [...line.toLowerCase().matchAll(new RegExp(SPAN.source, "gi"))].map((m): [number, number] => {
     const each = UNIT[m[5]] * (m[4] && m[5] === "day" ? 1.4 : 1);
     if (VAGUE[m[2]]) return [VAGUE[m[2]][0] * each, VAGUE[m[2]][1] * each];
     const n = (s: string) => NUM[s] ?? Number(s);
     const lo = n(m[2]) * each, hi = n(m[3] ?? m[2]) * each;
-    return [/up to|within|less than|under/.test(m[1] ?? "") && !m[3] ? Math.min(1, lo) : lo, hi];
+    return [/up to|within|less than|under/.test(m[1] ?? "") && !m[3] ? 0 : Math.max(1, lo), hi];
   });
   if (!all.length) return null;
-  return [Math.max(1, Math.round(Math.min(...all.map((x) => x[0])))), Math.max(1, Math.round(Math.max(...all.map((x) => x[1]))))];
+  return [Math.round(Math.min(...all.map((x) => x[0]))), Math.max(1, Math.round(Math.max(...all.map((x) => x[1]))))];
 }
 
 /** [28, 42] gives "4 to 6 weeks". */
 export function sayDays([a, b]: [number, number]): string {
-  const unit = (d: number): [number, string] => (d < 14 ? [d, "day"] : d < 70 ? [Math.round(d / 7), "week"] : [Math.round(d / 30), "month"]);
-  const [x, ux] = unit(a), [y, uy] = unit(b);
+  const unit = (d: number): [number, string] => (d < 14 && d !== 7 ? [d, "day"] : d <= 84 ? [Math.round(d / 7), "week"] : [Math.round(d / 30), "month"]);
   const s = (n: number, u: string) => `${n} ${u}${n === 1 ? "" : "s"}`;
+  const [y, uy] = unit(b);
+  if (!a) return `up to ${s(y, uy)}`;
   if (a === b) return s(y, uy);
+  const [x, ux] = b < 14 ? [a, "day"] : unit(a);
+  if (b < 14) return `${a} to ${s(b, "day")}`;
   if (ux === uy) return x === y ? s(y, uy) : `${x} to ${s(y, uy)}`;
-  if (a <= 1) return `up to ${s(y, uy)}`;
   return `${s(x, ux)} to ${s(y, uy)}`;
 }
 

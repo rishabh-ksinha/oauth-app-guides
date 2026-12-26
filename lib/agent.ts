@@ -150,13 +150,14 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own OAuth app at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
   }), NOTHING);
   const good = Object.keys(line).filter((k) => (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
-  const limits = limitLines.filter((_, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7).map(({ number, url }) => ({ number, url }));
+  const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.line) && /max|limit/i.test(l.line))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
   const door = verdict.door && verdict.door.sure >= 0.4 ? doors[Number(verdict.door.pick.replace("line", "")) - 1]?.url : undefined;
 
   // 7. Open the pages and see if the lines are there. Try the addresses.
   const pageOf = (l: string) => book.find((p) => p.lines.includes(l))!;
   const lines = good.map((k) => ({ url: pageOf(line[k]).url, line: line[k], nearby: pageOf(line[k]).lines.slice(0, 40) }));
-  const tried = await look({ site: app.website, signIn: signInAddress(official().map((p) => p.text).join("\n"), app.brand), lines }).catch(() => ({ seen: [], checks: [], settings: [] }));
+  const signIn = signInAddress(official().map((p) => p.text).join("\n"), app.brand);
+  const tried = await look({ site: app.website, signIn, lines }).catch(() => ({ seen: [], checks: [], settings: [] }));
   const proof: Record<string, Source> = {};
   good.forEach((k, i) => {
     const seen = tried.seen[i] ?? null, { url } = lines[i];
@@ -172,7 +173,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
 
   const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (/postman|sdk|blog|changelog|news/i.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p;
   const answers: Answer[] = QUESTIONS.map((q) => {
-    const s = settled[q.key], published = tried.settings.find((x) => x.pkce);
+    const s = settled[q.key], published = tried.settings.find((x) => x.pkce && (!x.host.startsWith("mcp.") || (signIn && x.authorize && new URL(x.authorize).host === new URL(signIn).host)));
     if (q.key === "pkce" && published) return { key: q.key, value: s.value === "required" ? "required" : "supported", confidence: 1, level: "tested", source: { url: `https://${published.host}/.well-known/oauth-authorization-server`, official: true } };
     const page = proof[q.key] ? undefined : pageAbout(q.key);
     return {

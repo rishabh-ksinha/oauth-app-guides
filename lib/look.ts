@@ -23,11 +23,12 @@ export const look: Look = async ({ site, signIn, lines }) => {
   ]);
   const settings = found.filter((s): s is Settings => Boolean(s)).filter((s, i, all) => all.findIndex((x) => x.host === s.host) === i);
 
-  const checks = settings.map((s) => ({
+  const all = settings.map((s) => ({
     text: s.register && s.host.startsWith("mcp.") ? "Its MCP server lets a client register itself" : `Publishes its OAuth settings${s.pkce ? ", with PKCE" : ""}`,
     ok: true,
     url: `https://${s.host}`,
   }));
+  const checks = all.filter((c, i) => all.findIndex((x) => x.text === c.text) === i);
   const door = signIn ?? settings.find((s) => !s.host.startsWith("mcp."))?.authorize;
   if (door) {
     const r = await open(door, 5000, false).catch(() => null);
