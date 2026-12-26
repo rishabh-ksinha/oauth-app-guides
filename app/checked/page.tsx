@@ -13,6 +13,7 @@ const LEARNED: [string, string][] = [
   ["It mixed up reviews.", "In the Google guide it quoted a Play Store review time. A second judge now reads each line and asks whether it's really about approving an OAuth app."],
   ["It skipped tables.", "Limits, prices and waiting times live in tables. It now reads each row together with its column names."],
   ["It missed the partner rule.", "Docusign's two-day review is the easy part. Only partners may launch an app for many customers. Partner programmes now get a question of their own."],
+  ["It told people to wait for a review they could skip.", "Pipedrive only reviews apps that go in its marketplace. A private one can go to any customer the same day. The agent now looks for a way round before it says wait."],
   ["It wrote a guide for an app I made up.", "It found a site with a similar name and carried on. Now it says it can't find the app and asks for a website."],
 ];
 
