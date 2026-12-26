@@ -1,11 +1,12 @@
 // npm run guide -- "Procore"     prints what the agent did and the guide it wrote
 import { investigate } from "../lib/agent.ts";
+import { server } from "../lib/checks.ts";
 import { byKey } from "../lib/questions.ts";
 
 const short = process.argv.includes("--short");
 for (const name of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
   const t = Date.now();
-  for await (const e of investigate(name)) {
+  for await (const e of investigate(name, server)) {
     if ("log" in e) { if (!short) console.log(`  ${e.log.text}${e.log.url ? `  ${e.log.url}` : ""}`); }
     else if ("error" in e) console.log(`!! ${name}: ${e.error}`);
     else {

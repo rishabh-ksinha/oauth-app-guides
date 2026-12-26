@@ -1,4 +1,5 @@
 import { investigate } from "../../../lib/agent.ts";
+import { server } from "../../../lib/checks.ts";
 import { byKey } from "../../../lib/questions.ts";
 export const maxDuration = 300;
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export async function GET(req: Request) {
   const one = async (name: string) => {
     const t = Date.now(); const o: string[] = [];
     try {
-      for await (const e of investigate(name)) {
+      for await (const e of investigate(name, server)) {
         if ("log" in e) { if (q.has("log")) o.push(`  ${((Date.now() - t) / 1000).toFixed(1)}s ${e.log.text}${e.log.url ? `  ${e.log.url}` : ""}`); }
         else if ("error" in e) o.push(`!! ${name}: ${e.error}`);
         else if (q.has("json")) o.push(JSON.stringify(e.guide));

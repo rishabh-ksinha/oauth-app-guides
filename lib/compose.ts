@@ -1,14 +1,16 @@
 // Answers in, guide out. Every sentence in a guide is written here, by hand. The agent only decides which ones are true.
 import { byKey, QUESTIONS } from "./questions.ts";
 import type { App } from "./identify.ts";
-import type { Settings } from "./checks.ts";
+import type { Settings } from "./hands.ts";
 import { days, sayDays } from "./text.ts";
 import type { Answer, Check, Guide, Note, Source, Speed, Step } from "./types.ts";
 
 export const CALLBACK = "https://backend.composio.dev/api/v3.1/toolkits/auth/callback";
 const BUCKET: Record<string, [number, number]> = { days: [1, 7], weeks2: [7, 14], weeks6: [14, 42], longer: [42, 90] };
 
+/** Everything the agent found. This is what travels in a shared link. The words are always written fresh from it. */
 export type Found = {
+  made: string;
   app: App;
   answers: Answer[];
   waitLine?: string; // the provider's own words about how long it takes
@@ -19,7 +21,7 @@ export type Found = {
   sources: Source[];
 };
 
-export function compose({ app, answers, waitLine, limits = [], checks, settings, links, sources }: Found): Guide {
+export function compose({ made, app, answers, waitLine, limits = [], checks, settings, links, sources }: Found): Guide {
   const n = app.name;
   const get = (k: string) => answers.find((a) => a.key === k);
   const is = (k: string, ...v: string[]) => { const a = get(k); return Boolean(a && a.level !== "unsure" && v.includes(a.value)); };
@@ -132,7 +134,7 @@ export function compose({ app, answers, waitLine, limits = [], checks, settings,
   const email = speed === "no-app" && !is("oauth", "none") ? undefined : unknown.length || talk ? letter(n, unknown.length ? unknown : [byKey.create.email!, byKey.wait.email!]) : undefined;
 
   return {
-    slug: app.slug, name: n, website: app.website, made: new Date().toISOString(), by: "agent",
+    slug: app.slug, name: n, website: app.website, made, by: "agent",
     speed, headline: HEAD[speed][0], why: HEAD[speed][1],
     ...(few ? { limit: { text: `${few} before approval`, ...(numbers.length > 1 ? { clash: `Their own pages give different numbers: ${list(numbers)}. Plan for ${few}.` } : {}) } } : {}),
     first: talk ? { minutes: null, text: "After they reply" } : { minutes: [20, 40], text: "20 to 40 min" },

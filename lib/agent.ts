@@ -7,19 +7,19 @@
 //   5  find the line that proves each answer, and open the page to see if it's really there
 //   6  try the provider's public addresses
 //   7  write the guide, with the gaps left visible
-import { onPage, tryProvider } from "./checks.ts";
-import { compose } from "./compose.ts";
+import { compose, type Found } from "./compose.ts";
+import { signInAddress, type Hands } from "./hands.ts";
 import { identify, isOfficial, type App } from "./identify.ts";
 import { MAIN, QUESTIONS, type Question } from "./questions.ts";
 import { shortQuote, toLines } from "./text.ts";
 import type { Answer, Guide, LogLine, Source } from "./types.ts";
 import { Web, type Page, type Pick } from "./web.ts";
 
-export type Event = { log: LogLine } | { guide: Guide } | { error: string };
+export type Event = { log: LogLine } | { guide: Guide; found: Found } | { error: string };
 const say = (kind: LogLine["kind"], text: string, url?: string): Event => ({ log: { kind, text, ...(url ? { url } : {}) } });
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
-export async function* investigate(input: string): AsyncGenerator<Event> {
+export async function* investigate(input: string, hands: Hands): AsyncGenerator<Event> {
   const web = new Web();
   const app = await identify(input, web);
   if (!app) {
@@ -43,7 +43,6 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
     ].map((p) => p.catch(() => [] as Page[]))),
   ]);
   const first: Record<string, Pick | null> = Object.assign({}, ...rounds.map((r) => r.picks));
-  if (process.env.DEBUG_AGENT) console.log(n, web.errors);
   if (!Object.values(first).some(Boolean)) {
     yield { error: "The search service we use is busy right now. Give it a minute and try again." };
     return;
@@ -136,7 +135,7 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
   await Promise.all(Object.keys(statements).filter((k) => (verdict[k] ?? 0) >= 0.6).map(async (key) => {
     const { line } = chosen[key]!;
     const url = where(line);
-    const seen = await onPage(url, line, theirs.find((p) => p.url === url)!.lines.slice(0, 40));
+    const seen = await hands.onPage(url, line, theirs.find((p) => p.url === url)!.lines.slice(0, 40));
     if (seen === false && !pages.get(url)?.text.includes(line.slice(0, 24))) return;
     proof[key] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line, QUESTIONS.find((q) => q.key === key)!.proof), ...(seen === null ? {} : { onPage: seen }) };
   }));
@@ -150,7 +149,7 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
   if (new Set(limits.map((l) => l.number)).size > 1) yield say("doubt", `${n}'s own pages disagree on the limit: ${[...new Set(limits.map((l) => l.number))].join(" or ")}`);
 
   // 6. Try the public addresses.
-  const { checks, settings } = await tryProvider(app.website, theirs.map((p) => pages.get(p.url)!.text).join("\n"));
+  const { checks, settings } = await hands.tryProvider(app.website, signInAddress(theirs.map((p) => pages.get(p.url)!.text).join("\n"), app.brand));
   for (const c of checks) yield say("check", c.text, c.url);
 
   // 7. Put it together.
@@ -170,13 +169,14 @@ export async function* investigate(input: string): AsyncGenerator<Event> {
   const all = official();
   const pageFor = (re: RegExp, q: string) => proof[q]?.url ?? all.filter((p) => re.test(p.url + p.title)).sort((a, b) => useful(b) - useful(a))[0]?.url;
   const door = await portal(web, app, all);
-  const guide = compose({
-    app, answers, waitLine, limits, checks, settings,
+  const found: Found = {
+    made: new Date().toISOString().slice(0, 10), app, answers, waitLine, limits, checks, settings,
     links: { portal: door, create: pageFor(/(creat|regist|new|get).{0,20}(app|client|oauth|key)|quick-?start|getting-?started/i, "create"), review: proof.wait?.url ?? pageFor(/review|verif|certif|go-?live|publish|submit|approv/i, "gate") },
     sources: all.sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: p.title.split(/\s[|–—]\s/)[0].slice(0, 90), official: true })),
-  });
+  };
+  const guide = compose(found);
   yield say("done", `Wrote the guide. ${guide.unknown.length ? `${guide.unknown.length} thing${guide.unknown.length > 1 ? "s" : ""} nobody publishes went into an email you can send` : "Nothing left open"}`);
-  yield { guide };
+  yield { guide, found };
 }
 
 const TOPIC: Record<string, string> = { create: "how to get a client ID", sandbox: "testing before approval", gate: "what stands in the way of real customers", wait: "how long approval takes", cost: "what it costs" };
