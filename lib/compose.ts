@@ -14,6 +14,7 @@ export type Found = {
   answers: Answer[];
   waitLine?: string; // the provider's own words about how long it takes
   limits?: { number: string; url: string }[]; // how many customers fit before approval, per page
+  skips?: boolean; // their review is only for apps in their marketplace, and a private one can go to any customer
   checks: Check[];
   settings: Settings[];
   links: { portal?: string; create?: string; review?: string };
@@ -32,7 +33,7 @@ export function oneQuoteEach(answers: Answer[]): Answer[] {
   return answers;
 }
 
-export function compose({ made, app, answers: found, waitLine, limits = [], checks, settings, links, sources }: Found): Guide {
+export function compose({ made, app, answers: found, waitLine, limits = [], skips, checks, settings, links, sources }: Found): Guide {
   const answers = oneQuoteEach(found.map((a) => ({ ...a })));
   const n = app.name;
   const get = (k: string) => answers.find((a) => a.key === k);
@@ -71,7 +72,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], chec
     : { days: null, text: "They don't say", from: "none" };
 
   const HEAD: Record<Speed, [string, string]> = {
-    today: ["Open to everyone the day you create it.", `${n} doesn't review OAuth apps. Create one, test it, and any customer can connect.`],
+    today: ["Open to everyone the day you create it.", skips ? `${n} only reviews apps that go in its marketplace. Keep yours private, share the link, and any customer can connect.` : `You don't need ${n}'s approval for this. Create the app, test it, and any customer can connect.`],
     admin: ["No review, but each customer's admin has to say yes.", `Your app works as soon as you create it. The wait moves to your customers, because an admin at each company approves it first.`],
     capped: [`Live today for ${few ? `up to ${few}` : "a few"} customers. The rest wait for approval.`, `${n} starts a new app with a limit${few ? ` of ${few}` : ""}. To go past it you need their approval or a higher plan.`],
     review: [`Build today. Customers wait until ${n} approves the app.`, `You can create the app and test it yourself. Nobody outside your company can connect until ${n} has looked at it.`],
@@ -117,7 +118,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], chec
       add("you", is("create", "paid") ? `Sign in to a paid ${n} account` : `Sign in to ${n}'s developer page`, is("create", "paid") ? "The developer page only appears on a paid plan. Ask for a free developer account before you buy one." : "Use a company account you won't lose, because the app will belong to it.", portal);
     }
     add("agent", "Get the form ready", `App name, logo, website, support email and the redirect address. On Composio the redirect address is ${CALLBACK}`);
-    add("you", "Create the app and copy the client ID and secret", `${yes("scopes") ? "Pick your scopes on this page too, because the app can only ask for the ones set here. " : ""}Put the secret straight into your secret store. Don't paste it into a chat with an agent.`);
+    add("you", "Create the app and copy the client ID and secret", `${skips ? "If it asks which kind, pick private or unlisted. The public kind waits for their review. " : ""}${yes("scopes") ? "Pick your scopes on this page too, because the app can only ask for the ones set here. " : ""}Put the secret straight into your secret store. Don't paste it into a chat with an agent.`);
     add("agent", "Connect your own account", "Sign in once, refresh the token once and make one read call. That proves the redirect address and the scopes.");
     if (speed === "capped") add("you", "Let your first customers in", "Stay under the limit, and fix what breaks before anyone reviews the app.");
     if (speed === "partner") add("you", "Start the partner application now", "It runs alongside the build, and it's usually the slowest part.", links.review ? { label: "Open their page", url: links.review } : undefined);

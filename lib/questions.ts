@@ -117,8 +117,8 @@ export const QUESTIONS: Question[] = [
   {
     key: "open", group: "live", // the "gate" question asked the other way round. If the two disagree, we say so
     short: "Can customers connect without any review?",
-    ask: "An app that isn't listed in the provider's marketplace can still be connected by customers at many different companies, without the provider reviewing it first.",
-    proof: /unlisted|not listed|without (review|approval|being listed)|any (user|workspace|account|customer|organi[sz]ation)|public(ly)? distribut|private distribut/i,
+    ask: "An app that stays out of the provider's marketplace, such as a private or unlisted app shared with a link, can be connected by customers at many other companies without the provider reviewing it first. Test users and the developer's own company don't count.",
+    proof: /unlisted|not listed|private (app|distribut|integration)|(direct|shar|install)\w*.{0,24}\b(link|url)\b|without (a |any |our |being |going |needing )?(review|approv|listed|listing|publish|marketplace)|(n't|not) (have to|need|require).{0,40}(review|approv|listed|submi)|any (user|workspace|account|customer|compan|organi[sz]ation)|public(ly)? distribut/i,
   },
   {
     key: "partner", group: "live", // asked on its own because it's the wait people find out about last

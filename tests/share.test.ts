@@ -12,9 +12,11 @@ async function sample(): Promise<Found> {
 }
 
 test("a shared link brings back the same guide", async () => {
-  const found = await sample(), link = await pack(found);
-  assert.ok(link.length < 2500, `${link.length} characters`);
-  assert.equal(toMarkdown(compose(await unpack(link))), toMarkdown(compose(found)));
+  for (const found of [await sample(), { ...(await sample()), skips: true }]) {
+    const link = await pack(found);
+    assert.ok(link.length < 2500, `${link.length} characters`);
+    assert.equal(toMarkdown(compose(await unpack(link))), toMarkdown(compose(found)));
+  }
 });
 
 test("a doctored link can't point anywhere but the provider, or bring its own markup", async () => {

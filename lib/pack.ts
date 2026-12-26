@@ -33,7 +33,7 @@ export async function pack(f: Found): Promise<string> {
     q: f.answers.map((x) => [x.key, x.value, Math.round(x.confidence * 100), LEVELS.indexOf(x.level), u(x.source?.url), x.source?.quote ?? "", x.source?.onPage === undefined ? 2 : +x.source.onPage, x.note ? 1 : 0]),
     w: f.waitLine ?? "", l: (f.limits ?? []).map((x) => [x.number, u(x.url)]),
     c: f.checks.map((x) => [TRIED.indexOf(x.text), +x.ok, u(x.url)]), s: f.settings.map((x) => [x.host, +x.pkce, +x.refresh, +x.register]),
-    k: [u(f.links.portal), u(f.links.create), u(f.links.review)], p: f.sources.map((x) => [u(x.url), x.title ?? ""]),
+    ...(f.skips ? { o: 1 } : {}), k: [u(f.links.portal), u(f.links.create), u(f.links.review)], p: f.sources.map((x) => [u(x.url), x.title ?? ""]),
     u: urls,
   };
   const bytes = await pipe(new TextEncoder().encode(JSON.stringify(small)), new CompressionStream("deflate-raw"));
@@ -67,6 +67,7 @@ export async function unpack(link: string): Promise<Found> {
     answers,
     ...(j.w ? { waitLine: text(j.w, 420) } : {}),
     limits: j.l.slice(0, 12).filter((x: unknown[]) => /^\d{1,6}$/.test(String(x[0]))).map((x: [string, number]) => ({ number: String(x[0]), url: url(x[1]) ?? "" })),
+    ...(j.o ? { skips: true } : {}),
     checks: j.c.slice(0, 8).filter((x: number[]) => TRIED[x[0]]).map((x: number[]) => ({ text: TRIED[x[0]], ok: !!x[1], url: url(x[2]) })),
     settings: j.s.slice(0, 8).map((x: [string, number, number, number]) => ({ host: host(x[0]), pkce: !!x[1], refresh: !!x[2], register: !!x[3] })),
     links: { portal: url(j.k[0]), create: url(j.k[1]), review: url(j.k[2]) },

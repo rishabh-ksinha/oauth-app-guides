@@ -42,6 +42,17 @@ test("a line that isn't on the page any more is thrown out", async () => {
   assert.equal(g!.everyone.text, "They don't say");
 });
 
+test("a review you can skip isn't in the way", async () => {
+  const web = (distrust: string[] = []) => new FakeWeb({ ...CAPPED, gate: "review", open: "yes" }, { gate: "requires a review", open: "without a review" }, distrust);
+  const { guide: g } = await run(web(["limit"]));
+  assert.equal(g!.speed, "today");
+  assert.match(g!.why, /only reviews apps that go in its marketplace/);
+  assert.ok(g!.steps.some((s) => /pick private or unlisted/.test(s.body)));
+  assert.equal((await run(web())).guide!.speed, "capped"); // private apps can have a limit too
+  const { guide: doubted } = await run(web(["open"])); // no line we believe, so the review stays
+  assert.equal(doubted!.speed, "review");
+});
+
 test("no OAuth means no app to create", async () => {
   const { guide: g } = await run(new FakeWeb({ ...CAPPED, oauth: "key" }));
   assert.equal(g!.speed, "no-app");

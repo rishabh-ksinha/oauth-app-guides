@@ -5,7 +5,7 @@ import { Web, type Ask, type Page, type Reply } from "../lib/web.ts";
 
 export const PAGES: Page[] = [
   { url: "https://docs.acmecrm.com/oauth/create-app", title: "Create an OAuth app", text: "Any developer can create an OAuth app in the developer portal.\nSee [the developer portal](https://build.acmecrm.com/apps) for your apps.\nConnect your users with the OAuth 2.0 authorization code flow." },
-  { url: "https://docs.acmecrm.com/publish/review", title: "App review", text: "Before review your app is limited to 25 workspaces.\nPublishing requires a review from our team, which can take up to 2 weeks." },
+  { url: "https://docs.acmecrm.com/publish/review", title: "App review", text: "Before review your app is limited to 25 workspaces.\nPublishing requires a review from our team, which can take up to 2 weeks.\nA private app can be shared with any company through an install link, without a review." },
 ];
 
 /** Answers from a script. Lines are "chosen" when they contain the words given for that question. */
@@ -27,7 +27,7 @@ export class FakeWeb extends Web {
         return [k, { pick: hit?.[0] ?? "none", sure: hit ? 0.9 : 0, yes: 0 }];
       }
       if (kind === "true") return [k, { pick: "yes", sure: 1, yes: this.distrust.includes(key) ? 0.1 : 0.95 }];
-      if (kind === "limit") return [k, { pick: "yes", sure: 1, yes: /limited to/.test(a.ask) ? 0.95 : 0.1 }];
+      if (kind === "limit") return [k, { pick: "yes", sure: 1, yes: /limited to/.test(a.ask) && !this.distrust.includes("limit") ? 0.95 : 0.1 }];
       if (k === "door") return [k, { pick: "line1", sure: 0.9, yes: 0 }];
       const v = this.answers[k] ?? (QUESTIONS.find((q) => q.key === k)?.options ? undefined : "no");
       return [k, v ? { pick: v, sure: 0.95, yes: v === "yes" ? 0.97 : 0.03 } : null];

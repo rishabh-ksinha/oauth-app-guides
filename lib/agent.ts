@@ -4,7 +4,7 @@
 //   2  ask every question once, and collect pages at the same time
 //   3  read the provider's own pages
 //   4  ask again with only the provider's words in front of it, and pick the line that answers each question
-//   5  look again where there isn't enough
+//   5  look again where there isn't enough, and for a way round the review
 //   6  let a second judge read every line before we quote it
 //   7  open the pages, try the public addresses, write the guide
 import { compose, type Found } from "./compose.ts";
@@ -121,11 +121,17 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   if (settled.gate.value === "admin" && settled.admin.value === "no") settled.admin = { value: "unsure", sure: 0, torn: true };
   yield say("doubt", doubts.length ? `Asked again with only ${n}'s own words. Changed or doubted: ${doubts.join("; ")}` : `Asked again with only ${n}'s own words. Nothing changed`);
 
-  // 5. Look again where a main answer has no line behind it.
+  // 5. Look again where a main answer has no line behind it. If it looks like a review stands in the way, also look for
+  //    a way round it. Many providers only review what goes in their marketplace, and say so on another page.
   const noApp = ["key", "none", "server"].includes(settled.oauth.value) && settled.oauth.sure >= 0.7;
   const thin = noApp ? [] : MAIN.filter((q) => q.key !== "oauth" && (settled[q.key].sure < 0.7 || !line[q.key]) && !(q.key === "wait" && ["none", "admin"].includes(settled.gate.value) && settled.gate.sure > 0.7)).slice(0, 3);
+  if (thin.length) yield say("doubt", `Not enough on ${thin.map((q) => TOPIC[q.key][0]).join(", ")}. Looking again for just that`);
+  const reviewed = !noApp && ["review", "security"].includes(settled.gate.value);
+  if (reviewed) {
+    yield say("ask", "It looks like a review. Checking if there's a way round it, like a private app or an install link");
+    thin.push(byKey.open);
+  }
   if (thin.length) {
-    yield say("doubt", `Not enough on ${thin.map((q) => TOPIC[q.key][0]).join(", ")}. Looking again for just that`);
     const again = (await Promise.all(thin.map((q) => soft(web.search(`${n} ${TOPIC[q.key][1]}`, first), [])))).flat();
     keep(again);
     for (const p of again.filter((x) => isOfficial(x.url, app.brand) && !isOld(x.url))) {
@@ -147,7 +153,8 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   // 6. A second judge reads every line we'd like to quote. This is what keeps a Play Store review time out of a
   //    Google OAuth guide. The same call finds the "create app" link and the customer limit.
   const doors = appLinks(official(), app);
-  const limitLines = settled.gate.value === "cap" ? limitCandidates(book) : [];
+  const wayRound = reviewed && settled.open.value === "yes" && settled.open.sure >= 0.6;
+  const limitLines = settled.gate.value === "cap" || wayRound ? limitCandidates(book) : [];
   const checks: Record<string, Ask> = {
     ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holdsUp(n, byKey[k], settled[k].value, l.full) }])),
     ...Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line gives the largest number of customers, users, installs or connections that a new, free, uncertified or unapproved developer app can have at ${n}: “${l.full}”` }])),
@@ -161,6 +168,13 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     if (!good.includes("gate")) good.push("gate");
   }
   const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
+  const skips = wayRound && settled.gate.value !== "partner" && (verdict.true_open?.yes ?? 0) >= 0.75;
+  if (skips) {
+    settled.gate = { value: limits.length ? "cap" : settled.admin.value === "yes" && settled.admin.sure >= 0.6 ? "admin" : "none", sure: settled.open.sure, torn: true };
+    line.gate = line.open;
+    if (!good.includes("gate")) good.push("gate");
+    yield say("doubt", `There is one. ${n} only reviews apps that go in its marketplace`);
+  }
   const door = verdict.door && verdict.door.sure >= 0.4 ? doors[Number(verdict.door.pick.replace("line", "")) - 1]?.url : undefined;
 
   // 7. Open the pages and see if the lines are there. Try the addresses.
@@ -203,7 +217,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   });
 
   const result: Found = {
-    made: state.today, app, answers, waitLine: proof.wait ? line.wait.full : undefined, limits, checks: tried.checks, settings: tried.settings,
+    made: state.today, app, answers, waitLine: proof.wait ? line.wait.full : undefined, limits, ...(skips ? { skips } : {}), checks: tried.checks, settings: tried.settings,
     links: { portal: door, create: proof.create?.url ?? pageAbout("create")?.url, review: proof.wait?.url ?? proof.gate?.url ?? pageAbout("gate")?.url },
     sources: official().sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: p.title.split(/\s[|–—]\s/)[0].slice(0, 90), official: true })),
   };
@@ -217,6 +231,7 @@ const TOPIC: Record<string, [string, string]> = {
   sandbox: ["testing before approval", "free sandbox, trial or developer account to test an integration"],
   gate: ["what stands in the way of real customers", "limits for new, unverified or uncertified apps, and the approval needed before production customers connect"],
   wait: ["how long approval takes", "how many business days or weeks app review, certification or approval takes"],
+  open: ["a way round the review", "private or unlisted app: share an install link with customers at other companies without app review or a marketplace listing"],
   cost: ["what it costs", "developer pricing: fees for the API, app connections or partner tier"],
 };
 const ABOUT: Record<string, RegExp> = {
