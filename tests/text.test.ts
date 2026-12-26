@@ -1,0 +1,32 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { days, sayDays, shortQuote, toLines } from "../lib/text.ts";
+
+const wait = (line: string) => { const d = days(line); return d && sayDays(d); };
+
+test("reads a waiting time the way a person would", () => {
+  assert.equal(wait("Publishing requires a review, which can take up to 1 week."), "up to 1 week");
+  assert.equal(wait("Manual reviews are typically completed within 24–48 hours."), "1 to 2 days");
+  assert.equal(wait("we usually estimate about 1 to 2 months"), "1 to 2 months");
+  assert.equal(wait("Restricted scope: 6 weeks"), "6 weeks");
+  assert.equal(wait("Apps must have a privacy policy"), null);
+});
+
+test("with two times in one line, the longer one counts", () => {
+  assert.equal(wait("up to 10 business days for feedback, then up to 10 weeks for the functional review"), "up to 10 weeks");
+});
+
+test("a table row keeps its own words, and the model gets the column names", () => {
+  const [row] = toLines("| | Starter | Core |\n|---|---|---|\n| Connections (maximum) | 5 | 50 |");
+  assert.equal(row.text, "Connections (maximum): 5, 50");
+  assert.equal(row.full, "Connections (maximum): Starter 5, Core 50");
+});
+
+test("code and long addresses never become quotes", () => {
+  assert.deepEqual(toLines("GET https://example.com/oauth/authorize?response_type=code&client_id={KEY}&scope=read"), []);
+});
+
+test("quotes stay under fifteen words", () => {
+  const long = "Until a production access request is submitted and approved, your app cannot be installed in any customer's production account at all";
+  assert.ok(shortQuote(long, /approved/).split(" ").length <= 14);
+});
