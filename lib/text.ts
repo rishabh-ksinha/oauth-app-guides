@@ -72,7 +72,7 @@ export function shortQuote(line: string, hit?: RegExp, max = 14): string {
   if (words.length <= max) return /\b(you|the|an?|to|of|and|or|for|with|in|on|is|are|your|that|which|by|from|must)$/i.test(line) ? `${line}…` : line; // a page can break a sentence in half
   const at = hit ? line.slice(0, Math.max(0, line.search(hit))).split(" ").length - 1 : 0;
   const start = Math.max(0, Math.min(at - 4, words.length - max));
-  const cut = words.slice(start, start + max).join(" ").replace(/[,;:(–-]+$/, "");
+  const cut = words.slice(start, start + max).join(" ").replace(/:\d+\.$|[,;:(–-]+$/, ""); // "steps:1." is where a list began
   return `${start ? "…" : ""}${cut}${start + max < words.length ? "…" : ""}`;
 }
 
@@ -81,7 +81,7 @@ const VAGUE: Record<string, [number, number]> = { couple: [2, 3], few: [2, 4], s
 const UNIT: Record<string, number> = { hour: 1 / 24, day: 1, week: 7, month: 30 };
 const N = "(\\d+(?:\\.\\d+)?|one|two|three|four|five|six|seven|eight|ten|twelve|few|several|couple)";
 
-const SPAN = new RegExp(`(up to|within|less than|under|at least|minimum of|around|about)?\\s*(?:an?\\s+)?${N}(?:\\s*(?:-|–|—|to|or|and)\\s*${N})?\\s*(?:of\\s+)?(business|working)?[\\s-]*(hour|day|week|month)s?\\b`, "i");
+const SPAN = new RegExp(`(up to|no more than|no longer than|at most|within|less than|under|at least|minimum of|around|about)?\\s*(?:an?\\s+)?${N}(?:\\s*(?:-|–|—|to|or|and)\\s*${N})?\\s*(?:of\\s+)?(business|working)?[\\s-]*(hour|day|week|month)s?\\b`, "i");
 
 /** Waiting time in a sentence, in days. "24–48 hours" gives [1, 2]. With several in one line, the longest one counts:
  *  "10 business days for feedback, then up to 10 weeks" gives [0, 70], and a 0 reads as "up to". */
@@ -92,7 +92,7 @@ export function days(line: string): [number, number] | null {
     const n = (s: string) => NUM[s] ?? Number(s);
     const lo = n(m[2]) * each, hi = n(m[3] ?? m[2]) * each;
     const week = (d: number) => (each === 1.4 && d > 5 && d < 7 ? 7 : d); // four working days always fit in a week, and "6 days" next to them looks wrong
-    return [/up to|within|less than|under/.test(m[1] ?? "") && !m[3] ? 0 : Math.max(1, week(lo)), week(hi)];
+    return [/up to|no more|no longer|at most|within|less than|under/.test(m[1] ?? "") && !m[3] ? 0 : Math.max(1, week(lo)), week(hi)];
   });
   if (!all.length) return null;
   return [Math.round(Math.min(...all.map((x) => x[0]))), Math.max(1, Math.round(Math.max(...all.map((x) => x[1]))))];

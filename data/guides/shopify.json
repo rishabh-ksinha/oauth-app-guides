@@ -16,11 +16,12 @@
     "key": "oauth",
     "value": "user",
     "confidence": 1,
-    "level": "read",
+    "level": "quoted",
     "source": {
-     "url": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
-     "title": "Create apps using the Dev Dashboard",
-     "official": true
+     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/authenticate-standalone-apps?lang=node",
+     "official": true,
+     "quote": "…they authenticate using the OAuth authorization code grant flow: redirect the merchant to Shopify…",
+     "onPage": true
     }
    },
    {
@@ -30,7 +31,6 @@
     "level": "quoted",
     "source": {
      "url": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
-     "title": "Create apps using the Dev Dashboard",
      "official": true,
      "quote": "Step 1: Create a new app",
      "onPage": true
@@ -39,12 +39,13 @@
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.78,
-    "level": "read",
+    "confidence": 0.82,
+    "level": "quoted",
     "source": {
-     "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
-     "title": "App Store requirements",
-     "official": true
+     "url": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review",
+     "official": true,
+     "quote": "Development stores can be used to test apps to ensure they're free of bugs…",
+     "onPage": true
     }
    },
    {
@@ -53,152 +54,105 @@
     "confidence": 0.99,
     "level": "quoted",
     "source": {
-     "url": "https://shopify.dev/docs/apps/launch/built-for-shopify",
-     "title": "About Built for Shopify",
+     "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
      "official": true,
-     "quote": "The Shopify app review team will review your application, and will let you know…",
+     "quote": "During the review process your app changes status: Draft, Submitted, Reviewed, and Published.",
      "onPage": true
     }
    },
    {
     "key": "wait",
-    "value": "unpublished",
-    "confidence": 0.9,
-    "level": "read",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/launch/built-for-shopify/annual-reviews",
-     "title": "Built for Shopify annual reviews",
-     "official": true
-    }
-   },
-   {
-    "key": "cost",
-    "value": "review",
-    "confidence": 0.85,
+    "value": "weeks6",
+    "confidence": 0.7,
     "level": "quoted",
     "source": {
-     "url": "https://help.shopify.com/en/partners/partner-program/glossary",
-     "title": "Shopify Help Center | Shopify Partners glossary",
+     "url": "https://www.shopify.com/partners/blog/how-to-build-a-shopify-app?itcat=partner_blog&itterm=building_shopify_apps",
      "official": true,
-     "quote": "App store registration fee: A one-time $19 USD fee to join the app revenue…"
-    },
-    "note": "Pages disagree on this one."
-   },
-   {
-    "key": "admin",
-    "value": "yes",
-    "confidence": 0.9,
-    "level": "read",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/build/authentication-authorization",
-     "title": "About app authentication",
-     "official": true
-    }
-   },
-   {
-    "key": "listing",
-    "value": "unsure",
-    "confidence": 0.3,
-    "level": "unsure",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
-     "title": "App Store requirements",
-     "official": true
-    }
-   },
-   {
-    "key": "open",
-    "value": "no",
-    "confidence": 0.73,
-    "level": "quoted",
-    "source": {
-     "url": "https://help.shopify.com/en/partners/partner-program/how-to-qualify.md",
-     "title": "Requirements for the Shopify Certified Technology Partner Program",
-     "official": true,
-     "quote": "Any new or unlisted apps are reviewed independently by the Program team.",
+     "quote": "…usually takes our partners a few weeks to complete, and includes the follow steps:1.",
      "onPage": true
     },
     "note": "Pages disagree on this one."
    },
    {
+    "key": "cost",
+    "value": "review",
+    "confidence": 0.84,
+    "level": "read",
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "admin",
+    "value": "yes",
+    "confidence": 0.94,
+    "level": "quoted",
+    "source": {
+     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant?lang=node",
+     "official": true,
+     "quote": "…runs inside the Shopify admin, or the authorization code grant if it runs outside.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "listing",
+    "value": "unsure",
+    "confidence": 0.46,
+    "level": "unsure"
+   },
+   {
+    "key": "open",
+    "value": "no",
+    "confidence": 0.84,
+    "level": "read",
+    "note": "Pages disagree on this one."
+   },
+   {
     "key": "partner",
     "value": "no",
-    "confidence": 0.64,
-    "level": "read",
-    "source": {
-     "url": "https://help.shopify.com/en/partners/partner-program/how-to-qualify.md",
-     "title": "Requirements for the Shopify Certified Technology Partner Program",
-     "official": true
-    }
+    "confidence": 0.68,
+    "level": "read"
    },
    {
     "key": "switch",
-    "value": "yes",
-    "confidence": 0.63,
-    "level": "read",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/launch/app-store-review/pass-app-review",
-     "title": "Pass app review",
-     "official": true
-    },
-    "note": "Pages disagree on this one."
+    "value": "unsure",
+    "confidence": 0.3,
+    "level": "unsure"
    },
    {
     "key": "video",
-    "value": "unsure",
-    "confidence": 0.44,
-    "level": "unsure",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
-     "title": "App Store requirements",
-     "official": true
-    }
+    "value": "no",
+    "confidence": 0.66,
+    "level": "read",
+    "note": "Pages disagree on this one."
    },
    {
     "key": "privacy",
-    "value": "yes",
-    "confidence": 0.44,
-    "level": "unsure",
-    "source": {
-     "url": "https://www.shopify.com/legal/api-terms",
-     "title": "Shopify API License and Terms of Use - Shopify",
-     "official": true
-    },
-    "note": "Pages disagree on this one."
+    "value": "unsure",
+    "confidence": 0.38,
+    "level": "unsure"
    },
    {
     "key": "domain",
     "value": "unsure",
-    "confidence": 0.03,
+    "confidence": 0.24,
     "level": "unsure"
    },
    {
     "key": "business",
     "value": "no",
-    "confidence": 0.56,
-    "level": "unsure"
+    "confidence": 0.65,
+    "level": "read"
    },
    {
     "key": "login",
-    "value": "unsure",
-    "confidence": 0.44,
-    "level": "unsure",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
-     "title": "App Store requirements",
-     "official": true
-    }
+    "value": "no",
+    "confidence": 0.58,
+    "level": "unsure"
    },
    {
     "key": "customers",
     "value": "no",
-    "confidence": 0.92,
-    "level": "read",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review?locale=en",
-     "title": "Submit your app for review",
-     "official": true
-    }
+    "confidence": 0.96,
+    "level": "read"
    },
    {
     "key": "security",
@@ -209,22 +163,20 @@
    {
     "key": "scopes",
     "value": "yes",
-    "confidence": 0.7,
+    "confidence": 0.74,
     "level": "read",
     "source": {
-     "url": "https://shopify.dev/docs/api/shop/guides/creating-a-client",
-     "title": "Create an app",
+     "url": "https://shopify.dev/docs/api/usage/access-scopes",
      "official": true
     }
    },
    {
     "key": "special",
     "value": "yes",
-    "confidence": 0.98,
+    "confidence": 1,
     "level": "quoted",
     "source": {
      "url": "https://shopify.dev/docs/api/usage/access-scopes",
-     "title": "Shopify API access scopes",
      "official": true,
      "quote": "Some access scopes need Shopify's approval before you can declare them.",
      "onPage": true
@@ -233,27 +185,14 @@
    {
     "key": "expires",
     "value": "unsure",
-    "confidence": 0.1,
-    "level": "unsure",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
-     "title": "Access tokens",
-     "official": true
-    }
+    "confidence": 0.18,
+    "level": "unsure"
    },
    {
     "key": "rotates",
-    "value": "no",
-    "confidence": 0.44,
-    "level": "quoted",
-    "source": {
-     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
-     "title": "Access tokens",
-     "official": true,
-     "quote": "…On a refresh, the previous refresh token remains usable until your app uses the…",
-     "onPage": true
-    },
-    "note": "Pages disagree on this one."
+    "value": "unsure",
+    "confidence": 0.48,
+    "level": "unsure"
    },
    {
     "key": "pkce",
@@ -268,10 +207,11 @@
    {
     "key": "hosts",
     "value": "yes",
-    "confidence": 0.66,
+    "confidence": 0.71,
     "level": "read"
    }
   ],
+  "waitLine": "The app submission and review process usually takes our partners a few weeks to complete, and includes the follow steps:1.",
   "limits": [],
   "checks": [
    {
@@ -290,15 +230,13 @@
     "host": "accounts.shopify.com",
     "pkce": true,
     "refresh": true,
-    "register": false,
-    "authorize": "https://accounts.shopify.com/oauth/authorize",
-    "at": "https://accounts.shopify.com/.well-known/openid-configuration"
+    "register": false
    }
   ],
   "links": {
    "portal": "https://dev.shopify.com/dashboard/",
    "create": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
-   "review": "https://shopify.dev/docs/apps/launch/built-for-shopify"
+   "review": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review"
   },
   "sources": [
    {
@@ -307,8 +245,13 @@
     "official": true
    },
    {
-    "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review?locale=en",
+    "url": "https://shopify.dev/docs/apps/launch/app-store-review/submit-app-for-review",
     "title": "Submit your app for review",
+    "official": true
+   },
+   {
+    "url": "https://help.shopify.com/en/partners/help-support/faq/unpublished-app-deprecation",
+    "title": "Shopify Help Center",
     "official": true
    },
    {
@@ -317,28 +260,23 @@
     "official": true
    },
    {
+    "url": "https://shopify.dev/docs/apps/launch/distribution",
+    "title": "About app distribution",
+    "official": true
+   },
+   {
     "url": "https://shopify.dev/docs/apps/build/dev-dashboard/create-apps-using-dev-dashboard",
     "title": "Create apps using the Dev Dashboard",
     "official": true
    },
    {
-    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant?lang=curl",
+    "url": "https://shopify.dev/docs/apps/build/authentication-authorization/client-credentials-grant?lang=node",
     "title": "Authenticate an app for stores in your organization",
     "official": true
    },
    {
     "url": "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens",
     "title": "Access tokens",
-    "official": true
-   },
-   {
-    "url": "https://shopify.dev/docs/apps/launch/shopify-app-store/app-store-requirements",
-    "title": "App Store requirements",
-    "official": true
-   },
-   {
-    "url": "https://shopify.dev/docs/apps/launch/app-store-review/review-process",
-    "title": "About the app review process",
     "official": true
    }
   ]

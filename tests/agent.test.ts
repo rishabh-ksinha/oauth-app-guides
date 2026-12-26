@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { investigate, type Event } from "../lib/agent.ts";
+import { compose } from "../lib/compose.ts";
 import { Busy } from "../lib/mcp.ts";
 import { told } from "../lib/questions.ts";
 import { BESIDE, FakeWeb, look, PAGES, SLOWER } from "./fake.ts";
@@ -12,7 +13,7 @@ async function run(web: FakeWeb, seen: boolean | null = true, input = "acmecrm.c
   const events: Event[] = [];
   for await (const e of investigate(input, look(seen), web)) events.push(e);
   const last = events.at(-1)!;
-  return { log: events.flatMap((e) => ("log" in e ? [e.log.text] : [])), guide: "guide" in last ? last.guide : undefined, error: "error" in last ? last : undefined };
+  return { log: events.flatMap((e) => ("log" in e ? [e.log.text] : [])), guide: "guide" in last ? last.guide : undefined, found: "guide" in last ? last.found : undefined, error: "error" in last ? last : undefined };
 }
 
 test("writes a guide from the provider's own lines", async () => {
@@ -120,9 +121,17 @@ test("a written limit beats the model's guess about what's in the way", async ()
     assert.match(g.answers.find((x) => x.key === "gate")!.source!.quote!, /limited to 25/);
   }
   assert.equal((await speed("admin", ["limit"])).speed, "admin"); // no line we believe
+  assert.equal((await speed("cap", ["limit"])).speed, "review"); // a limit nobody puts a number on is a review
   assert.equal((await speed("partner")).speed, "partner"); // a partner agreement is still the bigger step
   const testers = [{ url: "https://docs.acmecrm.com/publish/review", title: "App review", text: "Before review your app is limited to 25 test users.\nPublishing requires a review from our team." }];
   assert.equal((await run(new FakeWeb({ ...CAPPED, gate: "review", open: "no" }, {}, [], testers))).guide!.speed, "review"); // test users aren't customers
+});
+
+test("two limits: the headline uses the one it quotes, and mentions the other", async () => {
+  const { found } = await run(new FakeWeb(CAPPED, LINES));
+  const { limit } = compose({ ...found!, limits: [{ number: "25", url: PAGES[1].url }, { number: "10", url: PAGES[0].url }] });
+  assert.equal(limit!.text, "25 before approval");
+  assert.match(limit!.clash!, /says 10\./);
 });
 
 test("no OAuth means no app to create", async () => {

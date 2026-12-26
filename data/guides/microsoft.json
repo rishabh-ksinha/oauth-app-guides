@@ -28,196 +28,128 @@
     "key": "create",
     "value": "self",
     "confidence": 1,
-    "level": "quoted",
+    "level": "read",
     "source": {
-     "url": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
-     "official": true,
-     "quote": "Register an app with your OAuth 2.0 provider (your identity provider) to get a…",
-     "onPage": true
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
+     "official": true
     }
    },
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.86,
-    "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program-get-started",
-     "official": true
-    }
+    "confidence": 0.74,
+    "level": "read"
    },
    {
     "key": "gate",
     "value": "admin",
-    "confidence": 0.78,
-    "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
-     "official": true
-    }
+    "confidence": 0.66,
+    "level": "read"
    },
    {
     "key": "wait",
-    "value": "weeks6",
-    "confidence": 0.38,
+    "value": "unsure",
+    "confidence": 0.71,
     "level": "unsure",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
-     "official": true
-    },
     "note": "Pages disagree on this one."
    },
    {
     "key": "cost",
     "value": "unpublished",
-    "confidence": 0.59,
-    "level": "unsure",
-    "source": {
-     "url": "https://learn.microsoft.com/en-au/windows/apps/publish/partner-center/account-types-locations-and-fees",
-     "official": true
-    },
-    "note": "Pages disagree on this one."
+    "confidence": 0.76,
+    "level": "read"
    },
    {
     "key": "admin",
     "value": "unsure",
     "confidence": 0,
     "level": "unsure",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow",
-     "official": true
-    },
     "note": "Pages disagree on this one."
    },
    {
     "key": "listing",
     "value": "no",
-    "confidence": 0.98,
-    "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
-     "official": true
-    }
+    "confidence": 0.96,
+    "level": "read"
    },
    {
     "key": "open",
     "value": "yes",
-    "confidence": 0.92,
-    "level": "quoted",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2?view=graph-rest-1.0",
-     "official": true,
-     "quote": "Accounts in any organizational directory: Select this option if you want users in any…",
-     "onPage": true
-    }
-   },
-   {
-    "key": "partner",
-    "value": "no",
-    "confidence": 0.96,
+    "confidence": 0.7,
     "level": "read",
     "source": {
-     "url": "https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program",
-     "official": true
-    }
-   },
-   {
-    "key": "switch",
-    "value": "no",
-    "confidence": 0.65,
-    "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret",
+     "url": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2",
      "official": true
     },
     "note": "Pages disagree on this one."
    },
    {
+    "key": "partner",
+    "value": "no",
+    "confidence": 0.96,
+    "level": "read"
+   },
+   {
+    "key": "switch",
+    "value": "no",
+    "confidence": 0.66,
+    "level": "read"
+   },
+   {
     "key": "video",
     "value": "no",
-    "confidence": 0.94,
-    "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/publish",
-     "official": true
-    }
+    "confidence": 0.92,
+    "level": "read"
    },
    {
     "key": "privacy",
     "value": "unsure",
-    "confidence": 0.44,
-    "level": "unsure",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/checklist",
-     "official": true
-    }
+    "confidence": 0.34,
+    "level": "unsure"
    },
    {
     "key": "domain",
     "value": "no",
     "confidence": 0.71,
     "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/entra/external-id/microsoft-account",
-     "official": true
-    },
     "note": "Pages disagree on this one."
    },
    {
     "key": "business",
     "value": "no",
-    "confidence": 0.76,
+    "confidence": 0.78,
     "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/entra/external-id/microsoft-account",
-     "official": true
-    }
+    "note": "Pages disagree on this one."
    },
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.82,
-    "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/add-in-submission-guide",
-     "official": true
-    }
+    "confidence": 0.88,
+    "level": "read"
    },
    {
     "key": "customers",
     "value": "no",
-    "confidence": 0.83,
-    "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq",
-     "official": true
-    }
+    "confidence": 0.82,
+    "level": "read"
    },
    {
     "key": "security",
     "value": "no",
     "confidence": 0.94,
-    "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/microsoft-365-app-certification/docs/certification",
-     "official": true
-    }
+    "level": "read"
    },
    {
     "key": "scopes",
     "value": "no",
-    "confidence": 0.73,
+    "confidence": 0.65,
     "level": "read",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc",
-     "official": true
-    },
     "note": "Pages disagree on this one."
    },
    {
     "key": "special",
     "value": "yes",
-    "confidence": 0.92,
+    "confidence": 0.9,
     "level": "quoted",
     "source": {
      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc",
@@ -229,7 +161,7 @@
    {
     "key": "expires",
     "value": "yes",
-    "confidence": 0.76,
+    "confidence": 0.74,
     "level": "quoted",
     "source": {
      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens",
@@ -241,30 +173,26 @@
    {
     "key": "rotates",
     "value": "no",
-    "confidence": 0.77,
-    "level": "quoted",
-    "source": {
-     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
-     "official": true,
-     "quote": "…server MAY issue a new refresh token, in which case the client MUST discard…",
-     "onPage": true
-    },
+    "confidence": 0.73,
+    "level": "read",
     "note": "Pages disagree on this one."
    },
    {
     "key": "pkce",
     "value": "supported",
     "confidence": 0.6,
-    "level": "read",
+    "level": "quoted",
     "source": {
-     "url": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
-     "official": true
+     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+     "official": true,
+     "quote": "…code flow paired with Proof Key for Code Exchange (PKCE) and OpenID Connect (OIDC)…",
+     "onPage": true
     }
    },
    {
     "key": "hosts",
-    "value": "no",
-    "confidence": 0.53,
+    "value": "unsure",
+    "confidence": 0.05,
     "level": "unsure"
    }
   ],
@@ -273,48 +201,47 @@
   "settings": [],
   "links": {
    "portal": "https://entra.microsoft.com/",
-   "create": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
-   "review": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center"
+   "create": "https://learn.microsoft.com/en-us/graph/auth-register-app-v2"
   },
   "sources": [
    {
     "url": "https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/deploy-and-publish/appsource/publish",
-    "title": "Publish App on Teams Store - Teams",
-    "official": true
-   },
-   {
-    "url": "https://learn.microsoft.com/en-au/windows/apps/publish/partner-center/account-types-locations-and-fees",
-    "title": "Account types, locations, and fees",
+    "title": "Publish App on Teams Store",
     "official": true
    },
    {
     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
-    "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity pla",
+    "title": "Microsoft identity platform and OAuth 2.0 authorization code flow",
     "official": true
    },
    {
-    "url": "https://www.microsoft.com/en-us/power-platform/products/power-apps/pricing",
-    "title": "Power Apps Licensing and Pricing",
+    "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+    "title": "Publisher verification overview",
     "official": true
    },
    {
     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow",
-    "title": "OAuth 2.0 client credentials flow on the Microsoft identity platform - Microsoft identity",
+    "title": "OAuth 2.0 client credentials flow on the Microsoft identity platform",
     "official": true
    },
    {
     "url": "https://learn.microsoft.com/en-us/advertising/guides/authentication-oauth-register?view=bingads-13",
-    "title": "Register an application - Microsoft Advertising API",
+    "title": "Register an application",
     "official": true
    },
    {
-    "url": "https://learn.microsoft.com/en-us/microsoft-365-app-certification/docs/certification",
-    "title": "Microsoft 365 Certification framework overview - Microsoft 365 App Certification",
+    "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
+    "title": "Make your solutions available in Microsoft Marketplace and within Office",
     "official": true
    },
    {
     "url": "https://learn.microsoft.com/en-us/entra/identity/saas-apps/openidoauth-tutorial",
-    "title": "Configure an OpenID Connect OAuth application from Microsoft Entra app gallery - Microsoft",
+    "title": "Configure an OpenID Connect OAuth application from Microsoft Entra app gallery",
+    "official": true
+   },
+   {
+    "url": "https://learn.microsoft.com/en-us/entra/verified-id/how-to-create-a-free-developer-account",
+    "title": "Create a Microsoft Entra developer tenant",
     "official": true
    }
   ]

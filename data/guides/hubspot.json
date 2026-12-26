@@ -18,21 +18,19 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide",
-     "title": "OAuth Quickstart Guide - HubSpot docs",
+     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
      "official": true,
-     "quote": "HubSpot supports the OAuth 2.0 Authorization Code grant type, which can be broken down…",
+     "quote": "…installation by multiple HubSpot accounts or listing on the HubSpot Marketplace must use OAuth.",
      "onPage": true
     }
    },
    {
     "key": "create",
     "value": "self",
-    "confidence": 0.99,
+    "confidence": 1,
     "level": "quoted",
     "source": {
      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
-     "title": "Manage apps in HubSpot - HubSpot docs",
      "official": true,
      "quote": "…up OAuth authentication or request validation for your app, you can find the required…",
      "onPage": true
@@ -41,11 +39,10 @@
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.96,
+    "confidence": 0.92,
     "level": "quoted",
     "source": {
      "url": "https://developers.hubspot.com/blog/oauth-token-management-hubspot-integrations",
-     "title": "Production-Ready OAuth Token Management for HubSpot Integrations",
      "official": true,
      "quote": "You receive up to 10 free developer test accounts with a 90-day Enterprise trial.",
      "onPage": true
@@ -54,177 +51,120 @@
    {
     "key": "gate",
     "value": "cap",
-    "confidence": 0.93,
+    "confidence": 0.82,
     "level": "quoted",
     "source": {
      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
-     "title": "Manage apps in HubSpot - HubSpot docs",
      "official": true,
-     "quote": "Until your app is reviewed by the HubSpot Ecosystem Quality team and listed on…",
+     "quote": "…Ecosystem Quality team and listed on the Marketplace, you’ll be limited to 25 installs.",
      "onPage": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "wait",
-    "value": "unpublished",
-    "confidence": 0.5,
-    "level": "unsure",
+    "value": "longer",
+    "confidence": 0.75,
+    "level": "quoted",
     "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
-     "title": "HubSpot Marketplace | HubSpot Marketplace certification requirements - HubSpot docs",
-     "official": true
+     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
+     "official": true,
+     "quote": "…process should take no more than 60 days from the time feedback is shared.",
+     "onPage": true
     },
     "note": "Pages disagree on this one."
    },
    {
     "key": "cost",
     "value": "unpublished",
-    "confidence": 0.89,
-    "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
-     "title": "HubSpot Marketplace | HubSpot Marketplace certification requirements - HubSpot docs",
-     "official": true
-    }
+    "confidence": 0.88,
+    "level": "read"
    },
    {
     "key": "admin",
     "value": "yes",
-    "confidence": 0.94,
+    "confidence": 0.92,
     "level": "read",
     "source": {
      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
-     "title": "Working with OAuth - HubSpot docs",
      "official": true
     }
    },
    {
     "key": "listing",
     "value": "no",
-    "confidence": 0.96,
-    "level": "quoted",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/overview",
-     "title": "Authentication overview - HubSpot docs",
-     "official": true,
-     "quote": "…you only want to install your app in a specific set of allowlisted accounts.",
-     "onPage": true
-    }
+    "confidence": 0.98,
+    "level": "read"
    },
    {
     "key": "open",
-    "value": "unsure",
-    "confidence": 0.26,
-    "level": "unsure",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
-     "title": "Working with OAuth - HubSpot docs",
-     "official": true
-    }
+    "value": "yes",
+    "confidence": 0.76,
+    "level": "read"
    },
    {
     "key": "partner",
     "value": "no",
     "confidence": 0.94,
-    "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
-     "title": "App listing requirements in the HubSpot Marketplace - HubSpot docs",
-     "official": true
-    }
+    "level": "read"
    },
    {
     "key": "switch",
-    "value": "no",
-    "confidence": 0.42,
-    "level": "unsure",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide",
-     "title": "OAuth Quickstart Guide - HubSpot docs",
-     "official": true
-    },
-    "note": "Pages disagree on this one."
+    "value": "unsure",
+    "confidence": 0.38,
+    "level": "unsure"
    },
    {
     "key": "video",
     "value": "no",
     "confidence": 0.96,
-    "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
-     "title": "HubSpot Marketplace | HubSpot Marketplace certification requirements - HubSpot docs",
-     "official": true
-    }
+    "level": "read"
    },
    {
     "key": "privacy",
     "value": "no",
-    "confidence": 0.84,
+    "confidence": 0.75,
     "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
-     "title": "App listing requirements in the HubSpot Marketplace - HubSpot docs",
-     "official": true
-    }
+    "note": "Pages disagree on this one."
    },
    {
     "key": "domain",
     "value": "no",
-    "confidence": 0.78,
+    "confidence": 0.66,
     "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
-     "title": "Manage apps in HubSpot - HubSpot docs",
-     "official": true
-    }
+    "note": "Pages disagree on this one."
    },
    {
     "key": "business",
     "value": "no",
-    "confidence": 0.71,
+    "confidence": 0.75,
     "level": "read"
    },
    {
     "key": "login",
     "value": "no",
     "confidence": 0.96,
-    "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
-     "title": "Manage apps in HubSpot - HubSpot docs",
-     "official": true
-    }
+    "level": "read"
    },
    {
     "key": "customers",
     "value": "no",
     "confidence": 0.96,
-    "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
-     "title": "HubSpot Marketplace | HubSpot Marketplace certification requirements - HubSpot docs",
-     "official": true
-    }
+    "level": "read"
    },
    {
     "key": "security",
     "value": "no",
-    "confidence": 0.96,
-    "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/certification-requirements",
-     "title": "HubSpot Marketplace | HubSpot Marketplace certification requirements - HubSpot docs",
-     "official": true
-    }
+    "confidence": 0.94,
+    "level": "read"
    },
    {
     "key": "scopes",
     "value": "yes",
-    "confidence": 0.66,
+    "confidence": 0.82,
     "level": "read",
     "source": {
      "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
-     "title": "Working with OAuth - HubSpot docs",
      "official": true
     },
     "note": "Pages disagree on this one."
@@ -234,36 +174,19 @@
     "value": "yes",
     "confidence": 0.65,
     "level": "read",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
-     "title": "Working with OAuth - HubSpot docs",
-     "official": true
-    },
     "note": "Pages disagree on this one."
    },
    {
     "key": "expires",
     "value": "unsure",
     "confidence": 0.16,
-    "level": "unsure",
-    "source": {
-     "url": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
-     "title": "Manage OAuth access tokens with the 2026-09 API - HubSpot docs",
-     "official": true
-    }
+    "level": "unsure"
    },
    {
     "key": "rotates",
     "value": "no",
-    "confidence": 0.53,
-    "level": "quoted",
-    "source": {
-     "url": "https://developers.hubspot.com/blog/oauth-token-management-hubspot-integrations",
-     "title": "Production-Ready OAuth Token Management for HubSpot Integrations",
-     "official": true,
-     "quote": "…response gives you a new access token (and potentially a new refresh token …",
-     "onPage": true
-    },
+    "confidence": 0.44,
+    "level": "unsure",
     "note": "Pages disagree on this one."
    },
    {
@@ -279,11 +202,33 @@
    {
     "key": "hosts",
     "value": "unsure",
-    "confidence": 0.07,
+    "confidence": 0.14,
     "level": "unsure"
    }
   ],
-  "limits": [],
+  "waitLine": "The entire app review and feedback process should take no more than 60 days from the time feedback is shared.",
+  "limits": [
+   {
+    "number": "25",
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+   },
+   {
+    "number": "25",
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+   },
+   {
+    "number": "25",
+    "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits"
+   },
+   {
+    "number": "25",
+    "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits"
+   },
+   {
+    "number": "10",
+    "url": "https://developers.hubspot.com/changelog/new-marketplace-distribution-app-install-limits"
+   }
+  ],
   "checks": [
    {
     "text": "The sign-in address answers",
@@ -301,30 +246,24 @@
     "host": "app.hubspot.com",
     "pkce": true,
     "refresh": false,
-    "register": false,
-    "authorize": "https://app.hubspot.com/oauth/authorize",
-    "at": "https://app.hubspot.com/.well-known/oauth-authorization-server"
+    "register": false
    },
    {
     "host": "api.hubspot.com",
     "pkce": true,
     "refresh": true,
-    "register": false,
-    "authorize": "https://mcp.hubspot.com/oauth/authorize/user",
-    "at": "https://api.hubspot.com/.well-known/oauth-authorization-server"
+    "register": false
    },
    {
     "host": "mcp.hubspot.com",
     "pkce": true,
     "refresh": true,
-    "register": false,
-    "authorize": "https://mcp.hubspot.com/oauth/authorize/user",
-    "at": "https://mcp.hubspot.com/.well-known/oauth-authorization-server"
+    "register": false
    }
   ],
   "links": {
    "create": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot",
-   "review": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/manage-apps-in-hubspot"
+   "review": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements"
   },
   "sources": [
    {
@@ -338,33 +277,33 @@
     "official": true
    },
    {
-    "url": "https://developers.hubspot.com/changelog/app-listing-and-app-certification-requirement-updates-for-may-2026",
-    "title": "App Listing and App Certification Requirement Updates for May 2026",
-    "official": true
-   },
-   {
     "url": "https://developers.hubspot.com/docs/api-reference/latest/authentication/manage-oauth-tokens",
-    "title": "Manage OAuth access tokens with the 2026-09 API - HubSpot docs",
+    "title": "Manage OAuth access tokens with the 2026-09 API",
     "official": true
    },
    {
     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/working-with-oauth",
-    "title": "Working with OAuth - HubSpot docs",
+    "title": "Working with OAuth",
     "official": true
    },
    {
     "url": "https://developers.hubspot.com/docs/apps/developer-platform/build-apps/authentication/oauth/oauth-quickstart-guide",
-    "title": "OAuth Quickstart Guide - HubSpot docs",
-    "official": true
-   },
-   {
-    "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/applying-for-app-certification",
-    "title": "Applying for app certification - HubSpot docs",
+    "title": "OAuth Quickstart Guide",
     "official": true
    },
    {
     "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/listing-your-app/app-marketplace-listing-requirements",
-    "title": "App listing requirements in the HubSpot Marketplace - HubSpot docs",
+    "title": "App listing requirements in the HubSpot Marketplace",
+    "official": true
+   },
+   {
+    "url": "https://developers.hubspot.com/docs/apps/developer-platform/list-apps/apply-for-certification/applying-for-app-certification",
+    "title": "Applying for app certification",
+    "official": true
+   },
+   {
+    "url": "https://developers.hubspot.com/changelog/app-listing-and-app-certification-requirement-updates-for-may-2026",
+    "title": "App Listing and App Certification Requirement Updates for May 2026",
     "official": true
    }
   ]

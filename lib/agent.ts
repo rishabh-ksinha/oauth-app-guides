@@ -180,8 +180,8 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   }, Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line from ${n} says how many customers, users, installs or connections an app can have before ${n} approves, verifies or lists it. Line: “${l.full}”` }]))]);
   // Nothing to quote under "They don't say", unless the line is about the wait. And a "no" needs a line that says no.
   const fits = (k: string) => (settled[k].value !== "unpublished" || k === "wait") && (settled[k].value !== "no" || SAYS_NO.test(line[k].full));
-  const good = Object.keys(line).filter((k) => fits(k) && (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
-  const timed = waits.map((l, i) => ({ l, yes: verdict[`also_${i}`]?.yes ?? 0, time: days(l.full) })).filter((x) => x.yes >= 0.6 && x.time).sort((a, b) => b.yes - a.yes);
+  const good = Object.keys(line).filter((k) => fits(k) && (verdict[`true_${k}`]?.yes ?? 0) >= 0.7);
+  const timed = waits.map((l, i) => ({ l, yes: verdict[`also_${i}`]?.yes ?? 0, time: days(l.full) })).filter((x) => x.yes >= 0.7 && x.time).sort((a, b) => b.yes - a.yes);
   if (!good.includes("wait") && timed.length) { line.wait = timed[0].l; good.push("wait"); }
   // Two times on their own pages? Plan for the longer one, and say they disagree.
   const now = good.includes("wait") ? days(line.wait.full) : null;
@@ -208,6 +208,9 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     }
     line.gate = cap;
     if (!good.includes("gate")) good.push("gate");
+  } else if (settled.gate.value === "cap" && !limits.length) {
+    settled.gate = { ...settled.gate, value: "review", torn: true }; // telling someone to wait is safer than promising a few customers today
+    yield say("doubt", `It sounded like a limit, but no page of ${own(n)} gives a number. Going with a review`);
   }
   // A strong line settles it. So does one good enough to quote, if both rounds of questions already said yes.
   const said = verdict.true_open?.yes ?? 0, twice = early.open?.pick === "yes" && late.open?.pick === "yes" && settled.open.sure >= 0.8;
@@ -266,7 +269,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   });
 
   const result: Found = {
-    made: state.today, app, answers, waitLine: proof.wait ? line.wait.full : undefined, limits, ...(skips ? { skips } : {}), checks: tried.checks, settings: tried.settings,
+    made: state.today, app, answers, waitLine: proof.wait ? line.wait.full : undefined, limits: limits.filter((l) => !gone.includes(l.url)), ...(skips ? { skips } : {}), checks: tried.checks, settings: tried.settings,
     links: { portal: door && !gone.includes(door) ? door : undefined, create: (proof.create ?? shows.create)?.url, review: form && !gone.includes(form) ? form : (proof.wait ?? proof.gate ?? shows.gate)?.url },
     sources: mostUseful().map((p) => ({ url: p.url, title: titleOf(p), official: true })),
   };

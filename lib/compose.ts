@@ -58,7 +58,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
     : is("gate", "review") ? "review"
     : "unclear";
   const reviewed = ["capped", "review", "security", "partner", "talk"].includes(speed);
-  const numbers = [...new Set(limits.map((l) => l.number))].sort((a, b) => Number(a) - Number(b));
+  const numbers = [...new Set(limits.map((l) => l.number))]; // the one we quote comes first
   const few = speed === "capped" && numbers.length ? numbers[0] : undefined;
 
   // How long. The provider's own number wins, then the agent's reading, then an honest blank.
@@ -162,7 +162,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
   return {
     slug: app.slug, name: n, website: app.website, made, by: "agent",
     speed, headline: HEAD[speed][0], why: HEAD[speed][1], hard: HARD[speed],
-    ...(few ? { limit: { text: `${few} before approval`, ...(numbers.length > 1 ? { clash: `Their own pages give different numbers: ${list(numbers)}. Plan for ${few}.` } : {}) } } : {}),
+    ...(few ? { limit: { text: `${few} before approval`, ...(numbers.length > 1 ? { clash: `Another of their pages says ${numbers.slice(1).join(" or ")}. Check which one applies to you.` } : {}) } } : {}),
     first: talk ? { minutes: null, text: "After they reply" } : { minutes: [20, 40], text: "20 to 40 min" },
     everyone,
     ...(["today", "admin"].includes(speed) && told ? { extra: { text: `Being listed in ${own(n)} marketplace is a separate review: ${sayDays(told)}.`, fix: "Customers can connect without it.", source: src("wait") } } : {}),
