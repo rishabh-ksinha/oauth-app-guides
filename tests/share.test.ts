@@ -31,3 +31,12 @@ test("a doctored link can't point anywhere but the provider, or bring its own ma
 test("anything else in the address is refused", async () => {
   for (const bad of ["", "short", "../../etc/passwd", "A".repeat(200), `${await pack(await sample())}!`]) await assert.rejects(unpack(bad), Error, bad.slice(0, 20));
 });
+
+test("a page that lives at two addresses is listed once, and quotes are tidy", async () => {
+  const found = await sample();
+  found.sources = [{ url: "https://docs.acmecrm.com/go-live", title: "Go-live" }, { url: "https://docs.acmecrm.com/fees", title: "Fees" }, { url: "https://docs.acmecrm.com/go-live.md", title: "Go-Live" }] as Found["sources"];
+  found.answers.find((a) => a.source?.quote)!.source!.quote = "Create an app in the portal .";
+  const g = compose(found);
+  assert.deepEqual(g.sources.map((s) => s.title), ["Go-live", "Fees"]);
+  assert.ok(g.answers.some((a) => a.source?.quote === "Create an app in the portal."));
+});

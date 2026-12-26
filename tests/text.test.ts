@@ -35,6 +35,7 @@ test("a page with no title is named after its address", () => {
   assert.equal(titleOf({ url: "https://docs.attio.com/rest-api/how-to/rate-limiting", title: "N/A" }), "Rate limiting");
   assert.equal(titleOf({ url: "https://docs.attio.com/oauth", title: "Token - Attio Docs" }), "Token");
   assert.equal(titleOf({ url: "https://www.attio.com/" }), "attio.com");
+  assert.equal(titleOf({ url: "https://github.com/livechat/lc-sdk-go/blob/master/examples/echo/README.md", title: "examples/echo/README.md" }), "livechat/lc-sdk-go on GitHub");
 });
 
 test("a page's summary box isn't its text", () => {

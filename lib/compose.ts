@@ -21,14 +21,17 @@ export type Found = {
   sources: Source[];
 };
 
+const label = (s: Source) => (s.title || s.url).toLowerCase();
+
 /** One short quote per page is plenty. The other answers keep their link. */
 export function oneQuoteEach(answers: Answer[]): Answer[] {
   const used = new Set<string>();
   const main = new Set(QUESTIONS.filter((q) => q.main).map((q) => q.key));
   for (const a of [...answers].sort((x, y) => Number(main.has(y.key)) - Number(main.has(x.key)))) {
     if (!a.source?.quote) continue;
-    if (used.has(a.source.url)) a.source = { ...a.source, quote: undefined };
-    else used.add(a.source.url);
+    const quote = used.has(a.source.url) ? undefined : a.source.quote.replace(/ +([.,;:!?)])/g, "$1");
+    used.add(a.source.url);
+    a.source = { ...a.source, quote };
   }
   return answers;
 }
@@ -162,7 +165,8 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
     everyone,
     ...(["today", "admin"].includes(speed) && told ? { extra: { text: `Being listed in ${n}'s marketplace is a separate review: ${sayDays(told)}.`, fix: "Customers can connect without it.", source: src("wait") } } : {}),
     effort: { minutes: [parts.reduce((s, p) => s + p[1][0], 0), parts.reduce((s, p) => s + p[1][1], 0)], parts: parts.map((p) => p[0]) },
-    shortcuts, steps, needs, blockers: blockers.slice(0, 6), answers, checks, unknown, email, sources,
+    shortcuts, steps, needs, blockers: blockers.slice(0, 6), answers, checks, unknown, email,
+    sources: sources.filter((s, i) => sources.findIndex((o) => label(o) === label(s)) === i), // the same page often lives at two addresses
   };
 }
 
