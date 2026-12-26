@@ -91,7 +91,8 @@ export function days(line: string): [number, number] | null {
     if (VAGUE[m[2]]) return [VAGUE[m[2]][0] * each, VAGUE[m[2]][1] * each];
     const n = (s: string) => NUM[s] ?? Number(s);
     const lo = n(m[2]) * each, hi = n(m[3] ?? m[2]) * each;
-    return [/up to|within|less than|under/.test(m[1] ?? "") && !m[3] ? 0 : Math.max(1, lo), hi];
+    const week = (d: number) => (each === 1.4 && d > 5 && d < 7 ? 7 : d); // four working days always fit in a week, and "6 days" next to them looks wrong
+    return [/up to|within|less than|under/.test(m[1] ?? "") && !m[3] ? 0 : Math.max(1, week(lo)), week(hi)];
   });
   if (!all.length) return null;
   return [Math.round(Math.min(...all.map((x) => x[0]))), Math.max(1, Math.round(Math.max(...all.map((x) => x[1]))))];

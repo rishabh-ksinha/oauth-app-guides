@@ -67,7 +67,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
   const guess = get("wait")!.level !== "unsure" ? BUCKET[get("wait")!.value] : undefined;
   const reviewTime = told ? sayDays(told) : guess ? sayDays(guess) : undefined;
   const door = speed === "partner" || speed === "talk";
-  if (told) get("wait")!.text = sayDays(told).replace(/^./, (c) => c.toUpperCase());
+  if (told) get("wait")!.text = sayDays(told).replace(/^./, (c) => c.toUpperCase()) + (speed === "today" || speed === "admin" ? ", if you want to be in their marketplace" : "");
   const everyone: Guide["everyone"] =
     speed === "today" ? { days: [0, 0], text: "Same day", from: "agent" }
     : speed === "admin" ? { days: [0, 0], text: "Same day, once each admin approves", from: "agent" }
@@ -80,7 +80,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
     today: ["Open to everyone the day you create it.", skips ? `${n} only reviews apps that go in its marketplace. Keep yours private, share the link, and any customer can connect.` : `You don't need ${own(n)} approval for this. Create the app, test it, and any customer can connect.`],
     admin: ["No review, but each customer's admin has to say yes.", `Your app works as soon as you create it. The wait moves to your customers, because an admin at each company approves it first.`],
     capped: [`Live today for ${few ? `up to ${few}` : "a few"} customers. The rest wait for approval.`, `${n} starts a new app with a limit${few ? ` of ${few}` : ""}. To go past it you need their approval${is("cost", "api", "plan") ? " or a higher plan" : ""}.`],
-    review: [`Build today. Customers wait until ${n} approves the app.`, `You can create the app and test it yourself. Nobody outside your company can connect until ${n} has looked at it.`],
+    review: [`Build today. Customers wait until ${n} approves the app.`, `You can create the app and test it yourself. Other companies can't connect until ${n} has approved it.`],
     security: ["Build today. Customers wait for a review and a security check.", `You can create the app and test it yourself. ${n} wants a security assessment before it lets everyone in, and you usually pay for that.`],
     partner: ["Build today. Customers wait for a partner agreement.", `You can create the app and test it yourself. Selling it to other companies means joining ${own(n)} partner programme first.`],
     talk: [`You can't start alone. ${n} has to let you in first.`, is("create", "partner") ? `Client IDs come with a partner agreement, so the first job is a conversation.` : `Client IDs are handed out on request, so the first job is an email.`],
@@ -130,7 +130,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
     if (["review", "capped", "security", "partner"].includes(speed)) {
       add("agent", "Write the review answers", `One sentence per scope on why you need it.${needs.length ? ` Be ready for ${list(needs)}.` : ""}`);
       if (yes("video")) add("you", "Record the video", "Show the sign-in, the consent screen, and the feature that uses the data.");
-      add("you", "Send it for review", reviewTime ? `Plan for ${reviewTime}.` : `${everyone.text === "No date found" ? "There's no date on the pages we read" : "They don't say how long it takes"}, so ask before you promise anyone one.`, links.review ? { label: "Open the review page", url: links.review } : undefined);
+      add("you", "Send it for review", reviewTime ? `Plan for ${reviewTime}.` : `${everyone.text === "No date found" ? "There's no date on the pages we read" : "They don't say how long it takes"}, so ask before you promise anyone a date.`, links.review ? { label: "Open the review page", url: links.review } : undefined);
       add("agent", "Keep moving while you wait", app.managed ? `Let customers connect through Composio's own ${n} app now, and move them when yours is approved.` : speed === "capped" ? "Work with the customers inside the limit." : "Keep building against your test account.");
     }
     if (yes("switch")) add("you", "Swap in the live keys", `${n} keeps test and live apart, so change the client ID, the secret and the addresses together.`);

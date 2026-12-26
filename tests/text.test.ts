@@ -9,6 +9,7 @@ test("reads a waiting time the way a person would", () => {
   assert.equal(wait("Manual reviews are typically completed within 24–48 hours."), "1 to 2 days");
   assert.equal(wait("we usually estimate about 1 to 2 months"), "1 to 2 months");
   assert.equal(wait("Restricted scope: 6 weeks"), "6 weeks");
+  assert.equal(wait("you’ll receive an email in 4 business days"), "1 week");
   assert.equal(wait("Apps must have a privacy policy"), null);
 });
 

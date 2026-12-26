@@ -82,14 +82,17 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   // 4. The same questions, with only the provider's words in front of the model. It also picks the line that answers each one.
   const book = official().map((p) => ({ url: p.url, lines: toLines(p.text) }));
   const linesFor = (q: Question, max = 14) => [...new Map(book.flatMap((p) => p.lines).map((l) => [l.text, l])).values()].filter((l) => q.proof!.test(l.full) && (q.key !== "wait" || ABOUT_REVIEW.test(l.full))).sort((x, y) => weight(q, y.full) - weight(q, x.full)).slice(0, max);
+  // Short lists, and never one long one. With forty questions at once the judge gets careless:
+  // "you'll be limited to 25 installs" scored 0.42 in a long list and 0.99 in a short one.
+  const askEach = async (about: Record<string, unknown>, lists: Record<string, Ask>[]): Promise<Replies> =>
+    Object.assign({}, ...(await Promise.all(lists.filter((x) => Object.keys(x).length).map((x) => soft(web.ask(about, x), NOTHING)))).map((x) => x.replies));
   const askAgain = (qs: Question[], sets: Record<string, Line[]>) =>
-    soft(web.ask({ ...state, [`lines_from_${app.brand}_own_pages`]: uniq(qs.filter((q) => q.main).flatMap((q) => sets[q.key].map((l) => l.full))).slice(0, 80) }, {
-      ...asksFor(qs),
-      ...Object.fromEntries(qs.filter((q) => sets[q.key].length).map((q) => [`line_${q.key}`, whichLine(n, q, sets[q.key])])),
-    }), NOTHING);
+    askEach({ ...state, [`lines_from_${app.brand}_own_pages`]: uniq(qs.filter((q) => q.main).flatMap((q) => sets[q.key].map((l) => l.full))).slice(0, 80) }, [
+      asksFor(qs), Object.fromEntries(qs.filter((q) => sets[q.key].length).map((q) => [`line_${q.key}`, whichLine(n, q, sets[q.key])])),
+    ]);
 
   const sets = Object.fromEntries(QUESTIONS.map((q) => [q.key, linesFor(q)]));
-  const { replies: late } = await askAgain(QUESTIONS.filter((q) => q.main || sets[q.key].length), sets);
+  const late = await askAgain(QUESTIONS.filter((q) => q.main || sets[q.key].length), sets);
   const line: Record<string, Line> = {};
   const takeLines = (from: Replies, lists: Record<string, Line[]>) => {
     for (const [k, list] of Object.entries(lists)) {
@@ -140,7 +143,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
       else book.push({ url: p.url, lines: toLines(p.text) });
     }
     const more = Object.fromEntries(thin.map((q) => [q.key, linesFor(q, 16)]));
-    const { replies } = await askAgain(thin, more); // a way round the review only counts if there's a line that says so
+    const replies = await askAgain(thin, more); // a way round the review only counts if there's a line that says so
     takeLines(replies, more);
     for (const q of thin) {
       const c = replies[q.key], now = settled[q.key];
@@ -156,6 +159,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const holds = (k: string, l: Line) => holdsUp(n, byKey[k], settled[k].value, l.full, titleOf(pages.get(pageOf(l).url) ?? pageOf(l)));
   const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : k === "wait" ? -3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (BESIDE_THE_POINT.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p; // "14 days" on a pricing page is a trial, not a review
   const doors = appLinks(official(), app);
+  const forms = noApp ? [] : official().filter((p) => ABOUT.wait.test(p.url + p.title) && !BESIDE_THE_POINT.test(p.url)).sort((a, b) => useful(b) - useful(a)).slice(0, 14);
   // An answer without a line still gets a page to open, if the judge agrees that the page shows it.
   const about = Object.fromEntries(QUESTIONS.flatMap((q) => {
     const { value } = settled[q.key], p = value === "unsure" || value === "unpublished" || (value === "no" && !q.main) ? undefined : pageAbout(q.key);
@@ -164,16 +168,14 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const wayRound = reviewed && settled.open.value === "yes";
   const limitLines = noApp ? [] : limitCandidates(book);
   const waits = noApp ? [] : linesFor(byKey.wait, 12); // the waiting time matters most, so every line with a time in it gets read
-  // Three short lists and not one long one. With forty questions at once the judge gets careless:
-  // "you'll be limited to 25 installs" scored 0.42 in the long list and 0.99 in a short one.
-  const lists: Record<string, Ask>[] = [{
+  const verdict = await askEach({ provider: n }, [{
     ...Object.fromEntries(waits.map((l, i) => [`also_${i}`, { ask: holds("wait", l) }])),
     ...Object.fromEntries(Object.entries(line).filter(([k]) => settled[k].value !== "unsure").map(([k, l]) => [`true_${k}`, { ask: holds(k, l) }])),
   }, {
     ...Object.fromEntries(Object.entries(about).map(([k, p]) => [`page_${k}`, { ask: showsIt(n, byKey[k], settled[k].value, titleOf(p), p.url, linesOn(book, p.url, byKey[k])) }])),
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
-  }, Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line from ${n} says how many customers, users, installs or connections an app can have before ${n} approves, verifies or lists it. Line: “${l.full}”` }]))];
-  const verdict: Replies = Object.assign({}, ...(await Promise.all(lists.filter((x) => Object.keys(x).length).map((x) => soft(web.ask({ provider: n }, x), NOTHING)))).map((x) => x.replies));
+    ...(forms.length ? { form: { ask: `Which page tells a developer how to send their OAuth app to ${n} for the approval it needs before every customer can connect? Not a badge or award for apps that are already approved.`, options: Object.fromEntries([...forms.map((p, i) => [`line${i + 1}`, `${titleOf(p)}: ${p.url}`]), ["none", "None of these"]]) } } : {}),
+  }, Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line from ${n} says how many customers, users, installs or connections an app can have before ${n} approves, verifies or lists it. Line: “${l.full}”` }]))]);
   // Nothing to quote under "They don't say", unless the line is about the wait. And a "no" needs a line that says no.
   const fits = (k: string) => (settled[k].value !== "unpublished" || k === "wait") && (settled[k].value !== "no" || SAYS_NO.test(line[k].full));
   const good = Object.keys(line).filter((k) => fits(k) && (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
@@ -214,14 +216,15 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     if (!good.includes("gate")) good.push("gate");
     yield say("doubt", `There is one. ${n} only reviews apps that go in its marketplace`);
   }
-  const door = verdict.door && verdict.door.sure >= 0.4 ? doors[Number(verdict.door.pick.replace("line", "")) - 1]?.url : undefined;
+  const picked = (k: "door" | "form", from: { url: string }[]) => (verdict[k] && verdict[k].sure >= 0.4 ? from[Number(verdict[k].pick.replace("line", "")) - 1]?.url : undefined);
+  const door = picked("door", doors), form = picked("form", forms);
 
   // 7. Open the pages and see if the lines are there. Try the addresses.
   const lines = good.map((k) => ({ url: pageOf(line[k]).url, line: line[k].text, nearby: pageOf(line[k]).lines.slice(0, 40).map((l) => l.text) }));
   const signIn = signInAddress(official().map((p) => p.text).join("\n"), app.brand);
   const mostUseful = () => official().sort((a, b) => useful(b) - useful(a)).slice(0, 8);
   const shows = Object.fromEntries(Object.entries(about).filter(([k]) => (verdict[`page_${k}`]?.yes ?? 0) >= 0.6));
-  const linked = uniq([...(door ? [door] : []), ...[...mostUseful(), ...Object.values(shows)].map((p) => p.url)]);
+  const linked = uniq([...[door, form].filter((u) => u !== undefined), ...[...mostUseful(), ...Object.values(shows)].map((p) => p.url)]);
   const tried: Awaited<ReturnType<Look>> = await look({ site: app.website, signIn, lines, pages: linked }).catch(() => ({ seen: [], checks: [], settings: [] }));
   const gone = tried.gone ?? [];
   for (const k of Object.keys(shows)) if (gone.includes(shows[k].url)) delete shows[k];
@@ -248,7 +251,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
 
   const answers: Answer[] = QUESTIONS.map((q) => {
     const s = settled[q.key], published = tried.settings.find((x) => x.pkce && (!x.host.startsWith("mcp.") || (signIn && x.authorize && new URL(x.authorize).host === new URL(signIn).host)));
-    if (q.key === "pkce" && published) return { key: q.key, value: s.value === "required" ? "required" : "supported", confidence: 1, level: "tested", source: { url: published.at ?? `https://${published.host}/.well-known/oauth-authorization-server`, official: true } };
+    if (q.key === "pkce" && published && s.value !== "required") return { key: q.key, value: "supported", confidence: 1, level: "tested", source: { url: published.at ?? `https://${published.host}/.well-known/oauth-authorization-server`, official: true } };
     const page = shows[q.key];
     const guess = q.key === "wait" && !proof.wait && !["unpublished", "no_review"].includes(s.value); // a waiting time without a line is a guess, so we don't show it
     return {
@@ -262,7 +265,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
 
   const result: Found = {
     made: state.today, app, answers, waitLine: proof.wait ? line.wait.full : undefined, limits, ...(skips ? { skips } : {}), checks: tried.checks, settings: tried.settings,
-    links: { portal: door && !gone.includes(door) ? door : undefined, create: (proof.create ?? shows.create)?.url, review: (proof.wait ?? proof.gate ?? shows.gate)?.url },
+    links: { portal: door && !gone.includes(door) ? door : undefined, create: (proof.create ?? shows.create)?.url, review: form && !gone.includes(form) ? form : (proof.wait ?? proof.gate ?? shows.gate)?.url },
     sources: mostUseful().map((p) => ({ url: p.url, title: titleOf(p), official: true })),
   };
   const guide = compose(result);

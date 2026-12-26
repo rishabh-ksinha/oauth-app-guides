@@ -12,6 +12,7 @@
     "start": "next start",
     "test": "node --test tests/*.test.ts",
     "guide": "node scripts/run.ts",
+    "score": "node scripts/score.ts",
     "directory": "node scripts/directory.mjs"
   },
   "dependencies": {
