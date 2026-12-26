@@ -26,7 +26,9 @@ test("writes a guide from the provider's own lines", async () => {
 
 test("a waiting time nobody wrote down is left open, and goes into the email", async () => {
   const { guide: g } = await run(new FakeWeb(CAPPED, { ...LINES, wait: "" }));
-  assert.equal(g!.everyone.text, "They don't say");
+  assert.equal(g!.everyone.text, "No date found");
+  assert.equal(g!.answers.find((a) => a.key === "wait")!.value, "unsure"); // the guess stays out of the guide
+  assert.equal((await run(new FakeWeb({ ...CAPPED, wait: "unpublished" }, { ...LINES, wait: "" }))).guide!.everyone.text, "They don't say");
   assert.match(g!.email!, /How long does the review usually take/);
 });
 
@@ -70,7 +72,7 @@ test("it doesn't point at a page that's about something else", async () => {
 test("a line that isn't on the page any more is thrown out", async () => {
   const { guide: g } = await run(new FakeWeb(CAPPED, LINES), false);
   assert.ok(g!.answers.every((a) => !a.source?.quote));
-  assert.equal(g!.everyone.text, "They don't say");
+  assert.equal(g!.everyone.text, "No date found");
 });
 
 test("a review you can skip isn't in the way", async () => {
@@ -95,6 +97,11 @@ test("a made-up name is refused instead of guessed", async () => {
   const { error, guide } = await run(new FakeWeb(CAPPED), true, "Qwzxblorp Ledger");
   assert.equal(guide, undefined);
   assert.match(error!.error, /couldn't find an app/);
+  // somebody's profile page has the word in its title, and that isn't the app
+  const profile = [{ url: "https://statsite.app/creator/blorptastic.ferret", title: "@blorptastic.ferret Analytics", text: "0 followers." }];
+  assert.match((await run(new FakeWeb(CAPPED, {}, [], profile), true, "blorptastic")).error!.error, /couldn't find an app/);
+  const named = [{ url: "https://blorptastic.bigcorp.com/docs", title: "Blorptastic docs", text: "Create an OAuth app." }];
+  assert.ok((await run(new FakeWeb(CAPPED, {}, [], named), true, "blorptastic")).guide);
 });
 
 test("being told to slow down says so, with the time", async () => {

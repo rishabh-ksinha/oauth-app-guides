@@ -224,9 +224,10 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     const s = settled[q.key], published = tried.settings.find((x) => x.pkce && (!x.host.startsWith("mcp.") || (signIn && x.authorize && new URL(x.authorize).host === new URL(signIn).host)));
     if (q.key === "pkce" && published) return { key: q.key, value: s.value === "required" ? "required" : "supported", confidence: 1, level: "tested", source: { url: `https://${published.host}/.well-known/oauth-authorization-server`, official: true } };
     const page = proof[q.key] ? undefined : pageAbout(q.key);
+    const guess = q.key === "wait" && !proof.wait && !["unpublished", "no_review"].includes(s.value); // a waiting time without a line is a guess, so we don't show it
     return {
-      key: q.key, value: s.value, confidence: +s.sure.toFixed(2),
-      level: s.value === "unsure" || (q.key === "wait" && !proof.wait && !["unpublished", "no_review"].includes(s.value)) ? "unsure" // a waiting time nobody wrote down is a guess
+      key: q.key, value: guess ? "unsure" : s.value, confidence: +s.sure.toFixed(2),
+      level: guess || s.value === "unsure" ? "unsure"
         : proof[q.key] && s.sure >= 0.35 ? "quoted" : s.sure >= 0.6 ? "read" : "unsure",
       source: proof[q.key] ?? (page && { url: page.url, title: page.title, official: true }),
       ...(s.torn ? { note: "Pages disagree on this one." } : {}),
@@ -239,7 +240,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     sources: official().sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: titleOf(p), official: true })),
   };
   const guide = compose(result);
-  yield say("done", `Wrote the guide. ${guide.unknown.length ? `${guide.unknown.length} thing${guide.unknown.length > 1 ? "s" : ""} their pages don't say went into an email you can send` : "Nothing left open"}`);
+  yield say("done", `Wrote the guide. ${guide.unknown.length ? `${guide.unknown.length} thing${guide.unknown.length > 1 ? "s" : ""} it couldn't find went into an email you can send` : "Nothing left open"}`);
   yield { guide, found: result };
 }
 

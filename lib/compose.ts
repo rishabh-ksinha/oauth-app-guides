@@ -72,7 +72,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
     : speed === "no-app" ? { days: [0, 0], text: "No app needed", from: "agent" }
     : told && !door ? { days: told, text: sayDays(told), from: "provider" }
     : guess && !door ? { days: guess, text: `Around ${sayDays(guess)}`, from: "agent" }
-    : { days: null, text: "They don't say", from: "none" };
+    : { days: null, text: get("wait")!.level === "unsure" ? "No date found" : "They don't say", from: "none" };
 
   const HEAD: Record<Speed, [string, string]> = {
     today: ["Open to everyone the day you create it.", skips ? `${n} only reviews apps that go in its marketplace. Keep yours private, share the link, and any customer can connect.` : `You don't need ${n}'s approval for this. Create the app, test it, and any customer can connect.`],
@@ -128,7 +128,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
     if (["review", "capped", "security", "partner"].includes(speed)) {
       add("agent", "Write the review answers", `One sentence per scope on why you need it.${needs.length ? ` Be ready for ${list(needs)}.` : ""}`);
       if (yes("video")) add("you", "Record the video", "Show the sign-in, the consent screen, and the feature that uses the data.");
-      add("you", "Send it for review", reviewTime ? `Plan for ${reviewTime}.` : "They don't say how long it takes, so ask before you promise anyone a date.", links.review ? { label: "Open the review page", url: links.review } : undefined);
+      add("you", "Send it for review", reviewTime ? `Plan for ${reviewTime}.` : `${everyone.text === "No date found" ? "There's no date on the pages we read" : "They don't say how long it takes"}, so ask before you promise anyone one.`, links.review ? { label: "Open the review page", url: links.review } : undefined);
       add("agent", "Keep moving while you wait", app.managed ? `Let customers connect through Composio's own ${n} app now, and move them when yours is approved.` : speed === "capped" ? "Work with the customers inside the limit." : "Keep building against your test account.");
     }
     if (yes("switch")) add("you", "Swap in the live keys", `${n} keeps test and live apart, so change the client ID, the secret and the addresses together.`);
@@ -140,7 +140,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
   if (speed !== "no-app") {
     stuck(speed === "capped", "New customers suddenly can't connect.", `You've hit the limit${few ? ` of ${few}` : ""}. Remove connections you don't use, and send the app for review well before you get there.`, "gate");
     stuck(yes("admin") || speed === "admin", "Staff at a customer can't connect.", "Their admin has to approve the app first. Send the admin its name, what it reads and a link.", "admin");
-    stuck(reviewed && !everyone.days, "Nobody can tell you how long approval takes.", "Ask before you promise a date. The email below is ready.");
+    stuck(reviewed && !everyone.days, "You still don't know how long approval takes.", "Ask before you promise a date. The email below is ready.");
     stuck(yes("special"), "One scope is refused.", `Some ${n} scopes need extra approval. Go live with the basic ones and add the rest later.`, "special");
     stuck(yes("rotates"), "Customers get disconnected for no clear reason.", "Each refresh gives a new token and kills the old one. Save the new one first, and never refresh twice at once.", "rotates");
     stuck(yes("expires"), "Quiet connections stop working.", "Refresh tokens run out here. Refresh on a schedule, and ask people to reconnect when it fails.", "expires");

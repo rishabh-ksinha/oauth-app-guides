@@ -36,17 +36,21 @@ export async function identify(input: string, web: Web): Promise<App | null> {
   if (!website) {
     const kind = (exact ?? mine[0])?.[3];
     const pages = await web.search(`${name}${kind ? ` (${kind})` : ""} official API and OAuth documentation for developers`, `The software product called ${name}. Its own website and developer docs come first. Leave out integration platforms, blogs and forums.`);
-    const score = new Map<string, number>();
+    const score = new Map<string, number>(), named = new Set<string>(), mentions = new Map<string, number>();
     pages.forEach((p, i) => {
-      const root = rootOf(new URL(p.url).hostname);
+      const { hostname } = new URL(p.url), root = rootOf(hostname);
       const b = squash(brandOf(root));
       const part = b.length >= want.length * 0.6 || b === squash(typed.split(" ")[0]) || mine.length > 0;
-      const close = b === want ? 6 : (want.length > 3 ? b.includes(want) : b.startsWith(want)) || (b.length > 2 && want.includes(b) && part) ? 3 : mine.length || squash(p.title).includes(want) ? 0.5 : 0;
+      const label = hostname.split(".").some((l) => squash(l) === want); // firebase.google.com
+      const close = b === want ? 6 : label || (want.length > 3 ? b.includes(want) : b.startsWith(want)) || (b.length > 2 && want.includes(b) && part) ? 3 : mine.length || squash(p.title).includes(want) ? 0.5 : 0;
       if (!close) return; // a made-up name finds pages too, just not about it
       if (/^(github|medium|reddit|youtube|wikipedia|linkedin|stackoverflow|npmjs|composio|nango|zapier|apideck|merge|pipedream|postman|g2)\./.test(root) && close < 6) return;
+      if (close >= 3) named.add(root);
+      mentions.set(root, (mentions.get(root) ?? 0) + 1);
       score.set(root, (score.get(root) ?? 0) + close + 1 / (i + 2));
     });
-    const ranked = [...score].sort((a, b) => b[1] - a[1]).map(([root]) => root);
+    // One page with the word in its title isn't enough. That could be anybody's profile page.
+    const ranked = [...score].filter(([root]) => mine.length > 0 || named.has(root) || mentions.get(root)! > 1).sort((a, b) => b[1] - a[1]).map(([root]) => root);
     if (!ranked.length) return null;
     website = ranked.find((r) => brandOf(r) === brandOf(ranked[0]) && r.endsWith(".com")) ?? ranked[0].replace(/^(.{4,})\.dev$/, "$1.com"); // slack.com, not slack.dev
   }

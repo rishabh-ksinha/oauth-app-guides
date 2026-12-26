@@ -39,7 +39,7 @@ export function guideRows(g: Guide): Row[] {
   return [
     { to: "Working for you", far: g.first.text, wait: !g.first.minutes },
     ...(people(g) ? [{ to: `Your first ${people(g)} customers`, far: "Same day" }] : []),
-    { to: people(g) ? "Every customer after that" : "Any customer", far: undated(g) ? "They don't say" : g.everyone.text.replace(/^./, (c) => c.toUpperCase()), wait: undated(g) || Boolean(g.everyone.days?.[1]) },
+    { to: people(g) ? "Every customer after that" : "Any customer", far: undated(g) ? (g.everyone.from === "none" ? g.everyone.text : "They don't say") : g.everyone.text.replace(/^./, (c) => c.toUpperCase()), wait: undated(g) || Boolean(g.everyone.days?.[1]) },
   ];
 }
 export const ownTime = (g: Guide) => `Your own time: ${sayMinutes(g.effort.minutes)}`;

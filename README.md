@@ -34,7 +34,7 @@ Forums, resellers and docs for old API versions don't count as proof. Start read
 ## Decisions
 
 - **The model picks, it never writes.** It chooses from fixed answers, and every sentence in a guide lives in `lib/compose.ts`. A bad page can make it pick wrong. It can't put words in the guide.
-- **No time without a line.** If nobody wrote down how long a review takes, the guide says "They don't say" and gives you an email that asks.
+- **No time without a line.** If the agent can't find a waiting time in the provider's own words, the guide says so and gives you an email that asks.
 - **Four levels of sure:** tried, their words, read, not sure.
 - **Two places to run.** With a key, like the live site, the agent runs on the server. Without one it runs in the visitor's browser, on their own share of the free limits. Each is the other's spare.
 - **A shared link carries its own guide.** Nothing to store and nothing to expire. It can only point at the provider's own site.
