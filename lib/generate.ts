@@ -1,7 +1,9 @@
-// Runs the agent in the visitor's own browser, so everyone gets their own share of the two free services.
-// If the browser can't reach them, or has used up its share, the same agent runs on our server instead.
+// Runs the agent on our server when it has a key. Without one it runs in the visitor's own browser, so everyone gets
+// their own share of the free limits. Each is the other's spare.
 import { investigate, type Event } from "./agent.ts";
 import type { Look } from "./types.ts";
+
+type Run = AsyncGenerator<Event>;
 
 const look: Look = async (job) => {
   const r = await fetch("/api/look", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(job), signal: AbortSignal.timeout(20_000) });
@@ -9,26 +11,11 @@ const look: Look = async (job) => {
   return r.json();
 };
 
-export async function* generate(app: string, serverFirst: boolean): AsyncGenerator<Event> {
-  if (!serverFirst) {
-    let blocked = false;
-    try {
-      for await (const e of investigate(app, look)) {
-        if ("error" in e && e.busy) { blocked = true; break; }
-        yield e;
-      }
-    } catch {
-      blocked = true;
-    }
-    if (!blocked) return;
-    yield { log: { kind: "doubt", text: "The search service didn't answer your browser. Starting again from our server" } };
-  }
+const inBrowser = (app: string): Run => investigate(app, look);
 
+async function* onServer(app: string): Run {
   const res = await fetch(`/api/guide?stream=1&app=${encodeURIComponent(app)}`);
-  if (!res.ok || !res.body) {
-    yield { error: res.status === 429 ? "That's a lot of guides in a few minutes. Give it ten and try again." : "Our server didn't answer. Try again in a minute." };
-    return;
-  }
+  if (!res.ok || !res.body) throw new Error(`guide ${res.status}`);
   const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
   let rest = "";
   for (;;) {
@@ -39,3 +26,24 @@ export async function* generate(app: string, serverFirst: boolean): AsyncGenerat
     if (done) return;
   }
 }
+
+/** Runs the first. If it breaks, stops halfway or is told to slow down, says so and runs the spare. */
+export async function* withSpare(first: () => Run, spare: () => Run, note: string): Run {
+  try {
+    for await (const e of first()) {
+      if ("error" in e && e.busy) break;
+      yield e;
+      if ("guide" in e || "error" in e) return;
+    }
+  } catch { /* the spare gets its turn */ }
+  yield { log: { kind: "doubt", text: note } };
+  try {
+    yield* spare();
+  } catch {
+    yield { error: "Our server didn't answer. Try again in a minute." };
+  }
+}
+
+export const generate = (app: string, serverFirst: boolean): Run => serverFirst
+  ? withSpare(() => onServer(app), () => inBrowser(app), "Our server is busy. Starting again in your browser")
+  : withSpare(() => inBrowser(app), () => onServer(app), "The search service didn't answer your browser. Starting again from our server");

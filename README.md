@@ -19,7 +19,7 @@ npm test                     # needs no network
 npm run guide -- Jobber      # the agent in your terminal
 ```
 
-The agent searches with Exa and judges with Parallel, through their free public MCP servers. Parallel limits calls per hour, which comes to a handful of guides from one address. A key in `PARALLEL_API_KEY` lifts that.
+The agent searches with Exa and judges with Parallel, through their free public MCP servers. Parallel limits calls per hour, which comes to a handful of guides from one address. A key in `PARALLEL_API_KEY` lifts that, and the live site has one.
 
 ## What I learned first
 
@@ -38,7 +38,7 @@ Forums, resellers and docs for old API versions don't count as proof. Start read
 - **The model picks, it never writes.** It chooses from fixed answers, and every sentence in a guide lives in `lib/compose.ts`. A bad page can make it pick wrong. It can't put words in the guide.
 - **No time without a line.** If nobody wrote down how long a review takes, the guide says "They don't say" and gives you an email that asks.
 - **Four levels of sure:** tried, their words, read, not sure.
-- **It runs in the visitor's browser,** so everyone gets their own share of the free limits. If that fails, the same code runs on the server.
+- **Two places to run.** With a key, like the live site, the agent runs on the server. Without one it runs in the visitor's browser, on their own share of the free limits. Each is the other's spare.
 - **A shared link carries its own guide.** Nothing to store and nothing to expire. It can only point at the provider's own site.
 - **Raw findings stay next to the fixes** in `data/guides`, so you can see what checking changed.
 

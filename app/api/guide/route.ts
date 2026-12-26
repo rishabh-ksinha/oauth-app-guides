@@ -10,13 +10,14 @@ import { Web } from "../../../lib/web.ts";
 export const maxDuration = 60;
 const markdown = { "content-type": "text/markdown; charset=utf-8" };
 
-// Six guides per visitor every ten minutes. Kept in memory, so it's a speed bump and not a wall.
+// Twelve guides per visitor every ten minutes. After that the site runs the agent in their browser instead.
+// Kept in memory, so it's a speed bump and not a wall.
 const visits = new Map<string, number[]>();
 function tooMany(ip: string) {
   const recent = (visits.get(ip) ?? []).filter((t) => Date.now() - t < 600_000);
   if (visits.size > 5000) visits.clear();
   visits.set(ip, [...recent, Date.now()]);
-  return recent.length >= 6;
+  return recent.length >= 12;
 }
 
 export async function GET(req: Request) {
@@ -36,7 +37,7 @@ export async function GET(req: Request) {
           if (done) c.close();
           else c.enqueue(new TextEncoder().encode(JSON.stringify(value) + "\n"));
         } catch {
-          c.enqueue(new TextEncoder().encode(JSON.stringify({ error: "Something broke while reading. Try again in a minute." }) + "\n"));
+          c.enqueue(new TextEncoder().encode(JSON.stringify({ error: "Something broke while reading. Try again in a minute.", busy: true }) + "\n"));
           c.close();
         }
       },
