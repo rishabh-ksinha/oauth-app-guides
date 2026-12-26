@@ -68,7 +68,7 @@ export async function identify(input: string, web: Web): Promise<App | null> {
     });
     const ranked = [...score].sort((a, b) => b[1] - a[1]).map(([root]) => root);
     if (!ranked.length) return null;
-    website = ranked.find((r) => brandOf(r) === brandOf(ranked[0]) && r.endsWith(".com")) ?? ranked[0]; // slack.com, not slack.dev
+    website = ranked.find((r) => brandOf(r) === brandOf(ranked[0]) && r.endsWith(".com")) ?? ranked[0].replace(/^(.{4,})\.dev$/, "$1.com"); // slack.com, not slack.dev
   }
 
   // "procor" finds procore.com, so use the name the catalogue has for it.

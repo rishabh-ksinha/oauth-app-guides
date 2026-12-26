@@ -25,16 +25,30 @@ export class Web {
   }
 
   private async use(who: "exa" | "parallel", name: string, args: Record<string, unknown>) {
-    for (let turn = 0; ; turn++) {
-      try {
-        this.calls[who]++;
-        return await (who === "exa" ? call(EXA, name, args) : call(PARALLEL, name, args, this.key));
-      } catch (e) {
-        this.notes.push(`${name}: ${String(e).slice(0, 200)}`);
-        if (turn || e instanceof Busy) throw e;
-        await new Promise((r) => setTimeout(r, 900));
+    if (who === "exa") await this.turn();
+    try {
+      for (let go = 0; ; go++) {
+        try {
+          this.calls[who]++;
+          return await (who === "exa" ? call(EXA, name, args) : call(PARALLEL, name, args, this.key));
+        } catch (e) {
+          this.notes.push(`${name}: ${String(e).slice(0, 200)}`);
+          // Exa's "busy" means a few seconds. Parallel's means up to an hour, so there's no point in waiting for it.
+          if (go === 2 || (go && who === "parallel") || (e instanceof Busy && who === "parallel")) throw e;
+          await new Promise((r) => setTimeout(r, 700 * (go + 1)));
+        }
       }
+    } finally {
+      if (who === "exa") { this.busy--; this.queue.shift()?.(); }
     }
+  }
+
+  /** Two at a time for Exa. */
+  private busy = 0;
+  private queue: (() => void)[] = [];
+  private async turn() {
+    if (this.busy >= 2) await new Promise<void>((go) => this.queue.push(go));
+    this.busy++;
   }
 
   private async viaParallel(name: "web_search" | "web_fetch", args: Record<string, unknown>): Promise<Page[]> {

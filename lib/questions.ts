@@ -109,6 +109,12 @@ export const QUESTIONS: Question[] = [
     proof: /marketplace|app ?store|app directory|(un)?listed/i,
   },
   {
+    key: "open", group: "live", // the "gate" question asked the other way round. If the two disagree, we say so
+    short: "Can customers connect without any review?",
+    ask: "An app that isn't listed in the provider's marketplace can still be connected by customers at many different companies, without the provider reviewing it first.",
+    proof: /unlisted|not listed|without (review|approval|being listed)|any (user|workspace|account|customer|organi[sz]ation)|public(ly)? distribut|private distribut/i,
+  },
+  {
     key: "switch", group: "live",
     short: "Are live keys separate from test keys?",
     ask: "Going live needs separate production credentials, or a go-live or promotion step after testing.",

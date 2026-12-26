@@ -80,7 +80,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
 
   // 4. The same questions, with only the provider's words in front of the model. It also picks the line that answers each one.
   const book = official().map((p) => ({ url: p.url, lines: toLines(p.text) }));
-  const linesFor = (q: Question, max = 12) => uniq(book.flatMap((p) => p.lines)).filter((l) => q.proof!.test(l) && (q.key !== "wait" || ABOUT_REVIEW.test(l))).sort((x, y) => weight(q, y) - weight(q, x)).slice(0, max);
+  const linesFor = (q: Question, max = 14) => uniq(book.flatMap((p) => p.lines)).filter((l) => q.proof!.test(l) && (q.key !== "wait" || ABOUT_REVIEW.test(l))).sort((x, y) => weight(q, y) - weight(q, x)).slice(0, max);
   const askAgain = (qs: Question[], sets: Record<string, string[]>) =>
     soft(web.ask({ ...state, [`lines_from_${app.brand}_own_pages`]: uniq(qs.filter((q) => q.main).flatMap((q) => sets[q.key])).slice(0, 80) }, {
       ...asksFor(qs),
@@ -111,6 +111,11 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
       if (q.main) doubts.push(q.short.toLowerCase().replace(/\?$/, ""));
     }
   }
+  // "gate" and "open" are one question asked two ways. When the customer-facing answer is clear, it settles a torn gate.
+  const open = settled.open, gate = settled.gate;
+  if (open.value === "yes" && open.sure >= 0.7 && (gate.torn || gate.sure < 0.7) && !["none", "admin", "cap"].includes(gate.value)) settled.gate = { value: settled.admin.value === "yes" ? "admin" : "none", sure: open.sure * 0.85, torn: true };
+  else if (open.value === "yes" && open.sure >= 0.7 && ["none", "admin"].includes(gate.value)) settled.gate = { ...gate, sure: Math.max(gate.sure, open.sure * 0.85) };
+  else if (open.value === "no" && open.sure >= 0.7 && ["none", "admin"].includes(gate.value)) settled.gate = { ...gate, sure: gate.sure * 0.6, torn: true };
   yield say("doubt", doubts.length ? `Asked again with only ${n}'s own words. Changed or doubted: ${doubts.join("; ")}` : `Asked again with only ${n}'s own words. Nothing changed`);
 
   // 5. Look again where a main answer has no line behind it.
@@ -155,10 +160,11 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const proof: Record<string, Source> = {};
   good.forEach((k, i) => {
     const seen = tried.seen[i] ?? null, { url } = lines[i];
+    if (seen === false) return; // we opened the page and the line isn't there any more
     proof[k] = { url, title: pages.get(url)?.title, official: true, quote: shortQuote(line[k], byKey[k].proof), ...(seen === null ? {} : { onPage: seen }) };
   });
-  const dropped = Object.keys(line).length - good.length, there = tried.seen.filter(Boolean).length;
-  yield say("check", `Kept ${good.length} lines from ${n}'s own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}. Opened the pages and saw ${there} of them there`);
+  const kept = Object.keys(proof).length, dropped = Object.keys(line).length - kept, there = tried.seen.filter(Boolean).length;
+  yield say("check", `Kept ${kept} lines from ${n}'s own pages as proof${dropped ? ` and threw out ${dropped} that didn't hold up` : ""}. Opened the pages and saw ${there} of them there`);
   for (const k of ["gate", "wait", "cost"]) if (proof[k]) yield say("read", `${n} says: “${proof[k].quote}”`, proof[k].url);
   const numbers = uniq(limits.map((l) => l.number));
   if (numbers.length > 1) yield say("doubt", `${n}'s own pages disagree on the limit: ${numbers.join(" or ")}`);
@@ -203,8 +209,11 @@ const ABOUT: Record<string, RegExp> = {
 };
 const ABOUT_REVIEW = /review|approv|verif|certif|process|submi|respon|go[- ]?live/i;
 
-/** Lines with a number or a rule in them make better proof than marketing. */
-const weight = (q: Question, l: string) => (l.match(new RegExp(q.proof!.source, "gi"))?.length ?? 0) + (/\d/.test(l) ? 1 : 0) + (/\b(must|need|required?|only|until|before|limit|maximum|cannot|can't)\b/i.test(l) ? 1 : 0) - (l.length > 260 ? 1 : 0) - (/\?$/.test(l) ? 1 : 0);
+/** Short lines with a number or a rule in them make better proof than marketing. */
+const weight = (q: Question, l: string) => {
+  const words = l.split(" ").length;
+  return Math.min(3, l.match(new RegExp(q.proof!.source, "gi"))?.length ?? 0) + (/\d/.test(l) ? 1 : 0) + (/\b(must|need|required?|only|until|before|limit|maximum|cannot|can't)\b/i.test(l) ? 1 : 0) + (words <= 18 ? 1 : words > 50 ? -2 : words > 35 ? -1 : 0) - (/\?$/.test(l) ? 2 : 0);
+};
 
 const whichLine = (n: string, q: Question, lines: string[]): Ask => ({
   ask: q.key === "wait" ? `Which line says how long ${n}'s review, verification, certification or approval of a developer's app takes?`
@@ -219,12 +228,13 @@ const holdsUp = (n: string, q: Question, value: string, line: string) =>
 const WHO = "users?|installs?|installations?|connections?|customers?|tenants?|accounts?|organi[sz]ations?|compan(?:y|ies)|stores?|merchants?|workspaces?|sites?|locations?|athletes?|portals?|teams?";
 const BEFORE_NUMBER = /(?:maximum\)?|limit(?:ed)?(?: to| of)?|up to|capped at|cap of|only|first|more than|at most|fewer than|less than)\D{0,40}?(\d[\d,]*)/i;
 const AFTER_NUMBER = new RegExp(`(\\d[\\d,]*)\\s+(?:\\w+\\s+){0,3}(?:${WHO})\\b`, "i");
+const TABLE_ROW = new RegExp(`^(?:\\w+ ){0,3}(?:${WHO})\\b[^:]{0,30}: *(\\d[\\d,]*),`, "i"); // "Connections: 5, 50, 1,000"
 
 /** Lines that might say how many customers fit before approval. Pages go stale, so we keep every number and who said it. */
 function limitCandidates(book: { url: string; lines: string[] }[]) {
-  const seen = book.flatMap((p) => p.lines.map((line) => ({ line, url: p.url }))).filter(({ line: l }) => /maximum|limit|up to|cap(ped)?\b|only|first|more than|at most|fewer than|less than|before/i.test(l) && new RegExp(`\\b(${WHO})\\b`, "i").test(l) && !/per (second|minute|hour|day)|requests?\b|calls?\b|rate limit/i.test(l));
+  const seen = book.flatMap((p) => p.lines.map((line) => ({ line, url: p.url }))).filter(({ line: l }) => TABLE_ROW.test(l) || (/maximum|limit|up to|cap(ped)?\b|only|first|more than|at most|fewer than|less than|before/i.test(l) && new RegExp(`\\b(${WHO})\\b`, "i").test(l) && !/per (second|minute|hour|day)|requests?\b|calls?\b|rate limit/i.test(l)));
   return seen.flatMap((s) => {
-    const number = (s.line.match(BEFORE_NUMBER) ?? s.line.match(AFTER_NUMBER))?.[1].replace(/,/g, "");
+    const number = (s.line.match(TABLE_ROW) ?? s.line.match(BEFORE_NUMBER) ?? s.line.match(AFTER_NUMBER))?.[1].replace(/,/g, "");
     return number && +number > 0 && +number <= 100_000 ? [{ ...s, number }] : [];
   }).slice(0, 24);
 }
