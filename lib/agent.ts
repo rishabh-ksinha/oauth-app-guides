@@ -12,7 +12,7 @@ import { identify, type App } from "./identify.ts";
 import { Busy } from "./mcp.ts";
 import { isOfficial, isOld } from "./official.ts";
 import { byKey, MAIN, QUESTIONS, type Question } from "./questions.ts";
-import { days, shortQuote, toLines, type Line } from "./text.ts";
+import { days, shortQuote, titleOf, toLines, type Line } from "./text.ts";
 import type { Answer, Guide, LogLine, Look, Source } from "./types.ts";
 import { soft, Web, type Ask, type Page, type Reply } from "./web.ts";
 
@@ -41,7 +41,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
     return;
   }
   const n = app.name;
-  yield say("find", `Took that to mean ${n}, at ${app.website}`, `https://${app.website}`);
+  yield say("find", `Took that to mean ${n}`, `https://${app.website}`);
   yield say("find", app.managed ? `Composio already has its own ${n} app` : app.known ? `Composio has ${n} tools, but you bring your own OAuth app` : `${n} isn't in Composio's catalogue, so this starts from its website`);
 
   // 2. Every question once, against the open web. Pages at the same time.
@@ -72,7 +72,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   // 3. The provider's own pages, the most useful ones first.
   const useful = (p: Page) => MAIN.filter((q) => q.proof!.test(p.text)).length + (/review|verif|certif|go-?live|oauth|publish|pricing/i.test(p.url) ? 2 : 0);
   const best = official().sort((a, b) => useful(b) - useful(a)).slice(0, 7);
-  for (const p of best.slice(0, 5)) yield say("read", `Reading ${p.title.split(/\s[|–—-]\s/)[0].slice(0, 70) || p.url}`, p.url);
+  for (const p of best.slice(0, 5)) yield say("read", `Reading ${titleOf(p)}`, p.url);
   const urls = best.map((p) => p.url);
   keep((await Promise.all([
     soft(web.read(urls, "Creating an OAuth app, limits before approval, review steps, review time, fees, where to manage apps", true), []),
@@ -225,10 +225,10 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const result: Found = {
     made: state.today, app, answers, waitLine: proof.wait ? line.wait.full : undefined, limits, ...(skips ? { skips } : {}), checks: tried.checks, settings: tried.settings,
     links: { portal: door, create: proof.create?.url ?? pageAbout("create")?.url, review: proof.wait?.url ?? proof.gate?.url ?? pageAbout("gate")?.url },
-    sources: official().sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: p.title.split(/\s[|–—]\s/)[0].slice(0, 90), official: true })),
+    sources: official().sort((a, b) => useful(b) - useful(a)).slice(0, 8).map((p) => ({ url: p.url, title: titleOf(p), official: true })),
   };
   const guide = compose(result);
-  yield say("done", `Wrote the guide. ${guide.unknown.length ? `${guide.unknown.length} thing${guide.unknown.length > 1 ? "s" : ""} nobody publishes went into an email you can send` : "Nothing left open"}`);
+  yield say("done", `Wrote the guide. ${guide.unknown.length ? `${guide.unknown.length} thing${guide.unknown.length > 1 ? "s" : ""} their pages don't say went into an email you can send` : "Nothing left open"}`);
   yield { guide, found: result };
 }
 

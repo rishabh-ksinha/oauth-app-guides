@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { days, sayDays, shortQuote, toLines } from "../lib/text.ts";
+import { days, sayDays, shortQuote, titleOf, toLines } from "../lib/text.ts";
 
 const wait = (line: string) => { const d = days(line); return d && sayDays(d); };
 
@@ -29,4 +29,10 @@ test("code and long addresses never become quotes", () => {
 test("quotes stay under fifteen words", () => {
   const long = "Until a production access request is submitted and approved, your app cannot be installed in any customer's production account at all";
   assert.ok(shortQuote(long, /approved/).split(" ").length <= 14);
+});
+
+test("a page with no title is named after its address", () => {
+  assert.equal(titleOf({ url: "https://docs.attio.com/rest-api/how-to/rate-limiting", title: "N/A" }), "Rate limiting");
+  assert.equal(titleOf({ url: "https://docs.attio.com/oauth", title: "Token - Attio Docs" }), "Token");
+  assert.equal(titleOf({ url: "https://www.attio.com/" }), "attio.com");
 });

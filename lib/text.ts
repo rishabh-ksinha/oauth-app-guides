@@ -21,6 +21,15 @@ export function clean(s: string) {
     .trim();
 }
 
+/** What to call a page. Some come back with no title, or "N/A", so the end of the address has to do. */
+export function titleOf(page: { url: string; title?: string }): string {
+  const title = (page.title ?? "").split(/\s[|–—-]\s/)[0].trim();
+  if (title && !/^(n\/?a|none|null|undefined|untitled|index)$/i.test(title)) return title.slice(0, 90);
+  const { hostname, pathname } = new URL(page.url);
+  const last = decodeURIComponent(pathname).split("/").filter(Boolean).at(-1)?.replace(/\.\w{2,5}$/, "").replace(/[-_]+/g, " ").trim();
+  return last ? last.replace(/^./, (c) => c.toUpperCase()).slice(0, 90) : hostname.replace(/^www\./, "");
+}
+
 export type Line = { text: string; full: string }; // full = what the model reads. For a table row it has the column names in it
 
 const cellsOf = (raw: string) => raw.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|").map((c) => clean(c));

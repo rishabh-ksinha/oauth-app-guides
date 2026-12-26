@@ -150,7 +150,7 @@ export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
           {(g.open ?? []).length > 0 && <ul className="plain">{g.open!.map((o) => <li key={o}>{o}</li>)}</ul>}
           {g.email && (
             <>
-              <p className="soft">Nobody publishes this. Here&apos;s an email that asks.</p>
+              <p className="soft">Their pages don&apos;t say. Here&apos;s an email that asks.</p>
               <pre className="email">{g.email}</pre>
               <Copy label="Copy the email" text={g.email} />
             </>

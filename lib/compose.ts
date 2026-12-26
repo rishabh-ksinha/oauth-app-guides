@@ -74,7 +74,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
   const HEAD: Record<Speed, [string, string]> = {
     today: ["Open to everyone the day you create it.", skips ? `${n} only reviews apps that go in its marketplace. Keep yours private, share the link, and any customer can connect.` : `You don't need ${n}'s approval for this. Create the app, test it, and any customer can connect.`],
     admin: ["No review, but each customer's admin has to say yes.", `Your app works as soon as you create it. The wait moves to your customers, because an admin at each company approves it first.`],
-    capped: [`Live today for ${few ? `up to ${few}` : "a few"} customers. The rest wait for approval.`, `${n} starts a new app with a limit${few ? ` of ${few}` : ""}. To go past it you need their approval or a higher plan.`],
+    capped: [`Live today for ${few ? `up to ${few}` : "a few"} customers. The rest wait for approval.`, `${n} starts a new app with a limit${few ? ` of ${few}` : ""}. To go past it you need their approval${is("cost", "api", "plan") ? " or a higher plan" : ""}.`],
     review: [`Build today. Customers wait until ${n} approves the app.`, `You can create the app and test it yourself. Nobody outside your company can connect until ${n} has looked at it.`],
     security: ["Build today. Customers wait for a review and a security check.", `You can create the app and test it yourself. ${n} wants a security assessment before it lets everyone in, and you usually pay for that.`],
     partner: ["Build today. Customers wait for a partner agreement.", `You can create the app and test it yourself. Selling it to other companies means joining ${n}'s partner programme first.`],
@@ -146,12 +146,12 @@ export function compose({ made, app, answers: found, waitLine, limits = [], skip
   }
 
   const shortcuts: Note[] = [];
-  if (app.managed && speed !== "no-app") shortcuts.push({ text: `Composio already has a ${n} app you can use today.`, fix: "Start with it. Make your own when you want your name on the consent screen, other scopes or your own rate limits." });
+  if (app.managed && speed !== "no-app") shortcuts.push({ text: `Composio already has its own ${n} app.`, fix: "You can use it today. Make your own when you want your name on the consent screen, other scopes or your own rate limits." });
   const mcp = settings.find((s) => s.register && s.host.startsWith("mcp."));
   if (mcp || app.self) shortcuts.push({ text: `${n}'s MCP server needs no OAuth app.`, fix: "The client registers itself when a user connects. Good enough if its tools cover what you need." });
   if (app.key && speed !== "no-app") shortcuts.push({ text: "An API key works too.", fix: "Fine for your own account or one pilot customer. Not for many." });
 
-  const unknown = answers.filter((a) => byKey[a.key]?.email && (a.level === "unsure" || (a.key === "wait" && reviewed && !everyone.days))).filter((a) => reviewed || !["wait", "cost"].includes(a.key) || speed === "unclear").map((a) => byKey[a.key].email!);
+  const unknown = answers.filter((a) => byKey[a.key]?.email && (a.level === "unsure" || a.value === "unpublished" || (a.key === "wait" && reviewed && !everyone.days))).filter((a) => reviewed || !["wait", "cost"].includes(a.key) || speed === "unclear").map((a) => byKey[a.key].email!);
   const email = speed === "no-app" && !is("oauth", "none") ? undefined : unknown.length || talk ? letter(n, unknown.length ? unknown : [byKey.create.email!, byKey.wait.email!]) : undefined;
 
   return {
