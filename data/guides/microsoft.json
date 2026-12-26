@@ -39,7 +39,7 @@
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.78,
+    "confidence": 0.86,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/office/developer-program/microsoft-365-developer-program-get-started",
@@ -58,9 +58,9 @@
    },
    {
     "key": "wait",
-    "value": "unpublished",
-    "confidence": 0.63,
-    "level": "read",
+    "value": "weeks6",
+    "confidence": 0.38,
+    "level": "unsure",
     "source": {
      "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
      "official": true
@@ -70,23 +70,22 @@
    {
     "key": "cost",
     "value": "unpublished",
-    "confidence": 0.64,
-    "level": "read",
+    "confidence": 0.59,
+    "level": "unsure",
     "source": {
      "url": "https://learn.microsoft.com/en-au/windows/apps/publish/partner-center/account-types-locations-and-fees",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "admin",
-    "value": "no",
-    "confidence": 0.68,
-    "level": "quoted",
+    "value": "unsure",
+    "confidence": 0,
+    "level": "unsure",
     "source": {
-     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc",
-     "official": true,
-     "quote": "If your app requires admin-restricted permissions, an organization's administrator must consent to those scopes…",
-     "onPage": true
+     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-client-creds-grant-flow",
+     "official": true
     },
     "note": "Pages disagree on this one."
    },
@@ -125,12 +124,13 @@
    {
     "key": "switch",
     "value": "no",
-    "confidence": 0.74,
+    "confidence": 0.65,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/how-to-add-credentials?tabs=client-secret",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "video",
@@ -155,7 +155,7 @@
    {
     "key": "domain",
     "value": "no",
-    "confidence": 0.65,
+    "confidence": 0.71,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/entra/external-id/microsoft-account",
@@ -166,7 +166,7 @@
    {
     "key": "business",
     "value": "no",
-    "confidence": 0.84,
+    "confidence": 0.76,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/entra/external-id/microsoft-account",
@@ -176,10 +176,10 @@
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.9,
+    "confidence": 0.82,
     "level": "read",
     "source": {
-     "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
+     "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/add-in-submission-guide",
      "official": true
     }
    },
@@ -187,7 +187,11 @@
     "key": "customers",
     "value": "no",
     "confidence": 0.83,
-    "level": "read"
+    "level": "read",
+    "source": {
+     "url": "https://learn.microsoft.com/en-us/power-platform/admin/powerapps-flow-licensing-faq",
+     "official": true
+    }
    },
    {
     "key": "security",
@@ -202,7 +206,7 @@
    {
     "key": "scopes",
     "value": "no",
-    "confidence": 0.8,
+    "confidence": 0.73,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc",
@@ -213,7 +217,7 @@
    {
     "key": "special",
     "value": "yes",
-    "confidence": 0.8,
+    "confidence": 0.92,
     "level": "quoted",
     "source": {
      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scopes-oidc",
@@ -225,7 +229,7 @@
    {
     "key": "expires",
     "value": "yes",
-    "confidence": 0.78,
+    "confidence": 0.76,
     "level": "quoted",
     "source": {
      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/refresh-tokens",
@@ -251,18 +255,16 @@
     "key": "pkce",
     "value": "supported",
     "confidence": 0.6,
-    "level": "quoted",
+    "level": "read",
     "source": {
-     "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
-     "official": true,
-     "quote": "…code flow paired with Proof Key for Code Exchange (PKCE) and OpenID Connect (OIDC)…",
-     "onPage": true
+     "url": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
+     "official": true
     }
    },
    {
     "key": "hosts",
     "value": "no",
-    "confidence": 0.51,
+    "confidence": 0.53,
     "level": "unsure"
    }
   ],
@@ -270,7 +272,7 @@
   "checks": [],
   "settings": [],
   "links": {
-   "portal": "https://go.microsoft.com/fwlink/",
+   "portal": "https://entra.microsoft.com/",
    "create": "https://learn.microsoft.com/en-us/plugins/plugin-authentication-oauth",
    "review": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center"
   },
@@ -306,8 +308,8 @@
     "official": true
    },
    {
-    "url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/submit-to-appsource-via-partner-center",
-    "title": "Make your solutions available in Microsoft Marketplace and within Office - Marketplace pub",
+    "url": "https://learn.microsoft.com/en-us/microsoft-365-app-certification/docs/certification",
+    "title": "Microsoft 365 Certification framework overview - Microsoft 365 App Certification",
     "official": true
    },
    {

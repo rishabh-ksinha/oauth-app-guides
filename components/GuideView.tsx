@@ -1,6 +1,6 @@
 import { Copy } from "./Copy.tsx";
 import { guideRows, Sign } from "./Sign.tsx";
-import { HOW, toMarkdown } from "../lib/markdown.ts";
+import { HOW, matters, toMarkdown } from "../lib/markdown.ts";
 import { byKey, say } from "../lib/questions.ts";
 import type { Answer, Guide, Note, Source } from "../lib/types.ts";
 
@@ -41,8 +41,9 @@ function Proof({ a }: { a: Answer }) {
 }
 
 export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
-  const known = g.answers.filter((a) => a.level !== "unsure");
-  const main = g.answers.filter((a) => byKey[a.key].main);
+  const asked = g.answers.filter((a) => matters(g, a.key));
+  const known = asked.filter((a) => a.level !== "unsure");
+  const main = asked.filter((a) => byKey[a.key].main);
   const rest = known.filter((a) => !byKey[a.key].main && !(byKey[a.key].group === "review" && a.value === "no"));
   const tried = [...(g.tried ?? []).map((text) => ({ text, url: undefined })), ...g.checks];
   return (
@@ -124,7 +125,7 @@ export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
           </table>
           {rest.length > 0 && (
             <details>
-              <summary>{rest.length} smaller questions</summary>
+              <summary>{rest.length} smaller {rest.length === 1 ? "question" : "questions"}</summary>
               <table><thead className="vh"><tr><th>Question</th><th>Answer</th><th>How we know</th></tr></thead><tbody>{rest.map((a) => <Proof key={a.key} a={a} />)}</tbody></table>
             </details>
           )}
