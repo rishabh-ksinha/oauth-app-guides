@@ -19,7 +19,6 @@ import { soft, Web, type Ask, type Page, type Reply } from "./web.ts";
 export type Event = { log: LogLine } | { guide: Guide; found: Found } | { error: string; busy?: boolean };
 type Replies = Record<string, Reply | null>;
 
-const NOTHING: { replies: Replies; pages: Page[] } = { replies: {}, pages: [] };
 const say = (kind: LogLine["kind"], text: string, url?: string): Event => ({ log: { kind, text, ...(url ? { url } : {}) } });
 const uniq = <T>(a: T[]) => [...new Set(a)];
 const asksFor = (qs: Question[]): Record<string, Ask> => Object.fromEntries(qs.map((q) => [q.key, { ask: q.ask, options: q.options }]));
@@ -84,8 +83,9 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const linesFor = (q: Question, max = 14) => [...new Map(book.flatMap((p) => p.lines).map((l) => [l.text, l])).values()].filter((l) => q.proof!.test(l.full) && (q.key !== "wait" || ABOUT_REVIEW.test(l.full))).sort((x, y) => weight(q, y.full) - weight(q, x.full)).slice(0, max);
   // Short lists, and never one long one. With forty questions at once the judge gets careless:
   // "you'll be limited to 25 installs" scored 0.42 in a long list and 0.99 in a short one.
+  // If one doesn't come back, the run stops and the spare takes over. Half the evidence makes a guide that sounds sure and isn't.
   const askEach = async (about: Record<string, unknown>, lists: Record<string, Ask>[]): Promise<Replies> =>
-    Object.assign({}, ...(await Promise.all(lists.filter((x) => Object.keys(x).length).map((x) => soft(web.ask(about, x), NOTHING)))).map((x) => x.replies));
+    Object.assign({}, ...(await Promise.all(lists.filter((x) => Object.keys(x).length).map((x) => web.ask(about, x)))).map((x) => x.replies));
   const askAgain = (qs: Question[], sets: Record<string, Line[]>) =>
     askEach({ ...state, [`lines_from_${app.brand}_own_pages`]: uniq(qs.filter((q) => q.main).flatMap((q) => sets[q.key].map((l) => l.full))).slice(0, 80) }, [
       asksFor(qs), Object.fromEntries(qs.filter((q) => sets[q.key].length).map((q) => [`line_${q.key}`, whichLine(n, q, sets[q.key])])),

@@ -151,6 +151,13 @@ test("a made-up name is refused instead of guessed", async () => {
   assert.ok((await run(new FakeWeb(CAPPED, {}, [], named), true, "blorptastic")).guide);
 });
 
+test("if the judge goes away halfway, no guide goes out", async () => {
+  const web = new FakeWeb(CAPPED, LINES), ask = web.ask.bind(web);
+  let calls = 0;
+  web.ask = async (about, asks) => { if (++calls > 2) throw new TypeError("Failed to fetch"); return ask(about, asks); };
+  await assert.rejects(run(web), TypeError); // and the spare gets its turn
+});
+
 test("being told to slow down says so, with the time", async () => {
   const web = new FakeWeb(CAPPED);
   web.ask = async () => { throw new Busy("mcp.parallel.ai", 1500); };

@@ -18,33 +18,34 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_endpoints.htm&language=en_US&type=5",
+     "url": "https://developer.salesforce.com/docs/platform/api-rest/guide/intro-oauth-and-connected-apps.html",
      "official": true,
-     "quote": "https:// hostname /services/oauth2/authorize: The Salesforce instance’s OAuth 2.0 authorization endpoint. External client apps send…"
+     "quote": "Authorization Through External Client Apps or Connected Apps and OAuth 2.0",
+     "onPage": true
     }
    },
    {
     "key": "create",
     "value": "self",
-    "confidence": 0.81,
+    "confidence": 0.85,
     "level": "read"
    },
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.88,
+    "confidence": 0.9,
     "level": "read"
    },
    {
     "key": "gate",
     "value": "admin",
-    "confidence": 0.72,
+    "confidence": 0.8,
     "level": "read"
    },
    {
     "key": "wait",
     "value": "weeks6",
-    "confidence": 0.44,
+    "confidence": 0.39,
     "level": "quoted",
     "source": {
      "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-submit-solution.html",
@@ -57,46 +58,40 @@
    {
     "key": "cost",
     "value": "unpublished",
-    "confidence": 0.79,
+    "confidence": 0.8,
     "level": "read",
     "note": "Pages disagree on this one."
    },
    {
     "key": "admin",
     "value": "yes",
-    "confidence": 0.76,
+    "confidence": 0.72,
     "level": "read"
    },
    {
     "key": "listing",
     "value": "no",
-    "confidence": 0.82,
+    "confidence": 0.8,
     "level": "read"
    },
    {
     "key": "open",
-    "value": "unsure",
-    "confidence": 0.36,
-    "level": "unsure"
-   },
-   {
-    "key": "partner",
-    "value": "no",
-    "confidence": 0.46,
+    "value": "yes",
+    "confidence": 0.51,
     "level": "unsure",
     "note": "Pages disagree on this one."
    },
    {
+    "key": "partner",
+    "value": "unsure",
+    "confidence": 0.38,
+    "level": "unsure"
+   },
+   {
     "key": "switch",
-    "value": "yes",
-    "confidence": 0.58,
-    "level": "quoted",
-    "source": {
-     "url": "https://partners.salesforce.com/pdx/s/learn/article/isv-security-review-overview-MC4QVWO6S2FVFD5MNRMLIEF3UBGQ?language=en_US",
-     "official": true,
-     "quote": "…the exact package version promoted (managed-released) and owned by your Active PBO Dev Hub."
-    },
-    "note": "Pages disagree on this one."
+    "value": "unsure",
+    "confidence": 0.46,
+    "level": "unsure"
    },
    {
     "key": "video",
@@ -106,8 +101,8 @@
    },
    {
     "key": "privacy",
-    "value": "no",
-    "confidence": 0.42,
+    "value": "unsure",
+    "confidence": 0.41,
     "level": "unsure"
    },
    {
@@ -119,32 +114,31 @@
    {
     "key": "business",
     "value": "no",
-    "confidence": 0.82,
+    "confidence": 0.92,
     "level": "read"
    },
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.8,
+    "confidence": 0.84,
     "level": "read"
    },
    {
     "key": "customers",
     "value": "no",
-    "confidence": 0.88,
+    "confidence": 0.98,
     "level": "read"
    },
    {
     "key": "security",
     "value": "no",
-    "confidence": 0.71,
-    "level": "read",
-    "note": "Pages disagree on this one."
+    "confidence": 0.92,
+    "level": "read"
    },
    {
     "key": "scopes",
     "value": "yes",
-    "confidence": 0.96,
+    "confidence": 0.88,
     "level": "quoted",
     "source": {
      "url": "https://help.salesforce.com/s/articleView?id=sf.connected_app_create_api_integration.htm&language=en_US",
@@ -154,26 +148,26 @@
    },
    {
     "key": "special",
-    "value": "yes",
-    "confidence": 0.62,
-    "level": "read"
+    "value": "unsure",
+    "confidence": 0.48,
+    "level": "unsure"
    },
    {
     "key": "expires",
     "value": "yes",
-    "confidence": 0.63,
+    "confidence": 0.61,
     "level": "quoted",
     "source": {
-     "url": "https://help.salesforce.com/s/articleView?id=xcloud.connected_app_limit_idle_ttl.htm&language=en_US&type=5",
+     "url": "https://help.salesforce.com/s/articleView?id=005461275&language=en_US&type=1",
      "official": true,
-     "quote": "After enforcement, unused refresh tokens and associated access tokens expire when the refresh token…"
+     "quote": "Background integrations that use refresh tokens: If the refresh token has been idle for…"
     },
     "note": "Pages disagree on this one."
    },
    {
     "key": "rotates",
     "value": "no",
-    "confidence": 0.7,
+    "confidence": 0.72,
     "level": "read"
    },
    {
@@ -189,12 +183,11 @@
    {
     "key": "hosts",
     "value": "yes",
-    "confidence": 0.94,
-    "level": "quoted",
+    "confidence": 0.76,
+    "level": "read",
     "source": {
      "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_endpoints.htm&language=en_US&type=5",
-     "official": true,
-     "quote": "…hostname /services/oauth2/authorize: The Salesforce instance’s OAuth 2.0 authorization endpoint. External client apps send OAuth…"
+     "official": true
     }
    }
   ],

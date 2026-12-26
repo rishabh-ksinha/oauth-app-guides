@@ -44,9 +44,11 @@ export async function GET(req: Request) {
     });
     return new Response(out, { headers: { "content-type": "application/x-ndjson", "cache-control": "no-store" } });
   }
-  for await (const e of run) {
-    if ("error" in e) return new Response(`${e.error}\n`, { status: e.busy ? 503 : 404 });
-    if ("guide" in e) return new Response(toMarkdown(e.guide, `${url.origin}/s/${await pack(e.found)}`), { headers: markdown });
-  }
+  try {
+    for await (const e of run) {
+      if ("error" in e) return new Response(`${e.error}\n`, { status: e.busy ? 503 : 404 });
+      if ("guide" in e) return new Response(toMarkdown(e.guide, `${url.origin}/s/${await pack(e.found)}`), { headers: markdown });
+    }
+  } catch { /* said below */ }
   return new Response("The agent stopped without an answer. Try again.\n", { status: 502 });
 }
