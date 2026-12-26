@@ -377,7 +377,7 @@
   "speed": "review",
   "hard": "Depends on scopes",
   "headline": "Your scopes decide. Days, two weeks, or six weeks and a security check.",
-  "why": "Signing people in takes almost nothing. Sending mail or reading a calendar is “sensitive” and gets reviewed. Reading Gmail or all of Drive is “restricted”, which adds a security assessment every year.",
+  "why": "Signing people in takes almost nothing. Sending mail or opening Google Docs is “sensitive” and gets reviewed. Reading Gmail or all of Drive is “restricted”, which adds a security assessment every year.",
   "everyone": {
    "days": [
     14,

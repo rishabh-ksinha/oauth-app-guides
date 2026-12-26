@@ -67,7 +67,7 @@ export function Live({ app, names, serverFirst }: { app: string; names: string[]
   }
   return (
     <div className="live">
-      <Sign name={<h1>{app}</h1>} line={error ? "No guide for this one yet." : "The agent is reading. This takes about ten seconds."} rows={error ? [] : [{ to: "Working for you", far: "Looking" }, { to: "Any customer can connect", far: "Looking" }]} />
+      <Sign name={<h1>{app}</h1>} line={error ? "No guide for this one yet." : "The agent is reading. Give it ten to twenty seconds."} rows={error ? [] : [{ to: "Working for you", far: "Looking" }, { to: "Any customer can connect", far: "Looking" }]} />
       {steps}
       {error && (
         <div className="failed" role="alert">

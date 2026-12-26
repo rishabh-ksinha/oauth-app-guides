@@ -118,6 +118,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   if (open.value === "yes" && open.sure >= 0.7 && (gate.torn || gate.sure < 0.7) && !["none", "admin", "cap"].includes(gate.value)) settled.gate = { value: settled.admin.value === "yes" ? "admin" : "none", sure: open.sure * 0.85, torn: true };
   else if (open.value === "yes" && open.sure >= 0.7 && ["none", "admin"].includes(gate.value)) settled.gate = { ...gate, sure: Math.max(gate.sure, open.sure * 0.85) };
   else if (open.value === "no" && open.sure >= 0.7 && ["none", "admin"].includes(gate.value)) settled.gate = { ...gate, sure: gate.sure * 0.6, torn: true };
+  if (settled.gate.value === "admin" && settled.admin.value === "no") settled.admin = { value: "unsure", sure: 0, torn: true };
   yield say("doubt", doubts.length ? `Asked again with only ${n}'s own words. Changed or doubted: ${doubts.join("; ")}` : `Asked again with only ${n}'s own words. Nothing changed`);
 
   // 5. Look again where a main answer has no line behind it.
@@ -260,7 +261,7 @@ function limitCandidates(book: { url: string; lines: Line[] }[]) {
 /** Links on the provider's own pages that might open the "create app" page. */
 function appLinks(pages: Page[], app: App) {
   const links = pages.flatMap((p) => [...p.text.matchAll(/\[([^\]]{2,60})\]\((https:\/\/[^)\s]+)\)/g)].map((m) => ({ label: m[1].trim(), url: m[2].replace(/[?#].*$/, "") })));
-  const likely = links.filter((l) => isOfficial(l.url, app.brand) && /app|console|portal|dashboard|developer|manage|integration|credential|client/i.test(l.label + new URL(l.url).pathname) && !/\.(png|jpe?g|svg|pdf)$|\/(docs?|documentation|blog|legal|terms|support|help|reference|changelog)\//i.test(l.url));
+  const likely = links.filter((l) => isOfficial(l.url, app.brand) && /app|console|portal|dashboard|developer|manage|integration|credential|client/i.test(l.label + new URL(l.url).pathname) && !/\.(png|jpe?g|svg|pdf)$|\/(docs?|documentation|blog|legal|terms|support|help|reference|changelog)\/|fwlink/i.test(l.url));
   return [...new Map(likely.map((l) => [l.url, l])).values()].slice(0, 24);
 }
 

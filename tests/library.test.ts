@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { findSaved, first100, library, saved, score } from "../lib/library.ts";
 import { toMarkdown } from "../lib/markdown.ts";
@@ -38,3 +39,8 @@ test("a product name leads to its family's guide", () => {
 });
 
 test("the first hundred is a hundred", () => assert.equal(new Set(first100.map((f) => f.name)).size, 100));
+
+test("the README tells the same score as the site", () => {
+  const marks = saved.filter((s) => s.fix).flatMap(score), n = (r: string) => marks.filter((m) => m.result === r).length;
+  assert.ok(readFileSync("README.md", "utf8").includes(`${n("right")} of ${marks.length} main answers right, ${n("wrong")} wrong and left ${n("left open")} open`));
+});
