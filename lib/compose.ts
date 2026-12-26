@@ -82,7 +82,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], chec
     unclear: ["We couldn't pin this one down.", `The pages we found disagree, or don't say what happens before customers can connect. The email below asks ${n} directly.`],
   };
 
-  if (is("sandbox", "no") && ["review", "security", "partner"].includes(speed)) HEAD[speed][1] += " Their pages suggest testing waits for approval too, so create it early and see.";
+  if (is("sandbox", "no") && get("sandbox")!.confidence >= 0.6 && ["review", "security", "partner"].includes(speed)) HEAD[speed][1] += " Their pages suggest testing waits for approval too, so create it early and see.";
 
   const HARD: Record<Speed, string> = { today: "Easy", admin: "Easy", capped: "Easy to start", review: "Medium", security: "Hard", partner: "Hard", talk: "Hard", "no-app": "Nothing to create", unclear: "Can't tell yet" };
 
@@ -135,7 +135,7 @@ export function compose({ made, app, answers: found, waitLine, limits = [], chec
   const stuck = (when: boolean, text: string, fix: string, key?: string) => { if (when) blockers.push({ text, fix, ...(key && src(key) ? { source: src(key) } : {}) }); };
   if (speed !== "no-app") {
     stuck(speed === "capped", "New customers suddenly can't connect.", `You've hit the limit${few ? ` of ${few}` : ""}. Remove connections you don't use, and send the app for review well before you get there.`, "gate");
-    stuck(yes("admin"), "Staff at a customer can't connect.", "Their admin has to approve the app first. Send the admin its name, what it reads and a link.", "admin");
+    stuck(yes("admin") || speed === "admin", "Staff at a customer can't connect.", "Their admin has to approve the app first. Send the admin its name, what it reads and a link.", "admin");
     stuck(reviewed && !everyone.days, "Nobody can tell you how long approval takes.", "Ask before you promise a date. The email below is ready.");
     stuck(yes("special"), "One scope is refused.", `Some ${n} scopes need extra approval. Go live with the basic ones and add the rest later.`, "special");
     stuck(yes("rotates"), "Customers get disconnected for no clear reason.", "Each refresh gives a new token and kills the old one. Save the new one first, and never refresh twice at once.", "rotates");

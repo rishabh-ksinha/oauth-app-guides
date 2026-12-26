@@ -66,7 +66,7 @@ export async function identify(input: string, web: Web): Promise<App | null> {
     known: mine.length > 0,
     managed: mine.some((r) => r[8]),
     self: twin?.[1],
-    key: mine.some((r) => r[7]),
+    key: mine.some((r) => r[4]) && mine.filter((r) => r[4]).every((r) => r[7]), // for a big family like Microsoft, a key has to work everywhere
     toolkits: mine.filter((r) => r[4]).length,
   };
 }

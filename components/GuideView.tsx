@@ -54,12 +54,12 @@ export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
         {g.limit?.clash && <p>{g.limit.clash}</p>}
         <p className="stamp">
           {g.by === "checked" ? <>Written by the agent, then checked against {g.name}&apos;s own pages on {day(g.made)}.</> : <>Written by the agent on {day(g.made)}. Nobody has checked it, so open the sources before you plan around it.</>}
-          {" "}Times are {g.everyone.from === "provider" ? `${g.name}'s own words` : "an estimate"}, and your own hours are always an estimate.
+          {(g.by === "checked" || g.everyone.from === "provider") && ` Waiting times come from ${g.name}'s pages.`} Your own hours are an estimate.
         </p>
         <div className="actions">
           <Copy label="Copy link" text={link} />
           <Copy label="Copy for your coding agent" text={toMarkdown(g, link)} />
-          <a href={`/live?fresh=1&app=${encodeURIComponent(g.name === g.website.split(".")[0] ? g.website : g.name)}`}>Run the agent again</a>
+          <a href={`/live?fresh=1&app=${encodeURIComponent(g.website)}`}>Run the agent again</a>
         </div>
       </div>
 
@@ -125,7 +125,7 @@ export function GuideView({ guide: g, link }: { guide: Guide; link?: string }) {
           {rest.length > 0 && (
             <details>
               <summary>{rest.length} smaller questions</summary>
-              <table><tbody>{rest.map((a) => <Proof key={a.key} a={a} />)}</tbody></table>
+              <table><thead className="vh"><tr><th>Question</th><th>Answer</th><th>How we know</th></tr></thead><tbody>{rest.map((a) => <Proof key={a.key} a={a} />)}</tbody></table>
             </details>
           )}
         </div>

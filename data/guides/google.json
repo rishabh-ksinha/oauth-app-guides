@@ -457,7 +457,7 @@
    {
     "who": "you",
     "title": "Create the OAuth client",
-    "body": "Web application, with your redirect address. On Composio that's https://backend.composio.dev/api/v3.1/toolkits/auth/callback Put the secret straight into your secret store."
+    "body": "Pick “Web application” and put the secret straight into your secret store. On Composio the redirect address is https://backend.composio.dev/api/v3.1/toolkits/auth/callback"
    },
    {
     "who": "agent",

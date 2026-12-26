@@ -31,21 +31,21 @@
     "confidence": 1,
     "level": "quoted",
     "source": {
-     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
-     "title": "LinkedIn 2-Legged OAuth Flow - LinkedIn | Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
+     "title": "LinkedIn 3-Legged OAuth Flow - LinkedIn | Microsoft Learn",
      "official": true,
-     "quote": "Create a new application on the Developer Portal.",
+     "quote": "Configure your application in the Developer Portal to obtain Client ID and Client Secret.",
      "onPage": true
     }
    },
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.49,
+    "confidence": 0.44,
     "level": "unsure",
     "source": {
-     "url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools?view=li-lts-2026-04",
-     "title": "API Development Tools - LinkedIn | Microsoft Learn",
+     "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart",
+     "title": "Quickstart on Development Tier - LinkedIn | Microsoft Learn",
      "official": true
     },
     "note": "Pages disagree on this one."
@@ -53,7 +53,7 @@
    {
     "key": "gate",
     "value": "review",
-    "confidence": 0.77,
+    "confidence": 0.76,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart",
@@ -64,7 +64,7 @@
    {
     "key": "wait",
     "value": "weeks6",
-    "confidence": 0.66,
+    "confidence": 0.63,
     "level": "unsure",
     "source": {
      "url": "https://www.linkedin.com/help/linkedin/answer/a1665329",
@@ -76,7 +76,7 @@
    {
     "key": "cost",
     "value": "free",
-    "confidence": 0.99,
+    "confidence": 1,
     "level": "quoted",
     "source": {
      "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
@@ -101,7 +101,7 @@
    {
     "key": "listing",
     "value": "no",
-    "confidence": 0.98,
+    "confidence": 0.96,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access",
@@ -112,7 +112,7 @@
    {
     "key": "open",
     "value": "unsure",
-    "confidence": 0.24,
+    "confidence": 0.32,
     "level": "unsure",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/shared/linkedin-api-partner-support-guide",
@@ -123,7 +123,7 @@
    {
     "key": "partner",
     "value": "no",
-    "confidence": 0.76,
+    "confidence": 0.78,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
@@ -134,7 +134,7 @@
    {
     "key": "switch",
     "value": "no",
-    "confidence": 0.66,
+    "confidence": 0.71,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/talent/job-postings/api/api-development-tools?view=li-lts-2026-04",
@@ -146,7 +146,7 @@
    {
     "key": "video",
     "value": "no",
-    "confidence": 0.7,
+    "confidence": 0.66,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-08",
@@ -157,20 +157,19 @@
    },
    {
     "key": "privacy",
-    "value": "no",
-    "confidence": 0.59,
+    "value": "unsure",
+    "confidence": 0.46,
     "level": "unsure",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-08",
      "title": "Community Management App Review - LinkedIn",
      "official": true
-    },
-    "note": "Pages disagree on this one."
+    }
    },
    {
     "key": "domain",
     "value": "no",
-    "confidence": 0.86,
+    "confidence": 0.88,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-08",
@@ -181,7 +180,7 @@
    {
     "key": "business",
     "value": "yes",
-    "confidence": 0.45,
+    "confidence": 0.43,
     "level": "unsure",
     "source": {
      "url": "https://www.linkedin.com/help/linkedin/answer/a526048",
@@ -193,13 +192,14 @@
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.78,
+    "confidence": 0.61,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/marketing/community-management-app-review?view=li-lms-2026-08",
      "title": "Community Management App Review - LinkedIn",
      "official": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "customers",
@@ -221,7 +221,7 @@
    {
     "key": "scopes",
     "value": "yes",
-    "confidence": 0.82,
+    "confidence": 0.84,
     "level": "read",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
@@ -245,7 +245,7 @@
    {
     "key": "expires",
     "value": "yes",
-    "confidence": 0.61,
+    "confidence": 0.56,
     "level": "quoted",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
@@ -259,7 +259,7 @@
    {
     "key": "rotates",
     "value": "unsure",
-    "confidence": 0.46,
+    "confidence": 0.38,
     "level": "unsure",
     "source": {
      "url": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/programmatic-refresh-tokens",
@@ -281,7 +281,7 @@
    {
     "key": "hosts",
     "value": "no",
-    "confidence": 0.82,
+    "confidence": 0.83,
     "level": "read"
    }
   ],
@@ -289,8 +289,8 @@
   "checks": [],
   "settings": [],
   "links": {
-   "portal": "https://linkedin.com/developers/apps",
-   "create": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/client-credentials-flow",
+   "portal": "https://linkedin.com/developers/",
+   "create": "https://learn.microsoft.com/en-us/linkedin/shared/authentication/authorization-code-flow",
    "review": "https://learn.microsoft.com/en-us/linkedin/consumer/integrations/verified-on-linkedin/guides/quickstart"
   },
   "sources": [
@@ -315,8 +315,8 @@
     "official": true
    },
    {
-    "url": "https://learn.microsoft.com/en-us/linkedin/marketing/lms-faq?view=li-lms-2026-01",
-    "title": "Marketing API FAQ - LinkedIn",
+    "url": "https://www.linkedin.com/legal/l/api-terms-of-use",
+    "title": "API Terms of Use",
     "official": true
    },
    {

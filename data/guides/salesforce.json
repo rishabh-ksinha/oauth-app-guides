@@ -1,0 +1,329 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "salesforce",
+   "name": "Salesforce",
+   "website": "salesforce.com",
+   "brand": "salesforce",
+   "known": true,
+   "managed": true,
+   "key": false,
+   "toolkits": 4
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_endpoints.htm&language=en_US&type=5",
+     "title": "OAuth Endpoints | Salesforce Help",
+     "official": true,
+     "quote": "https:// hostname /services/oauth2/authorize: The Salesforce instance’s OAuth 2.0 authorization endpoint. External client apps send…"
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 0.84,
+    "level": "read",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=sf.ev_relay_create_connected_app.htm&language=en_US&type=5",
+     "title": "Create a Connected App in Salesforce for OAuth | Salesforce Help",
+     "official": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 0.9,
+    "level": "read",
+    "source": {
+     "url": "https://www.salesforce.com/platform/sandboxes-environments/salesforce-sandbox-guide",
+     "title": "What is a Salesforce Sandbox? | Salesforce",
+     "official": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "admin",
+    "confidence": 0.8,
+    "level": "read",
+    "source": {
+     "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html",
+     "title": "How the AgentExchange Security Review Works | ISVforce Guide: Build and Distribute AgentExchange Solutions | ISVforce Guide | Salesforce Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "unpublished",
+    "confidence": 0.5,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html",
+     "title": "How the AgentExchange Security Review Works | ISVforce Guide: Build and Distribute AgentExchange Solutions | ISVforce Guide | Salesforce Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "cost",
+    "value": "unpublished",
+    "confidence": 0.8,
+    "level": "read",
+    "source": {
+     "url": "https://www.salesforce.com/platform/pricing-add-ons",
+     "title": "Platform Add-On Features and Pricing",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "admin",
+    "value": "yes",
+    "confidence": 0.64,
+    "level": "read",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=sf.connected_app_manage_oauth.htm&language=en_US&type=5",
+     "title": "Manage OAuth Access Policies for a Connected App | Salesforce Help",
+     "official": true
+    }
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.8,
+    "level": "read"
+   },
+   {
+    "key": "open",
+    "value": "yes",
+    "confidence": 0.63,
+    "level": "read"
+   },
+   {
+    "key": "partner",
+    "value": "no",
+    "confidence": 0.46,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-submit-solution.html",
+     "title": "Submit Your Solution for AgentExchange Security Review | ISVforce Guide: Build and Distribute AgentExchange Solutions | ISVforce Guide | Salesforce Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "switch",
+    "value": "yes",
+    "confidence": 0.58,
+    "level": "unsure",
+    "source": {
+     "url": "https://www.salesforce.com/platform/sandboxes-environments/salesforce-sandbox-guide",
+     "title": "What is a Salesforce Sandbox? | Salesforce",
+     "official": true
+    }
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.71,
+    "level": "read"
+   },
+   {
+    "key": "privacy",
+    "value": "no",
+    "confidence": 0.46,
+    "level": "unsure"
+   },
+   {
+    "key": "domain",
+    "value": "no",
+    "confidence": 0.49,
+    "level": "unsure"
+   },
+   {
+    "key": "business",
+    "value": "no",
+    "confidence": 0.82,
+    "level": "read",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&language=en_US",
+     "title": "OAuth 2.0 Client Credentials Flow for Server-to-Server Integration | Salesforce Help",
+     "official": true
+    }
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.82,
+    "level": "read"
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.9,
+    "level": "read"
+   },
+   {
+    "key": "security",
+    "value": "no",
+    "confidence": 0.74,
+    "level": "read",
+    "source": {
+     "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html",
+     "title": "How the AgentExchange Security Review Works | ISVforce Guide: Build and Distribute AgentExchange Solutions | ISVforce Guide | Salesforce Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "scopes",
+    "value": "yes",
+    "confidence": 0.78,
+    "level": "quoted",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=sf.connected_app_create_api_integration.htm&language=en_US",
+     "title": "Enable OAuth Settings for API Integration | Salesforce Help",
+     "official": true,
+     "quote": "Select the OAuth scopes to apply to the connected app."
+    }
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 0.48,
+    "level": "unsure",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=remoteaccess_oauth_tokens_scopes.htm&language=en_US&type=5",
+     "title": "OAuth Tokens and Scopes | Salesforce Help",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "expires",
+    "value": "yes",
+    "confidence": 0.53,
+    "level": "quoted",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=005461275&language=en_US&type=1",
+     "title": "Security Change: Refresh Token Idle TTL Is Limited to 30 Days | Salesforce Help",
+     "official": true,
+     "quote": "Background integrations that use refresh tokens: If the refresh token has been idle for…"
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "rotates",
+    "value": "no",
+    "confidence": 0.66,
+    "level": "read",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=sf.connected_app_manage_oauth.htm&language=en_US&type=5",
+     "title": "Manage OAuth Access Policies for a Connected App | Salesforce Help",
+     "official": true
+    }
+   },
+   {
+    "key": "pkce",
+    "value": "required",
+    "confidence": 1,
+    "level": "tested",
+    "source": {
+     "url": "https://login.salesforce.com/.well-known/oauth-authorization-server",
+     "official": true
+    }
+   },
+   {
+    "key": "hosts",
+    "value": "yes",
+    "confidence": 0.94,
+    "level": "quoted",
+    "source": {
+     "url": "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_endpoints.htm&language=en_US&type=5",
+     "title": "OAuth Endpoints | Salesforce Help",
+     "official": true,
+     "quote": "…hostname /services/oauth2/authorize: The Salesforce instance’s OAuth 2.0 authorization endpoint. External client apps send OAuth…"
+    }
+   }
+  ],
+  "limits": [],
+  "checks": [
+   {
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://login.salesforce.com/services/oauth2/authorize"
+   },
+   {
+    "text": "The OAuth settings are published, with PKCE",
+    "ok": true,
+    "url": "https://login.salesforce.com"
+   }
+  ],
+  "settings": [
+   {
+    "host": "login.salesforce.com",
+    "pkce": true,
+    "refresh": true,
+    "register": true,
+    "authorize": "https://login.salesforce.com/services/oauth2/authorize"
+   },
+   {
+    "host": "api.salesforce.com",
+    "pkce": true,
+    "refresh": true,
+    "register": false,
+    "authorize": "https://login.salesforce.com/services/oauth2/authorize"
+   }
+  ],
+  "links": {
+   "create": "https://help.salesforce.com/s/articleView?id=sf.ev_relay_create_connected_app.htm&language=en_US&type=5",
+   "review": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html"
+  },
+  "sources": [
+   {
+    "url": "https://developer.salesforce.com/docs/platform/api-rest/guide/intro-oauth-and-connected-apps.html",
+    "title": "Authorization Through External Client Apps or Connected Apps and OAuth 2.0",
+    "official": true
+   },
+   {
+    "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-how-it-works.html",
+    "title": "How the AgentExchange Security Review Works",
+    "official": true
+   },
+   {
+    "url": "https://partners.salesforce.com/pdx/s/learn/article/isv-security-review-overview-MC4QVWO6S2FVFD5MNRMLIEF3UBGQ?language=en_US",
+    "title": "Learn",
+    "official": true
+   },
+   {
+    "url": "https://developer.salesforce.com/docs/platform/isvforce/guide/security-review-submit-solution.html",
+    "title": "Submit Your Solution for AgentExchange Security Review",
+    "official": true
+   },
+   {
+    "url": "https://help.salesforce.com/s/articleView?id=sf.connected_app_manage_oauth.htm&language=en_US&type=5",
+    "title": "Manage OAuth Access Policies for a Connected App",
+    "official": true
+   },
+   {
+    "url": "https://help.salesforce.com/s/articleView?id=remoteaccess_oauth_flows.htm&language=en_US&type=5",
+    "title": "OAuth Authorization Flows",
+    "official": true
+   },
+   {
+    "url": "https://www.salesforce.com/platform/pricing-add-ons",
+    "title": "Platform Add-On Features and Pricing",
+    "official": true
+   },
+   {
+    "url": "https://help.salesforce.com/s/articleView?id=xcloud.remoteaccess_oauth_client_credentials_flow.htm&language=en_US",
+    "title": "OAuth 2.0 Client Credentials Flow for Server-to-Server Integration",
+    "official": true
+   }
+  ]
+ }
+}

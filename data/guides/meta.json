@@ -1,0 +1,326 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "meta",
+   "name": "Meta",
+   "website": "facebook.com",
+   "brand": "facebook",
+   "known": true,
+   "managed": true,
+   "key": true,
+   "toolkits": 5
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.facebook.com/docs/facebook-login/facebook-login-for-business",
+     "title": "Facebook Login for Business | Developer Documentation",
+     "official": true,
+     "quote": "OAuth grant type: Authorization Code grant only., Implicit grant by default, and can support…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/development/create-an-app",
+     "title": "Create an App with Meta",
+     "official": true,
+     "quote": "To create an app with Meta, you must first register as a developer and…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "yes",
+    "confidence": 0.82,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/development/build-and-test/test-users",
+     "title": "Test Users",
+     "official": true,
+     "quote": "Test users can grant your app any permission while it is in Development mode…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "gate",
+    "value": "review",
+    "confidence": 0.9,
+    "level": "read",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review",
+     "title": "App Review process - Responsible Platform Initiatives",
+     "official": true
+    }
+   },
+   {
+    "key": "wait",
+    "value": "weeks6",
+    "confidence": 0.77,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review",
+     "title": "App Review process - Responsible Platform Initiatives",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "cost",
+    "value": "unpublished",
+    "confidence": 0.88,
+    "level": "read",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+     "title": "Pricing on the WhatsApp Business Platform",
+     "official": true
+    }
+   },
+   {
+    "key": "admin",
+    "value": "unsure",
+    "confidence": 0.48,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.facebook.com/support/faq",
+     "title": "Developer FAQ - Meta for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://developers.facebook.com/docs/apps/review/faqs/%23graph-api-3-0",
+     "title": "Facebook App Review FAQ - Documentation - Meta for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "open",
+    "value": "no",
+    "confidence": 0.46,
+    "level": "unsure",
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "partner",
+    "value": "no",
+    "confidence": 0.77,
+    "level": "read",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/solution-providers/overview",
+     "title": "Partners",
+     "official": true
+    }
+   },
+   {
+    "key": "switch",
+    "value": "yes",
+    "confidence": 0.82,
+    "level": "read"
+   },
+   {
+    "key": "video",
+    "value": "yes",
+    "confidence": 0.65,
+    "level": "read",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+     "title": "App Review submission walkthrough",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "privacy",
+    "value": "yes",
+    "confidence": 0.49,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/content",
+     "title": "Complete your App Review submission",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "domain",
+    "value": "no",
+    "confidence": 0.42,
+    "level": "unsure"
+   },
+   {
+    "key": "business",
+    "value": "yes",
+    "confidence": 0.9,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/content",
+     "title": "Complete your App Review submission",
+     "official": true,
+     "quote": "Starting in 2023, your business must go through business verification and be verified in…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "login",
+    "value": "unsure",
+    "confidence": 0.24,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+     "title": "App Review submission walkthrough",
+     "official": true
+    }
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.83,
+    "level": "read"
+   },
+   {
+    "key": "security",
+    "value": "unsure",
+    "confidence": 0.07,
+    "level": "unsure"
+   },
+   {
+    "key": "scopes",
+    "value": "yes",
+    "confidence": 0.7,
+    "level": "read"
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/development/graph-api/overview/access-levels",
+     "title": "Access Levels",
+     "official": true,
+     "quote": "…be approved on an individual permission and feature basis through the App Review process.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "expires",
+    "value": "unsure",
+    "confidence": 0.06,
+    "level": "unsure",
+    "source": {
+     "url": "https://developers.facebook.com/documentation/development/release/business-verification",
+     "title": "Business Verification",
+     "official": true
+    }
+   },
+   {
+    "key": "rotates",
+    "value": "no",
+    "confidence": 0.65,
+    "level": "read"
+   },
+   {
+    "key": "pkce",
+    "value": "no",
+    "confidence": 0.77,
+    "level": "read"
+   },
+   {
+    "key": "hosts",
+    "value": "no",
+    "confidence": 0.77,
+    "level": "read"
+   }
+  ],
+  "limits": [],
+  "checks": [
+   {
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://facebook.com/dialog/oauth/"
+   },
+   {
+    "text": "The OAuth settings are published",
+    "ok": true,
+    "url": "https://facebook.com"
+   }
+  ],
+  "settings": [
+   {
+    "host": "facebook.com",
+    "pkce": false,
+    "refresh": false,
+    "register": false,
+    "authorize": "https://facebook.com/dialog/oauth/"
+   },
+   {
+    "host": "api.facebook.com",
+    "pkce": false,
+    "refresh": false,
+    "register": false,
+    "authorize": "https://facebook.com/dialog/oauth/"
+   }
+  ],
+  "links": {
+   "portal": "https://developers.facebook.com/apps",
+   "create": "https://developers.facebook.com/documentation/development/create-an-app",
+   "review": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review"
+  },
+  "sources": [
+   {
+    "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review",
+    "title": "App Review process - Responsible Platform Initiatives",
+    "official": true
+   },
+   {
+    "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide",
+    "title": "App Review submission walkthrough",
+    "official": true
+   },
+   {
+    "url": "https://developers.facebook.com/docs/apps/review/faqs/%23graph-api-3-0",
+    "title": "Facebook App Review FAQ - Documentation - Meta for Developers",
+    "official": true
+   },
+   {
+    "url": "https://developers.facebook.com/docs/resp-plat-initiatives/app-review/introduction",
+    "title": "Introduction - Documentation - Meta for Developers",
+    "official": true
+   },
+   {
+    "url": "https://developers.facebook.com/documentation/development/release/business-verification",
+    "title": "Business Verification",
+    "official": true
+   },
+   {
+    "url": "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+    "title": "Pricing on the WhatsApp Business Platform",
+    "official": true
+   },
+   {
+    "url": "https://developers.facebook.com/documentation/facebook-login/guides/access-tokens",
+    "title": "Access Tokens for Meta Technologies",
+    "official": true
+   },
+   {
+    "url": "https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/content",
+    "title": "Complete your App Review submission",
+    "official": true
+   }
+  ]
+ }
+}

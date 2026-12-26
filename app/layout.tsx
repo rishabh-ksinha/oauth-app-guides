@@ -4,6 +4,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
+  twitter: { card: "summary_large_image" },
   title: { default: "How far is your OAuth app from live?", template: "%s" },
   description: "Look up an app. See what stands between you and your customers connecting it, how long that takes, and what to do next.",
 };

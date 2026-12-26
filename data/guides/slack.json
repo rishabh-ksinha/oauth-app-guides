@@ -497,7 +497,7 @@
   "blockers": [
    {
     "text": "Reading channel history crawls.",
-    "fix": "Unlisted apps get 15 messages a request on the two history methods, at the lowest rate. Listed apps don't have that limit.",
+    "fix": "Unlisted apps get 15 messages a request on the two history methods, at the lowest rate. Listed apps get a higher one.",
     "source": {
      "url": "https://docs.slack.dev/app-management/distribution",
      "official": true

@@ -28,7 +28,7 @@
    {
     "key": "create",
     "value": "self",
-    "confidence": 0.96,
+    "confidence": 0.97,
     "level": "quoted",
     "source": {
      "url": "https://docs.gusto.com/embedded-payroll/docs/getting-started",
@@ -41,7 +41,7 @@
    {
     "key": "sandbox",
     "value": "yes",
-    "confidence": 0.94,
+    "confidence": 0.9,
     "level": "quoted",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -53,8 +53,8 @@
    },
    {
     "key": "gate",
-    "value": "security",
-    "confidence": 0.53,
+    "value": "review",
+    "confidence": 0.84,
     "level": "quoted",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -67,22 +67,21 @@
    },
    {
     "key": "wait",
-    "value": "weeks2",
-    "confidence": 0.61,
+    "value": "longer",
+    "confidence": 0.63,
     "level": "quoted",
     "source": {
-     "url": "https://docs.gusto.com/app-integrations/v2024-04-01/docs/security-review",
-     "title": "Security Review",
+     "url": "https://dev.gusto.com",
+     "title": "Gusto Developer Portal",
      "official": true,
-     "quote": "…review your application within 1-2 weeks and if approved, our Developer Relations team will…",
-     "onPage": true
+     "quote": "…we usually estimate about 1 to 2 months from the time demo keys are…"
     },
     "note": "Pages disagree on this one."
    },
    {
     "key": "cost",
     "value": "unpublished",
-    "confidence": 0.96,
+    "confidence": 0.98,
     "level": "read",
     "source": {
      "url": "https://embedded.gusto.com/partners",
@@ -93,7 +92,7 @@
    {
     "key": "admin",
     "value": "yes",
-    "confidence": 0.94,
+    "confidence": 0.96,
     "level": "quoted",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
@@ -106,18 +105,18 @@
    {
     "key": "listing",
     "value": "no",
-    "confidence": 0.78,
+    "confidence": 0.94,
     "level": "read",
     "source": {
-     "url": "https://docs.gusto.com/app-integrations/docs/introduction",
-     "title": "Introduction",
+     "url": "https://dev.gusto.com",
+     "title": "Gusto Developer Portal",
      "official": true
     }
    },
    {
     "key": "open",
     "value": "no",
-    "confidence": 0.96,
+    "confidence": 0.94,
     "level": "read",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
@@ -127,9 +126,9 @@
    },
    {
     "key": "partner",
-    "value": "yes",
-    "confidence": 0.75,
-    "level": "read"
+    "value": "unsure",
+    "confidence": 0.26,
+    "level": "unsure"
    },
    {
     "key": "switch",
@@ -158,30 +157,25 @@
    {
     "key": "privacy",
     "value": "unsure",
-    "confidence": 0.44,
-    "level": "unsure",
-    "source": {
-     "url": "https://docs.gusto.com/app-integrations/docs/security-review",
-     "title": "Security Review",
-     "official": true
-    }
+    "confidence": 0.36,
+    "level": "unsure"
    },
    {
     "key": "domain",
     "value": "no",
-    "confidence": 0.77,
+    "confidence": 0.75,
     "level": "read"
    },
    {
     "key": "business",
-    "value": "unsure",
-    "confidence": 0.22,
+    "value": "no",
+    "confidence": 0.49,
     "level": "unsure"
    },
    {
     "key": "login",
     "value": "no",
-    "confidence": 0.88,
+    "confidence": 0.86,
     "level": "read",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -192,18 +186,13 @@
    {
     "key": "customers",
     "value": "no",
-    "confidence": 0.9,
-    "level": "read",
-    "source": {
-     "url": "https://docs.gusto.com/app-integrations/docs/scopes",
-     "title": "Scopes",
-     "official": true
-    }
+    "confidence": 0.88,
+    "level": "read"
    },
    {
     "key": "security",
     "value": "yes",
-    "confidence": 0.96,
+    "confidence": 0.53,
     "level": "quoted",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
@@ -211,13 +200,14 @@
      "official": true,
      "quote": "…approved Production Pre-Approval and Security Review — the information for both is collected in…",
      "onPage": true
-    }
+    },
+    "note": "Pages disagree on this one."
    },
    {
     "key": "scopes",
-    "value": "no",
-    "confidence": 0.53,
-    "level": "unsure",
+    "value": "yes",
+    "confidence": 0.78,
+    "level": "read",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/introduction",
      "title": "Introduction",
@@ -239,7 +229,7 @@
    {
     "key": "expires",
     "value": "unsure",
-    "confidence": 0.32,
+    "confidence": 0.36,
     "level": "unsure",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
@@ -250,7 +240,7 @@
    {
     "key": "rotates",
     "value": "unsure",
-    "confidence": 0.34,
+    "confidence": 0.24,
     "level": "unsure",
     "source": {
      "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
@@ -261,7 +251,7 @@
    {
     "key": "pkce",
     "value": "no",
-    "confidence": 0.85,
+    "confidence": 0.83,
     "level": "read"
    },
    {
@@ -271,7 +261,7 @@
     "level": "read"
    }
   ],
-  "waitLine": "Our Partnerships team will review your application within 1-2 weeks and if approved, our Developer Relations team will then kick off your Security Review via our security review vendor, VISO Trust.",
+  "waitLine": "It depends on the type of app integration, but we usually estimate about 1 to 2 months from the time demo keys are issued to the time production keys are issued (including a QA review).",
   "limits": [],
   "checks": [
    {
@@ -297,17 +287,12 @@
   "links": {
    "portal": "https://dev.gusto.com/applications",
    "create": "https://docs.gusto.com/embedded-payroll/docs/getting-started",
-   "review": "https://docs.gusto.com/app-integrations/v2024-04-01/docs/security-review"
+   "review": "https://dev.gusto.com"
   },
   "sources": [
    {
     "url": "https://docs.gusto.com/app-integrations/docs/oauth2",
     "title": "OAuth2",
-    "official": true
-   },
-   {
-    "url": "https://docs.gusto.com/app-integrations/docs/security-review",
-    "title": "Security Review",
     "official": true
    },
    {
@@ -336,8 +321,13 @@
     "official": true
    },
    {
-    "url": "https://gusto.com/partner-resources/questions-about-people-advisory-and-certification-weve-got-you-2",
-    "title": "Questions about People Advisory and Certification? We’ve got you.",
+    "url": "https://dev.gusto.com",
+    "title": "Gusto Developer Portal",
+    "official": true
+   },
+   {
+    "url": "https://docs.gusto.com/app-integrations/docs/system-access-tokens",
+    "title": "System Access Tokens",
     "official": true
    }
   ]

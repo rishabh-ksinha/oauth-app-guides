@@ -1,0 +1,314 @@
+{
+ "found": {
+  "made": "2026-12-26",
+  "app": {
+   "slug": "spotify",
+   "name": "Spotify",
+   "website": "spotify.com",
+   "brand": "spotify",
+   "known": true,
+   "managed": false,
+   "key": false,
+   "toolkits": 1
+  },
+  "answers": [
+   {
+    "key": "oauth",
+    "value": "user",
+    "confidence": 1,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/authorization-code-flow",
+     "title": "Authorization Code Flow | Spotify for Developers",
+     "official": true,
+     "quote": "The Authorization Code flow lets your app access a user's data and refresh access…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "create",
+    "value": "self",
+    "confidence": 0.59,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.spotify.com/business/documentation/open-access/concepts",
+     "title": "Open Access Concepts | Spotify for Developers",
+     "official": true,
+     "quote": "Client IDs should be created and managed by the partners themselves through the dashboard…",
+     "onPage": true
+    }
+   },
+   {
+    "key": "sandbox",
+    "value": "no",
+    "confidence": 0.46,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.spotify.com/blog/2026-02-06-update-on-developer-access-and-platform-security",
+     "title": "Update on Developer Access and Platform Security | Spotify for Developers",
+     "official": true,
+     "quote": "Development Mode use will require a Spotify Premium account",
+     "onPage": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "gate",
+    "value": "review",
+    "confidence": 0.71,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers",
+     "title": "Access tiers | Spotify for Developers",
+     "official": true,
+     "quote": "…owner needs Spotify Premium., A registered business, business verification, and approval for your integration.",
+     "onPage": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "wait",
+    "value": "unpublished",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://support.spotify.com/us/artists/article/verified-by-spotify",
+     "title": "Verified by Spotify - Spotify",
+     "official": true
+    }
+   },
+   {
+    "key": "cost",
+    "value": "unpublished",
+    "confidence": 0.53,
+    "level": "unsure",
+    "source": {
+     "url": "https://developer.spotify.com/business/documentation/web-api/concepts/scopes",
+     "title": "Scopes | Spotify for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "admin",
+    "value": "no",
+    "confidence": 0.63,
+    "level": "read"
+   },
+   {
+    "key": "listing",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "read",
+    "source": {
+     "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps",
+     "title": "Apps | Spotify for Developers",
+     "official": true
+    }
+   },
+   {
+    "key": "open",
+    "value": "no",
+    "confidence": 0.71,
+    "level": "read"
+   },
+   {
+    "key": "partner",
+    "value": "no",
+    "confidence": 0.61,
+    "level": "read"
+   },
+   {
+    "key": "switch",
+    "value": "yes",
+    "confidence": 0.96,
+    "level": "read"
+   },
+   {
+    "key": "video",
+    "value": "no",
+    "confidence": 0.77,
+    "level": "read"
+   },
+   {
+    "key": "privacy",
+    "value": "no",
+    "confidence": 0.42,
+    "level": "unsure",
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "domain",
+    "value": "no",
+    "confidence": 0.73,
+    "level": "read"
+   },
+   {
+    "key": "business",
+    "value": "yes",
+    "confidence": 0.98,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers",
+     "title": "Access tiers | Spotify for Developers",
+     "official": true,
+     "quote": "…owner needs Spotify Premium., A registered business, business verification, and approval for your integration.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "login",
+    "value": "no",
+    "confidence": 0.65,
+    "level": "read"
+   },
+   {
+    "key": "customers",
+    "value": "no",
+    "confidence": 0.98,
+    "level": "read"
+   },
+   {
+    "key": "security",
+    "value": "no",
+    "confidence": 0.78,
+    "level": "read"
+   },
+   {
+    "key": "scopes",
+    "value": "no",
+    "confidence": 0.71,
+    "level": "read",
+    "source": {
+     "url": "https://developer.spotify.com",
+     "title": "Home | Spotify for Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "special",
+    "value": "yes",
+    "confidence": 0.96,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.spotify.com/business",
+     "title": "Business | Spotify for Developers",
+     "official": true,
+     "quote": "…will use it, and which permissions it needs so we can review your application.",
+     "onPage": true
+    }
+   },
+   {
+    "key": "expires",
+    "value": "yes",
+    "confidence": 0.82,
+    "level": "quoted",
+    "source": {
+     "url": "https://developer.spotify.com/business/documentation/web-api/concepts/authorization",
+     "title": "Authorization | Spotify for Developers",
+     "official": true,
+     "quote": "Refresh token: 6 months for apps that show a Refresh token lifetime in the…",
+     "onPage": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "rotates",
+    "value": "no",
+    "confidence": 0.61,
+    "level": "read",
+    "source": {
+     "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/authorization-code-flow",
+     "title": "Authorization Code Flow | Spotify for Developers",
+     "official": true
+    },
+    "note": "Pages disagree on this one."
+   },
+   {
+    "key": "pkce",
+    "value": "supported",
+    "confidence": 1,
+    "level": "tested",
+    "source": {
+     "url": "https://accounts.spotify.com/.well-known/oauth-authorization-server",
+     "official": true
+    }
+   },
+   {
+    "key": "hosts",
+    "value": "no",
+    "confidence": 0.82,
+    "level": "read"
+   }
+  ],
+  "limits": [],
+  "checks": [
+   {
+    "text": "The sign-in address answers",
+    "ok": true,
+    "url": "https://accounts.spotify.com/authorize"
+   },
+   {
+    "text": "The OAuth settings are published, with PKCE",
+    "ok": true,
+    "url": "https://accounts.spotify.com"
+   }
+  ],
+  "settings": [
+   {
+    "host": "accounts.spotify.com",
+    "pkce": true,
+    "refresh": true,
+    "register": false,
+    "authorize": "https://accounts.spotify.com/authorize"
+   }
+  ],
+  "links": {
+   "portal": "https://developer.spotify.com/dashboard",
+   "create": "https://developer.spotify.com/business/documentation/open-access/concepts",
+   "review": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers"
+  },
+  "sources": [
+   {
+    "url": "https://support.spotify.com/us/artists/article/verified-by-spotify",
+    "title": "Verified by Spotify - Spotify",
+    "official": true
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps",
+    "title": "Apps",
+    "official": true
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/authorization-code-flow",
+    "title": "Authorization Code Flow",
+    "official": true
+   },
+   {
+    "url": "https://developer.spotify.com/personal",
+    "title": "Personal Access",
+    "official": true
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/refresh-tokens",
+    "title": "Refresh Tokens",
+    "official": true
+   },
+   {
+    "url": "https://developer.spotify.com/blog/2026-06-18-refresh-token-expiration",
+    "title": "Introducing refresh token expiration",
+    "official": true
+   },
+   {
+    "url": "https://developer.spotify.com/business/documentation/web-api/concepts/authorization",
+    "title": "Authorization",
+    "official": true
+   },
+   {
+    "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/authorization",
+    "title": "Authorization",
+    "official": true
+   }
+  ]
+ }
+}
