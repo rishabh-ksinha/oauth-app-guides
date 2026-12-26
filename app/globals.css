@@ -163,6 +163,7 @@ section > h3 { margin-top: 2.2rem; }
 
 /* what I checked */
 .grid td { width: auto !important; padding-right: 1rem; }
+.grid th a { display: inline-block; padding-block: 0.2rem; }
 .grid .right { color: var(--soft); }
 .grid .wrong { color: var(--error); }
 .grid .open { color: var(--caution); }

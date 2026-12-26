@@ -159,7 +159,9 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   const holds = (k: string, l: Line) => holdsUp(n, byKey[k], settled[k].value, l.full, titleOf(pages.get(pageOf(l).url) ?? pageOf(l)));
   const pageAbout = (k: string) => official().map((p) => ({ p, s: (ABOUT[k]?.test(p.url + p.title) ? 3 : k === "wait" ? -3 : 0) + Math.min(3, p.text.match(new RegExp(byKey[k].proof!.source, "gi"))?.length ?? 0) - (BESIDE_THE_POINT.test(p.url) ? 3 : 0) })).filter((x) => x.s > 1).sort((a, b) => b.s - a.s)[0]?.p; // "14 days" on a pricing page is a trial, not a review
   const doors = appLinks(official(), app);
-  const forms = noApp ? [] : official().filter((p) => ABOUT.wait.test(p.url + p.title) && !BESIDE_THE_POINT.test(p.url)).sort((a, b) => useful(b) - useful(a)).slice(0, 14);
+  // Where you send the app in. A certificate is often a later step, so its page only counts if their own line says it's what's in the way.
+  const later = (p: Page) => /certif/i.test(p.url.split("/").pop()!) && line.gate && !/certif/i.test(line.gate.full);
+  const forms = noApp ? [] : official().filter((p) => ABOUT.wait.test(p.url + p.title) && !BESIDE_THE_POINT.test(p.url) && !later(p)).sort((a, b) => useful(b) - useful(a)).slice(0, 14);
   // An answer without a line still gets a page to open, if the judge agrees that the page shows it.
   const about = Object.fromEntries(QUESTIONS.flatMap((q) => {
     const { value } = settled[q.key], p = value === "unsure" || value === "unpublished" || (value === "no" && !q.main) ? undefined : pageAbout(q.key);
@@ -174,7 +176,7 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   }, {
     ...Object.fromEntries(Object.entries(about).map(([k, p]) => [`page_${k}`, { ask: showsIt(n, byKey[k], settled[k].value, titleOf(p), p.url, linesOn(book, p.url, byKey[k])) }])),
     ...(doors.length ? { door: { ask: `Which link opens the page or console where a developer signs in to create and manage their own ${noApp ? "API key" : "OAuth app"} at ${n}? Not a page of instructions.`, options: Object.fromEntries([...doors.map((d, i) => [`line${i + 1}`, `${d.label}: ${d.url}`]), ["none", "None of these"]]) } } : {}),
-    ...(forms.length ? { form: { ask: `Which page tells a developer how to send their OAuth app to ${n} for the approval it needs before every customer can connect?${line.gate ? ` ${n} says: “${line.gate.full}”` : ""} Not a badge or certificate for apps that are already live.`, options: Object.fromEntries([...forms.map((p, i) => [`line${i + 1}`, `${titleOf(p)}: ${p.url}`]), ["none", "None of these"]]) } } : {}),
+    ...(forms.length ? { form: { ask: `Which page tells a developer how to send their OAuth app to ${n} for the approval it needs before every customer can connect?${line.gate ? ` ${n} says: “${line.gate.full}”` : ""} Not an award for apps that are already live.`, options: Object.fromEntries([...forms.map((p, i) => [`line${i + 1}`, `${titleOf(p)}: ${p.url}`]), ["none", "None of these"]]) } } : {}),
   }, Object.fromEntries(limitLines.map((l, i) => [`limit_${i}`, { ask: `This line from ${n} says how many customers, users, installs or connections an app can have before ${n} approves, verifies or lists it. Line: “${l.full}”` }]))]);
   // Nothing to quote under "They don't say", unless the line is about the wait. And a "no" needs a line that says no.
   const fits = (k: string) => (settled[k].value !== "unpublished" || k === "wait") && (settled[k].value !== "no" || SAYS_NO.test(line[k].full));
