@@ -4,6 +4,20 @@ export const maxDuration = 300;
 export const dynamic = "force-dynamic";
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;
+  if (q.has("probe")) {
+    const H = { "content-type": "application/json", accept: "application/json, text/event-stream" };
+    const go = async (url: string, name: string, args: unknown) => {
+      const t = Date.now();
+      try {
+        const r = await fetch(url, { method: "POST", headers: H, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args } }) });
+        return `${name} @ ${new URL(url).host}: ${r.status} ${Date.now() - t}ms retry-after=${r.headers.get("retry-after")} ${(await r.text()).slice(0, 420).replace(/\s+/g, " ")}`;
+      } catch (e) { return `${name}: ${e}`; }
+    };
+    const D = { state: { provider: "Strava" }, questions: { a: { type: "noul", instructions: "Strava reviews apps before they can have many athletes" } } };
+    const S = { objective: "Strava API athlete limit", search_queries: ["strava api athlete capacity limit"] };
+    const ip = await fetch("https://api.ipify.org").then((r) => r.text()).catch(() => "?");
+    return new Response([`ip ${ip}`, await go("https://mcp.parallel.ai/mcp", "web_decisions", D), await go("https://mcp.parallel.ai/mcp", "web_search", S), await go("https://search.parallel.ai/mcp", "web_search", { ...S, session_id: crypto.randomUUID() })].join("\n\n"));
+  }
   const out: string[] = [];
   const one = async (name: string) => {
     const t = Date.now(); const o: string[] = [];
