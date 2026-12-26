@@ -153,6 +153,11 @@ async function* work(input: string, look: Look, web: Web): AsyncGenerator<Event>
   };
   const { replies: verdict } = Object.keys(checks).length ? await soft(web.ask({ provider: n }, checks), NOTHING) : NOTHING;
   const good = Object.keys(line).filter((k) => (verdict[`true_${k}`]?.yes ?? 0) >= 0.6);
+  if (good.includes("partner") && settled.partner.value === "yes" && settled.partner.sure >= 0.7 && ["review", "security"].includes(settled.gate.value)) {
+    settled.gate = { value: "partner", sure: settled.partner.sure * 0.85, torn: true };
+    line.gate = line.partner;
+    if (!good.includes("gate")) good.push("gate");
+  }
   const limits = limitLines.filter((l, i) => (verdict[`limit_${i}`]?.yes ?? 0) >= 0.7 || (TABLE_ROW.test(l.text) && /max|limit/i.test(l.text))).map(({ number, url }) => ({ number, url })); // in a table of plans, the first number is the smallest plan
   const door = verdict.door && verdict.door.sure >= 0.4 ? doors[Number(verdict.door.pick.replace("line", "")) - 1]?.url : undefined;
 

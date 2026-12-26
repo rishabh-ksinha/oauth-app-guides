@@ -7,7 +7,7 @@ export function clean(s: string) {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
     .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
     .replace(/<[^>]+>/g, " ")
-    .replace(/[*_`#\\]+/g, "")
+    .replace(/[*`#\\]+|(?<![\w])_+|_+(?![\w])/g, "")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -20,7 +20,10 @@ const cellsOf = (raw: string) => raw.replace(/^\s*\|/, "").replace(/\|\s*$/, "")
  *  and the model reads it as "Connections: Starter 5, Core 50". */
 export function toLines(page: string): Line[] {
   const out = new Map<string, Line>();
-  const add = (text: string, full = text) => { if (full.length >= 24 && full.length <= 420) out.set(text, { text, full }); };
+  const add = (text: string, full = text) => {
+    const code = /https?:\/\/\S{40,}|[{}<>]|=>|\w=\w+&/.test(text);
+    if (full.length >= 24 && full.length <= 420 && !code) out.set(text, { text, full });
+  };
   let head: string[] = [];
   const rows = page.split(/\n+|\s\.\.\.\s/);
   rows.forEach((raw, i) => {

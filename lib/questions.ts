@@ -115,6 +115,12 @@ export const QUESTIONS: Question[] = [
     proof: /unlisted|not listed|without (review|approval|being listed)|any (user|workspace|account|customer|organi[sz]ation)|public(ly)? distribut|private distribut/i,
   },
   {
+    key: "partner", group: "live", // asked on its own because it's the wait people find out about last
+    short: "Do you have to become a partner?",
+    ask: "Before customers at many different companies can connect, the developer has to be accepted into a partner programme or sign a partner agreement. Signing up for a free account doesn't count.",
+    proof: /partner(ship)? (program|programme|agreement)|(join|become|apply).{0,40}partner|partners? (only|must)/i,
+  },
+  {
     key: "switch", group: "live",
     short: "Are live keys separate from test keys?",
     ask: "Going live needs separate production credentials, or a go-live or promotion step after testing.",
